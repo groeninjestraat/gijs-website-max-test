@@ -29,6 +29,8 @@ import { WarmtenetDuurder2027, WarmtenetDuurderInleiding } from "@/components/ke
 import { ZonnepanelenUitvalBijZon, ZonnepanelenUitvalInleiding } from "@/components/kennis/ZonnepanelenUitvalBijZon";
 import { ThuisbatterijOfStekkerbatterij, ThuisbatterijOfStekkerbatterijInleiding } from "@/components/kennis/ThuisbatterijOfStekkerbatterij";
 import { EnergielabelVerbeteren, EnergielabelVerbeterenInleiding } from "@/components/kennis/EnergielabelVerbeteren";
+import { WarmtepompSlechtGeisoleerdHuis, WarmtepompSlechtGeisoleerdHuisInleiding } from "@/components/kennis/WarmtepompSlechtGeisoleerdHuis";
+import { StroomTerugleveren, StroomTerugleverenInleiding } from "@/components/kennis/StroomTerugleveren";
 import { DubbeleEnergiebelastingInleiding, DubbeleEnergiebelastingThuisbatterij } from "@/components/kennis/DubbeleEnergiebelastingThuisbatterij";
 import { KENNIS_ARTIKELEN, kennisArtikelPad, artikelOvergangId, formatteerDatum } from "@/lib/content/kennis-artikelen";
 import { createMetadata, SITE_URL } from "@/lib/seo";
@@ -38,6 +40,8 @@ import { titelOvergang } from "@/lib/overgang";
 // component in components/kennis/, en hier koppelen.
 const INHOUD: Record<string, { inleiding: ComponentType<{ className?: string }>; tekst: ComponentType<{ slug: string }> }> = {
   "energielabel-verbeteren": { inleiding: EnergielabelVerbeterenInleiding, tekst: EnergielabelVerbeteren },
+  "warmtepomp-slecht-geisoleerd-huis": { inleiding: WarmtepompSlechtGeisoleerdHuisInleiding, tekst: WarmtepompSlechtGeisoleerdHuis },
+  "stroom-terugleveren-zonnepanelen": { inleiding: StroomTerugleverenInleiding, tekst: StroomTerugleveren },
   "dubbele-energiebelasting-thuisbatterij-2027": { inleiding: DubbeleEnergiebelastingInleiding, tekst: DubbeleEnergiebelastingThuisbatterij },
   "warmtenet-duurder-2027": { inleiding: WarmtenetDuurderInleiding, tekst: WarmtenetDuurder2027 },
   "zonnepanelen-bij-bewolkt-weer": { inleiding: BewolktWeerInleiding, tekst: ZonnepanelenBewolktWeer },

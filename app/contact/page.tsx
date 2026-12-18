@@ -17,6 +17,7 @@ import { AdviseurFoto, ADVISEUR_FOTO } from "@/components/regio/VerhaalSecties";
 import { MeasureSectionNav } from "@/components/measures/MeasureSectionNav";
 import { GoogleScore } from "@/components/reviews/GoogleScore";
 import { GoogleReviewsSectie } from "@/components/reviews/GoogleReviewsSectie";
+import { FeestdagenContactBlok, FeestdagenAanvraagRegel } from "@/components/Feestdagen";
 import {
   SECTIE_BASE, LEAD, TEKST, GRIJS_BLOK, HERO_H1, HERO_INTRO,
   RASTER, RASTER_CEL, TEKSTLINK, H3_GROOT, KAARTKOP, KAARTTEKST,
@@ -127,6 +128,8 @@ export default function Contact() {
         {/* Hoe je Gijs bereikt: drie gelijkwaardige manieren, daarnaast de adviseur
             zodat meteen duidelijk is wie je aan de lijn krijgt. */}
         <section id="bereiken" className={SECTIE + " mt-8 lg:mt-12"}>
+          {/* Kerstsluiting 2026: verdwijnt vanzelf na 3 januari (components/Feestdagen.tsx). */}
+          <FeestdagenContactBlok />
           <Kop
             titel="Zo kom je in contact met Gijs"
             lead="Kies wat jou het beste uitkomt. Je spreekt steeds dezelfde persoon, die je ook verder begeleidt."
@@ -189,6 +192,7 @@ export default function Contact() {
                 <p className={TEKST}>
                   Weet je nog niet goed waar je moet beginnen? Dat hoeft ook niet. Daar helpen we je juist bij.
                 </p>
+                <FeestdagenAanvraagRegel id="feestdagen-formulier" />
               </div>
               <div className="rounded-[var(--radius-lg)] bg-white p-6 sm:p-8">
                 <ContactForm />

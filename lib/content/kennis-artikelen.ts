@@ -36,6 +36,28 @@ export type KennisArtikel = {
 
 export const KENNIS_ARTIKELEN: KennisArtikel[] = [
   {
+    slug: "stroom-terugleveren-zonnepanelen",
+    onderwerp: "zonnepanelen",
+    titel: "Wat gebeurt er met stroom die je zonnepanelen terugleveren?",
+    seoTitel: "Stroom terugleveren in 2027: wat houd je over? | Gijs",
+    beschrijving: "Waar blijft je teruggeleverde zonnestroom? Ontdek hoeveel je vanaf 2027 overhoudt aan teruglevering en bereken wat dit voor jou betekent.",
+    intro: "Waar blijft de zonnestroom die je niet zelf gebruikt en wat houd je daar vanaf 2027 aan over? Reken het uit met de teruglevercalculator.",
+    gepubliceerd: "2026-12-18",
+    // Foto: bestaande foto van de maatregelpagina zonnepanelen (geen nieuwe download).
+    afbeelding: { path: "/images/maatregelen/zonnepanelen/zonnepanelen-schuin-dak.jpg", alt: "Zonnepanelen op een schuin pannendak van een woning" },
+  },
+  {
+    slug: "warmtepomp-slecht-geisoleerd-huis",
+    onderwerp: "verwarming",
+    titel: "Heeft een warmtepomp zin in een slecht geïsoleerd huis?",
+    seoTitel: "Heeft een warmtepomp zin in een slecht geïsoleerd huis? | Gijs",
+    beschrijving: "Warmtepomp in een slecht geïsoleerd huis? Lees waarom eerst isoleren meer oplevert, welke isolatie RVO noemt en hoe je zelf test of je huis klaar is.",
+    intro: "Technisch kan het, maar eerst isoleren levert vaak meer op. Zo test je zelf of je huis klaar is voor een warmtepomp.",
+    gepubliceerd: "2026-12-18",
+    // Foto: Pexels 3100371 (wanderbug), Pexels-licentie. Eerder gedownload voor het rijtjeshuis-artikel, daar niet gebruikt.
+    afbeelding: { path: "/images/kennis/warmtepomp-isolatie/oudere-woningen-herfst.jpg", alt: "Oudere bakstenen woningen met een herfstboom in een woonstraat" },
+  },
+  {
     slug: "dubbele-energiebelasting-thuisbatterij-2027",
     onderwerp: "energie",
     titel: "Betaal je vanaf 2027 dubbele energiebelasting met een thuisbatterij?",

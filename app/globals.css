@@ -485,3 +485,13 @@ hr{border:0;border-top:var(--border-hairline);margin:var(--space-8) 0}
     .tabel-mobiel--naast tbody > tr > :not(:first-child)::before { font-size: inherit; font-weight: 400; text-align: left; }
   }
 }
+
+/* Kerstsluiting 2026 (lib/feestdagen.ts): meldingen verbergen buiten de periode of na wegklikken
+   van de balk, al vóór React laadt. Na 3 januari 2027 mag dit weg. */
+html[data-feestdagen="uit"] .feestdagen-melding,
+html[data-feestdagen-balk="weg"] .feestdagen-balk,
+html[data-feestdagen-kaart="weg"] .feestdagen-kaart { display: none; }
+/* Kaartje schuift van links in beeld (geen infaden), na een korte pauze zodat de pagina eerst staat. */
+@keyframes feestdagen-inschuiven { from { transform: translateX(calc(-100% - 32px)); } to { transform: none; } }
+.feestdagen-kaart-inschuiven { animation: feestdagen-inschuiven .7s cubic-bezier(.2,.8,.2,1) 1.2s both; }
+@media (prefers-reduced-motion: reduce) { .feestdagen-kaart-inschuiven { animation: none; } }

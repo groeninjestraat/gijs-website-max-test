@@ -14,6 +14,7 @@ import { ContentsquareLoader } from "@/components/consent/ContentsquareLoader";
 import { VercelAnalyticsLoader } from "@/components/consent/VercelAnalyticsLoader";
 import { PageViewTracker } from "@/components/consent/PageViewTracker";
 import { PhoneClickTracker } from "@/components/analytics/PhoneClickTracker";
+import { FEESTDAGEN_SCRIPT } from "@/lib/feestdagen";
 
 // Zelf-gehost via next/font/local (19-11-2026): next/font/google met Turbopack gaf hier altijd een
 // 500 ("next/font/google queries have exactly one entry"). Oorzaak: Google Fonts serveert Open Sans
@@ -47,8 +48,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="nl">
+    <html lang="nl" suppressHydrationWarning>
       <body className={`${openSans.variable} antialiased`}>
+        {/* Kerstsluiting 2026: verbergt de feestdagenmeldingen vóór het tekenen buiten de periode of na
+            wegklikken (zie lib/feestdagen.ts). suppressHydrationWarning op <html> is voor de
+            data-attributen die dit script zet. */}
+        <script dangerouslySetInnerHTML={{ __html: FEESTDAGEN_SCRIPT }} />
         <ConsentDefaultScript />
         <ConsentProvider>
           <SeoSchema/>

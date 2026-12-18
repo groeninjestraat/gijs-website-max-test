@@ -32,6 +32,7 @@ import { Input } from "@/components/ds/forms/Input";
 import { Stepper } from "@/components/ds/navigation/Stepper";
 import styles from "./WoningFlow.module.css";
 import { geldigTelefoonnummer } from "@/lib/telefoon";
+import { FeestdagenAanvraagRegel } from "@/components/Feestdagen";
 
 // Woningscan in drie stappen:
 //   1 Jouw woning         adres → foto → "Ja, dit klopt" (BAG/EP-Online: woningtype, bouwjaar, oppervlak, label)
@@ -619,6 +620,7 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
                   {/* Duidelijk wat we vragen en waarom, en het makkelijk houden: geen account, geen app (zie de tips
                       van Zivver over persoonsgegevens delen, gedeeld door Max op 18-11-2026). */}
                   <p className={styles.gegevensWaarom}>We vragen alleen wat nodig is om je advies op maat te maken. Geen account en geen nieuwsbrief.</p>
+                  <FeestdagenAanvraagRegel id="feestdagen-woningscan" className="mt-3" />
                 </>}
                   {scan.scanAfgerond ? (
                     <>
@@ -626,6 +628,7 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
                         {lokaleTest
                           ? <p>Lokale test geslaagd. Er is niets verstuurd: geen aanvraag in de database, geen mail en geen lead in Teamleader.</p>
                           : <p>Bedankt. Thom of Naud belt je om je vragen te beantwoorden.</p>}
+                        <FeestdagenAanvraagRegel id="feestdagen-woningscan-bedankt" className="mt-3" />
                       </div>
                       {TOON_PRIJSPLAN_NA_AANVRAAG && planMaatregelen.length > 0 && (
                         <FinancieelWoningplan

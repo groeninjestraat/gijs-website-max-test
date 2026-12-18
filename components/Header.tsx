@@ -7,6 +7,7 @@ import { Icon } from "@/components/ds/core/Icon";
 import { Button } from "@/components/ds/core/Button";
 import SocialLinks from "@/components/SocialLinks";
 import WhatsAppButton, { WhatsAppIcon, useWhatsAppLink, meldWhatsAppKlik } from "@/components/WhatsAppButton";
+import { FeestdagenBalk, FeestdagenKaart } from "@/components/Feestdagen";
 import styles from "./Header.module.css";
 
 type NavLink = { label: string; href: string; external?: boolean };
@@ -289,6 +290,8 @@ export default function Header() {
 
   return (
     <>
+    {/* Kerstsluiting: balk boven de (sticky) header, scrolt mee weg. Verdwijnt vanzelf na 3 januari. */}
+    <FeestdagenBalk />
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ""}`} onKeyDown={event => { if (event.key === "Escape" && mobileOpen) { setMobileOpen(false); mobileToggle.current?.focus(); } }}>
       {/* Hoofdbalk: licht en doorschijnend, 72px hoog (mobiel 64px); na scrollen donkergroen (zie .scrolled). */}
       <div className={styles.brandRow}>
@@ -424,6 +427,7 @@ export default function Header() {
         backdrop-filter, wat voor position:fixed-kinderen een eigen containing block zou maken
         (de knop zou dan tegen de headerbalk aan geplakt zitten in plaats van tegen het scherm). */}
     <WhatsAppButton />
+    <FeestdagenKaart />
     </>
   );
 }

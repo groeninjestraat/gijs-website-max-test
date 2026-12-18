@@ -73,6 +73,13 @@ export type AnalyticsEvent =
   // de eerste echte interactie (slider, invoerveld of herstelknop). Geen ingevulde waarden.
   | { name: "ems_calculator_used"; artikel: string }
   | { name: "zonnepanelen_rekenhulp_used"; artikel: string }
+  // Teruglevercalculator in het kennisartikel over stroom terugleveren: elk event hooguit één keer per
+  // weergave en nooit bij het laden van de voorbeeldwaarden. Geen ingevulde waarden, tarieven of uitkomsten.
+  // used = eerste echte interactie; completed = geldige berekening met eigen invoer (na het verlaten van
+  // een veld of een keuze); advanced_opened = uitgebreide berekening geopend. Geen lead: geen lead_created.
+  | { name: "teruglever_calculator_used"; artikel: string }
+  | { name: "teruglever_calculator_completed"; artikel: string }
+  | { name: "teruglever_calculator_advanced_opened"; artikel: string }
   | { name: "cta_clicked"; cta: string };
 
 export type AnalyticsErrorContext =
