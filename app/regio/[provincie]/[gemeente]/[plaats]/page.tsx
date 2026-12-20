@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { createMetadata } from "@/lib/seo";
 import { REGIO_PLAATSEN, getProvincie, getGemeente, getPlaats, plaatsenVan, regioPad } from "@/lib/content/regio";
 import { getLokaleInhoud } from "@/lib/content/regio-lokaal";
+import { plaatsBeschrijving } from "@/lib/content/regio-meta";
 import { getPlaatsVerhaal, getGemeenteVerhaal } from "@/lib/content/gemeente-verhalen";
 import { LokalePagina } from "@/components/regio/LokalePagina";
 import { LokaalProfielPagina } from "@/components/regio/LokaalProfielPagina";
@@ -51,10 +52,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return createMetadata(
     pad,
     `Isolatie in ${k.naam} | Gijs`,
-    // Eén vermelding van de gemeentenaam (niet twee): de algemene "isoleren in {gemeente}"-zoekintentie
-    // hoort bij de gemeentepagina zelf. Deze pagina draait om {k.naam}, met een verwijzing naar de
-    // gemeentepagina voor de bredere informatie (subsidies, overige wijken).
-    `Woning isoleren in ${k.naam}? Bekijk de isolatiemaatregelen en de subsidies die gelden in de gemeente ${g.naam}.`,
+    plaatsBeschrijving(k.naam, g.naam, g.slug),
     k.indexeerbaar && g.indexeerbaar,
     ogBeeld,
   );
