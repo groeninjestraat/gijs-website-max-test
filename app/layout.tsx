@@ -11,6 +11,7 @@ import { CookieSettingsModal } from "@/components/consent/CookieSettingsModal";
 import { GtmLoader } from "@/components/consent/GtmLoader";
 import { ClarityLoader } from "@/components/consent/ClarityLoader";
 import { ContentsquareLoader } from "@/components/consent/ContentsquareLoader";
+import { RampifyTrackerLoader } from "@/components/consent/RampifyTrackerLoader";
 import { VercelAnalyticsLoader } from "@/components/consent/VercelAnalyticsLoader";
 import { PageViewTracker } from "@/components/consent/PageViewTracker";
 import { PhoneClickTracker } from "@/components/analytics/PhoneClickTracker";
@@ -63,6 +64,7 @@ export default function RootLayout({
           <GtmLoader />
           <ClarityLoader />
           <ContentsquareLoader />
+          <RampifyTrackerLoader />
           <VercelAnalyticsLoader />
           <PageViewTracker />
           <PhoneClickTracker />
