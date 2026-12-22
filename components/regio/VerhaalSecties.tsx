@@ -27,7 +27,7 @@ export function AdviseurFoto({ src, alt, className }: { src: string; alt: string
   );
 }
 
-export function AdviseurBlok({ foto, naam, titel, knopTekst = "Vraag een gratis energiescan aan", plaats = "regio_adviseurblok", compact = false, children }: {
+export function AdviseurBlok({ foto, naam, titel, knopTekst = "Vraag een gratis energiescan aan", plaats = "regio_adviseurblok", compact = false, rustig = false, children }: {
   foto: { src: string; alt: string };
   /** Voornaam van de adviseur; toont een naamregel boven de kop. */
   naam?: string;
@@ -37,10 +37,31 @@ export function AdviseurBlok({ foto, naam, titel, knopTekst = "Vraag een gratis 
   plaats?: string;
   /** Smallere variant met kleinere foto, voor naast een tekstkolom; vult de hoogte van die kolom. */
   compact?: boolean;
+  /** Bij `compact`: zonder gekleurd vlak, met alleen een dunne lijn naast de tekstkolom. */
+  rustig?: boolean;
   children: React.ReactNode;
 }) {
   const knop = (
     <WhatsAppTrackedButton plaats={plaats} href="https://wa.me/31742340777?text=Ik%20wil%20graag%20een%20gratis%20energiescan%20plannen%20via%20de%20website%20van%20Gijs" size="md" iconRight="arrow-right" className="self-start">{knopTekst}</WhatsAppTrackedButton>
+  );
+  if (compact && rustig) return (
+    <div className="flex w-full flex-col gap-6 border-t border-[var(--border-default)] pt-8 lg:border-t-0 lg:border-l lg:pt-1 lg:pl-12">
+      <div className="flex items-center gap-5">
+        <AdviseurFoto src={foto.src} alt={foto.alt} className="size-24 lg:size-28" />
+        <div className="flex flex-col gap-0.5">
+          {naam && <p className="text-[19px] font-bold tracking-[-0.01em] text-[var(--gijs-donkergroen)]">{naam}</p>}
+          <p className="text-[15px] text-[var(--text-muted)]">Adviseur bij Gijs</p>
+        </div>
+      </div>
+      <div className="flex flex-col gap-3">
+        <h3 className="text-[clamp(1.25rem,1.05rem+0.6vw,1.625rem)] font-bold leading-[1.2] tracking-[-0.02em] text-[var(--gijs-donkergroen)] [text-wrap:balance]">{titel}</h3>
+        {children}
+      </div>
+      <div className="flex flex-col gap-3">
+        {knop}
+        <p className="text-sm text-[var(--text-muted)]">Gratis en vrijblijvend, bij jou thuis.</p>
+      </div>
+    </div>
   );
   // Naast een tekstkolom: visitekaart die de hele kolomhoogte gebruikt, knop onderaan.
   if (compact) return (

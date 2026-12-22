@@ -19,7 +19,9 @@ import { Icon } from "@/components/ds/core/Icon";
 import { ALGEMENE_ARTIKELEN } from "@/components/regio/RegioArtikelen";
 import { ArtikelKaarten } from "@/components/kennis/ArtikelKaarten";
 import { HOOFDSTUKKEN } from "@/lib/content/zo-werkt-gijs";
-import { ISOLATIE_REGIO_LINKS } from "@/lib/content/isolatie-regio";
+import { ISOLATIE_REGIO_LINKS, PROVINCIE_ISOLATIE_ANTWOORD, REGIO_SEO } from "@/lib/content/isolatie-regio";
+import { IsolatieAntwoordSectie } from "@/components/regio/LokaleSecties";
+import { AdviseurBlok, ADVISEUR_FOTO } from "@/components/regio/VerhaalSecties";
 
 type Props = { params: Promise<{ provincie: string }> };
 export const dynamicParams = false;
@@ -31,8 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   return createMetadata(
     regioPad(p.slug),
-    `Isoleren en verduurzamen in ${p.naam} | Gijs`,
-    `Isolatie en installaties voor jouw woning in ${p.naam}: isolatiemaatregelen, warmtepomp en zonnepanelen, subsidies en de gratis energiescan aan huis. Kies hieronder je gemeente.`,
+    REGIO_SEO[p.slug]?.title ?? `Isoleren en verduurzamen in ${p.naam} | Gijs`,
+    REGIO_SEO[p.slug]?.description ?? `Isolatie en installaties voor jouw woning in ${p.naam}: isolatiemaatregelen, warmtepomp en zonnepanelen, subsidies en de gratis energiescan aan huis. Kies hieronder je gemeente.`,
     p.indexeerbaar,
   );
 }
@@ -57,10 +59,10 @@ export default async function ProvinciePage({ params }: Props) {
             {p.slug === "flevoland" ? (
               <p className="text-zinc-600">
                 Flevoland is de jongste provincie van Nederland. Bijna alle woningen zijn gebouwd nadat de polders
-                werden drooggelegd, en in steden als Almere en Lelystad zijn er geen woningen van voor 1975. Isolatie
-                is daardoor bij velen al aanwezig — de vraag is eerder wat de logische volgende stap is. Denk aan
-                zonnepanelen, een warmtepomp of slimmer gebruik van zelf opgewekte stroom. Gijs kijkt onafhankelijk
-                wat bij jouw woning past.
+                werden drooggelegd. In Almere en Zeewolde staan vrijwel geen woningen van vóór 1975. Isolatie is daar
+                meestal al aanwezig. De vraag is dan wat de logische volgende stap is, zoals extra dakisolatie,
+                zonnepanelen of een warmtepomp. In de Noordoostpolder en op Urk staan meer oudere huizen. Daar is
+                isoleren vaak de eerste stap.
               </p>
             ) : (
               <p className="text-zinc-600">
@@ -136,6 +138,16 @@ export default async function ProvinciePage({ params }: Props) {
           {p.slug === "flevoland" && <FlevolandDataKaarten />}
           <IsolatieInstallatiesSectie defaultTab={p.slug === "flevoland" ? "installaties" : "isolatie"} />
         </section>
+
+        {PROVINCIE_ISOLATIE_ANTWOORD[p.slug] && (
+          <IsolatieAntwoordSectie a={PROVINCIE_ISOLATIE_ANTWOORD[p.slug]} className="scroll-mt-40 mb-16" naast={
+            <AdviseurBlok compact rustig foto={ADVISEUR_FOTO.naud} naam="Naud" titel={`Naud kijkt graag in ${p.naam} met je mee`}>
+              <p className="text-[15px] leading-relaxed text-zinc-700 [text-wrap:pretty]">
+                Van een polderwoning uit de jaren vijftig tot een nieuwer huis in Almere: elk dak is anders. Naud bekijkt bij jou thuis wat er al zit en welke stap het meeste oplevert.
+              </p>
+            </AdviseurBlok>
+          } />
+        )}
 
         {/* Subsidies: uitleg links, rechts de subsidiecheck met postcode en huisnummer, die direct naar de
             regelingen voor dat adres gaat (Milieu Centraal, zie components/subsidie). */}

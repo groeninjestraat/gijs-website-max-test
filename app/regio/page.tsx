@@ -27,6 +27,11 @@ export default function RegioPage() {
             landelijke subsidies werken. Gemeentelijke subsidies verschillen per gemeente: die controleer je bij je
             eigen gemeente.
           </p>
+          <p className="text-zinc-600">
+            Woon je in de polder? Lees dan wanneer{" "}
+            <Link href="/regio/flevoland#isoleren" className="font-semibold text-[var(--accent-700)] underline underline-offset-4">dakisolatie in Flevoland</Link>{" "}
+            zinvol is.
+          </p>
         </header>
 
         <section id="provincies" className="scroll-mt-40 mb-16">

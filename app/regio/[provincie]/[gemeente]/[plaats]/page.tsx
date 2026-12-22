@@ -10,7 +10,7 @@ import { LokalePagina } from "@/components/regio/LokalePagina";
 import { LokaalProfielPagina } from "@/components/regio/LokaalProfielPagina";
 import { sfeerFoto } from "@/lib/content/hero-sfeerfoto";
 import { basisPagina } from "@/lib/content/lokaal-profiel-adapter";
-import { PLAATS_ISOLATIE_ANTWOORD } from "@/lib/content/isolatie-regio";
+import { PLAATS_ISOLATIE_ANTWOORD, REGIO_SEO } from "@/lib/content/isolatie-regio";
 import { GemeenteVerhaalPagina, type VerhaalKern } from "@/components/regio/GemeenteVerhaalPagina";
 
 type Props = { params: Promise<{ provincie: string; gemeente: string; plaats: string }> };
@@ -48,13 +48,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // Een plaats met eigen, unieke inhoud mag geïndexeerd worden, ook als de bovenliggende
   // gemeentepagina alleen een eenvoudig overzicht is (Berkum onder Zwolle).
   if (lokaal) return createMetadata(pad, lokaal.seo.title, lokaal.seo.description, k.indexeerbaar, ogBeeld);
+  const eigenSeo = REGIO_SEO[`${g.slug}/${k.slug}`];
   return createMetadata(
     pad,
-    `Isolatie in ${k.naam} | Gijs`,
+    eigenSeo?.title ?? `Isolatie in ${k.naam} | Gijs`,
     // Eén vermelding van de gemeentenaam (niet twee): de algemene "isoleren in {gemeente}"-zoekintentie
     // hoort bij de gemeentepagina zelf. Deze pagina draait om {k.naam}, met een verwijzing naar de
     // gemeentepagina voor de bredere informatie (subsidies, overige wijken).
-    `Woning isoleren in ${k.naam}? Bekijk de isolatiemaatregelen en de subsidies die gelden in de gemeente ${g.naam}.`,
+    eigenSeo?.description ?? `Woning isoleren in ${k.naam}? Bekijk de isolatiemaatregelen en de subsidies die gelden in de gemeente ${g.naam}.`,
     k.indexeerbaar && g.indexeerbaar,
     ogBeeld,
   );
