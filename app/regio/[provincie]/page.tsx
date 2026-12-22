@@ -203,7 +203,11 @@ export default async function ProvinciePage({ params }: Props) {
             </ol>
             <div className="flex flex-col gap-3">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-media)] bg-[var(--surface-muted)]">
-                <Image src="/images/zo-werkt-gijs/zo_werkt_gijs_hero.jpeg" alt="Twee bewoners bekijken samen hun woning vanaf de stoep" fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+                {/* Max wil geen AI-personen; de andere provincies volgen na hun lopende meting (Utrecht 25-12, Gelderland en Overijssel 17-01). */}
+                <Image
+                  src={p.slug === "flevoland" ? "/images/kennis/zonnepanelen/zonnepanelen-blauwe-lucht.jpg" : "/images/zo-werkt-gijs/zo_werkt_gijs_hero.jpeg"}
+                  alt={p.slug === "flevoland" ? "Zonnepanelen in de zon onder een blauwe lucht" : "Twee bewoners bekijken samen hun woning vanaf de stoep"}
+                  fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
               </div>
               <Link href="/zo-werkt-gijs" className="text-sm font-semibold text-[var(--accent-700)] hover:text-[var(--gijs-donkergroen)] inline-flex items-center gap-1 no-underline">
                 Lees hoe Gijs werkt <Icon name="arrow-right" size="sm" />

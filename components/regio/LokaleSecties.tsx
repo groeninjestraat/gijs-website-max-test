@@ -306,6 +306,25 @@ export function IsolatieAntwoordSectie({ a, className, naast }: { a: NonNullable
           ))}
         </ul>
       )}
+      {a.feiten && (
+        <div className="mt-14 md:mt-20">
+          <h3 className="text-[clamp(1.375rem,1.2rem+0.8vw,1.75rem)] font-bold leading-tight tracking-[-0.025em] text-[var(--gijs-donkergroen)] [text-wrap:balance]">{a.feiten.h3}</h3>
+          <dl className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-x-10">
+            {a.feiten.lijst.map(f => (
+              <div key={f.label} className="flex flex-col gap-2 border-t border-[var(--border-default)] pt-6">
+                <dt className="flex flex-col gap-2">
+                  <span className="text-[clamp(2rem,1.7rem+1.2vw,2.625rem)] font-bold leading-none tracking-[-0.04em] text-[var(--gijs-donkergroen)]">{f.waarde}</span>
+                  <span className="text-[15px] font-semibold leading-snug text-[var(--gijs-donkergroen)]">{f.label}</span>
+                </dt>
+                <dd className={`m-0 ${KAARTTEKST}`}>{f.tekst}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={BRON + " mt-6"}>
+            Bron: <a href={a.feiten.bronUrl} target="_blank" rel="noopener noreferrer" className={BRONLINK}>AlleCijfers.nl</a>. Energielabels uit 2026, overige cijfers uit 2025.
+          </p>
+        </div>
+      )}
       {onderdelen.length > 0 && !fotokaarten && (
         <div className={`${naast ? "mt-8 lg:mt-5" : "mt-10 md:mt-12"} grid grid-cols-1 gap-4 lg:gap-5 ${onderdelen.length > 1 ? "md:grid-cols-2" : ""}`}>
           {onderdelen.map(o => (

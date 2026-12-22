@@ -140,6 +140,9 @@ export type GemeenteVerhaal = {
     rustig?: boolean;
     /** Eigen tekst bij de adviseur; {naam} wordt Thom of Naud. */
     adviseurTekst?: string;
+    /** Drie positieve, uitnodigende cijfers over de plaats (AlleCijfers.nl, dec 2026). Geen cijfers die
+     *  bewoners afschrikken, zoals slechte energielabels of een hoog gasverbruik. */
+    feiten?: { h3: string; lijst: { waarde: string; label: string; tekst: string }[]; bronUrl: string };
   };
   /** Optioneel: direct antwoord bovenaan de subsidiesectie, vóór de standaardtekst. */
   subsidieAntwoord?: Alinea[];
@@ -1080,7 +1083,7 @@ const OLDENZAAL: GemeenteVerhaal = {
     lead: "Het bouwjaar zegt veel over hoe een huis gebouwd is. Zo is de woningvoorraad van Oldenzaal verdeeld, en dit betekent het voor isolatie.",
     kerncijfers: [
       { waarde: "14.974", label: "woningen" },
-      { waarde: "€360.000", label: "gem. WOZ-waarde" },
+      { waarde: "€397.000", label: "gem. WOZ-waarde" },
       { waarde: "~34%", label: "tussenwoning" },
       { waarde: "13%", label: "gebouwd vóór 1945" },
     ],
@@ -1163,6 +1166,15 @@ const OLDENZAAL: GemeenteVerhaal = {
   },
   isolatieAntwoord: {
     rustig: true,
+    feiten: {
+      h3: "Oldenzaal is al goed op weg",
+      lijst: [
+        { waarde: "44%", label: "van de woningen heeft zonnepanelen", tekst: "Landelijk is dat 37 procent. Heb jij ook al panelen? Dan is een warm en comfortabel huis een mooie volgende stap." },
+        { waarde: "72%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "De meeste huizen hebben dus al een goede basis. Vaak zijn er nog maar een paar stappen nodig voor meer comfort." },
+        { waarde: "76%", label: "van de woningen is een eengezinswoning", tekst: "Fijn, want met een eigen huis kies je meestal zelf wat je aanpakt en wanneer." },
+      ],
+      bronUrl: "https://allecijfers.nl/gemeente/oldenzaal/",
+    },
     eyebrow: "Isolatie in Oldenzaal",
     h2: "Op zoek naar een isolatiebedrijf in Oldenzaal?",
     alineas: [
@@ -1170,9 +1182,9 @@ const OLDENZAAL: GemeenteVerhaal = {
       ["Gijs bekijkt daarom eerst je hele woning tijdens een gratis energiescan aan huis. Daarna regelen we de uitvoering door vakspecialisten. Je hebt één aanspreekpunt, van het eerste gesprek tot het werk klaar is."],
     ],
     onderdelen: [
-      { h3: "Spouwmuurisolatie in Oldenzaal", alineas: [["Naoorlogse huizen in Zuid-Berghuizen, Glinde-Hooiland en De Thij hebben vaak een spouwmuur met weinig of geen isolatie. Met een kleine camera bekijken we wat er in de spouw zit en of die breed genoeg is. Het isoleren zelf duurt meestal één dag."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
-      { h3: "Dakisolatie in Oldenzaal", alineas: [["In Het Inslag-De Kleies is 37 procent van de woningen van vóór 1945. Zulke huizen hebben niet altijd een spouw die je kunt vullen. Dan is het dak vaak een logischere plek om te beginnen. Isoleren kan in veel gevallen van binnenuit."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-      { h3: "Vloerisolatie in Oldenzaal", alineas: [["Koude voeten in een huis uit de jaren zeventig of tachtig? Dan kan de muur al geïsoleerd zijn en de vloer nog niet. Is je kruipruimte droog, goed bereikbaar en minimaal 45 centimeter hoog? Dan kan de isolatie tegen de onderkant van de vloer."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+      { h3: "Spouwmuurisolatie in Oldenzaal", alineas: [["Naoorlogse huizen in Zuid-Berghuizen, Glinde-Hooiland en De Thij hebben vaak een spouwmuur met weinig of geen isolatie. Met een kleine camera bekijken we wat er in de spouw zit en of die breed genoeg is. Het isoleren zelf duurt meestal één dag."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+      { h3: "Dakisolatie in Oldenzaal", alineas: [["In Het Inslag-De Kleies is 37 procent van de woningen van vóór 1945. Zulke huizen hebben niet altijd een spouw die je kunt vullen. Dan is het dak vaak een logischere plek om te beginnen. Isoleren kan in veel gevallen van binnenuit."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+      { h3: "Zonnepanelen in Oldenzaal", alineas: [["Woon je in een nieuwere wijk, zoals De Graven Es? Dan is je huis meestal al goed geïsoleerd en kan eigen stroom een mooie volgende stap zijn. We kijken naar de richting van je dak, de schaduw en je stroomverbruik."]], afbeelding: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
     ],
     adviseurTekst: "Een huis in De Thij vraagt iets anders dan een vooroorlogs huis in de Binnenstad. {naam} kijkt bij jou thuis wat er al zit en maakt er een helder plan van.",
   },
@@ -6261,6 +6273,15 @@ const ZWARTEWATERLAND: GemeenteVerhaal = {
   },
   isolatieAntwoord: {
     rustig: true,
+    feiten: {
+      h3: "Zwartewaterland is al goed op weg",
+      lijst: [
+        { waarde: "53%", label: "van de woningen heeft zonnepanelen", tekst: "Dat is veel meer dan de 37 procent in heel Nederland. Isoleren past daar goed bij: zo blijft je huis ook langer warm." },
+        { waarde: "75%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "Drie op de vier dus. Er is al veel gedaan. Gijs kijkt welke stap jouw huis nog fijner maakt." },
+        { waarde: "87%", label: "van de woningen is een eengezinswoning", tekst: "Met een eigen huis kies je meestal zelf wat je aanpakt en wanneer. Je kunt het ook rustig in stappen doen." },
+      ],
+      bronUrl: "https://allecijfers.nl/gemeente/zwartewaterland/",
+    },
     eyebrow: "Isolatie in Zwartewaterland",
     h2: "Op zoek naar een isolatiebedrijf in Zwartewaterland?",
     alineas: [
@@ -6268,9 +6289,9 @@ const ZWARTEWATERLAND: GemeenteVerhaal = {
       ["Gijs kijkt daarom naar je hele woning. Daarna regelen we de uitvoering door vakspecialisten en houden we het overzicht. Zo heb je in Hasselt, Genemuiden, Zwartsluis en Mastenbroek één aanspreekpunt."],
     ],
     onderdelen: [
-      { h3: "Spouwmuurisolatie in Genemuiden en Hasselt", alineas: [["Genemuiden en Hasselt zijn in stappen gegroeid. Daardoor verschilt het per straat of er al isolatie in de spouw zit. We kijken eerst met een kleine camera in de muur. Is de spouw geschikt? Dan is het isoleren meestal in één dag klaar."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
-      { h3: "Dakisolatie in Zwartsluis", alineas: [["In Zwartsluis is 15 procent van de woningen van vóór 1945 en 23 procent uit de jaren 1965 tot 1975. Bij de oudste huizen ontbreekt een spouw soms. Dan kijken we als eerste naar het dak of naar beter glas."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/zolder-na.jpg", alt: "Schuin dak dat van binnenuit is geïsoleerd", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-      { h3: "Vloerisolatie in Zwartewaterland", alineas: [["Een koude vloer aanpakken kan vaak vanuit de kruipruimte. Die moet droog zijn, goed geventileerd en minimaal 45 centimeter hoog. Past dat niet? Dan bekijken we of isolatie op de bodem van de kruipruimte een oplossing is."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+      { h3: "Spouwmuurisolatie in Genemuiden en Hasselt", alineas: [["Genemuiden en Hasselt zijn in stappen gegroeid. Daardoor verschilt het per straat of er al isolatie in de spouw zit. We kijken eerst met een kleine camera in de muur. Is de spouw geschikt? Dan is het isoleren meestal in één dag klaar."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+      { h3: "Dakisolatie in Zwartsluis", alineas: [["In Zwartsluis is 15 procent van de woningen van vóór 1945 en 23 procent uit de jaren 1965 tot 1975. Bij de oudste huizen ontbreekt een spouw soms. Dan kijken we als eerste naar het dak of naar beter glas."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+      { h3: "Zonnepanelen in Zwartewaterland", alineas: [["Eigen stroom van je dak? Of dat past, hangt af van de richting, de schaduw en wat je zelf verbruikt. Gijs bekijkt ook of je dak eerst isolatie kan gebruiken. Dan pak je het in de goede volgorde aan."]], afbeelding: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
     ],
     adviseurTekst: "Een tussenwoning in Genemuiden of een vrijstaand huis bij Mastenbroek: {naam} komt graag bij je langs en vertelt eerlijk welke stap het meeste oplevert.",
   },
@@ -6689,10 +6710,10 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     woningen: {
       lead: "Het bouwjaar zegt veel over hoe een huis gebouwd is. Zo is de woningvoorraad van Berkelland verdeeld.",
       kerncijfers: [
-        { waarde: "19.525", label: "woningen" },
-        { waarde: "81%", label: "eengezinswoningen" },
+        { waarde: "20.015", label: "woningen" },
+        { waarde: "80%", label: "eengezinswoningen" },
         { waarde: "85%", label: "gebouwd vóór 2000" },
-        { waarde: "68%", label: "koopwoningen" },
+        { waarde: "69%", label: "koopwoningen" },
       ],
       bouwperiodes: [
         { label: "Vóór 1975", percentage: 47, tekst: "Vaak gebouwd met weinig of geen isolatie. De spouw is regelmatig nog leeg; dak en vloer zijn vaak de eerste winst." },
@@ -6700,7 +6721,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         { label: "Na 2000", percentage: 15, tekst: "Vaak al redelijk tot goed geïsoleerd. De winst zit vaker in beter glas, zonnepanelen of de overstap naar een warmtepomp." },
       ],
       voetnoot: "Het bouwjaar is een eerste indicatie, geen conclusie: veel woningen zijn later al verbeterd. Gijs kijkt altijd naar jouw eigen huis.",
-      bron: { naam: "CBS Kerncijfers wijken en buurten 2022", url: "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84799NED" },
+      bron: { naam: "CBS via AlleCijfers.nl, 2025 (bouwjaren: CBS, 2022)", url: "https://allecijfers.nl/gemeente/berkelland/" },
     },
     lokaal: {
       titel: "Wijken in gemeente Berkelland",
@@ -6727,6 +6748,15 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     },
     isolatieAntwoord: {
       rustig: true,
+      feiten: {
+        h3: "Berkelland is al goed op weg",
+        lijst: [
+          { waarde: "49%", label: "van de woningen heeft zonnepanelen", tekst: "Bijna de helft wekt dus zelf stroom op. Landelijk is dat 37 procent. Nieuwe kozijnen of isolatie zijn een mooie aanvulling." },
+          { waarde: "69%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "Er is dus al veel gedaan. Gijs kijkt of kozijnen, glas of isolatie jouw huis nog comfortabeler maken." },
+          { waarde: "13%", label: "van de woningen wordt vooral elektrisch verwarmd", tekst: "Landelijk is dat 10 procent. Een warmtepomp werkt het fijnst in een huis dat de warmte goed vasthoudt." },
+        ],
+        bronUrl: "https://allecijfers.nl/gemeente/berkelland/",
+      },
       eyebrow: "Isolatie en kozijnen in Berkelland",
       h2: "Kunststof kozijnen of isolatie laten plaatsen in Berkelland",
       alineas: [
@@ -6735,8 +6765,8 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
       ],
       onderdelen: [
         { h3: "Kunststof kozijnen in Berkelland", alineas: [["Zijn je kozijnen aan vervanging toe? Dan is dat een goed moment om meteen beter glas te nemen. Kunststof vraagt weinig onderhoud en is leverbaar in alle RAL-kleuren. Past houtlook beter bij jouw huis of boerderij? Dat kan ook."]], afbeelding: "/images/maatregelen/kozijnen/kozijnen-hero.jpg", alt: "Kunststof kozijn in een bakstenen gevel", link: { tekst: "Lees over kozijnen", href: "/maatregelen/kozijnen" } },
-        { h3: "Eerst isoleren of eerst kozijnen?", alineas: [["Zijn je kozijnen nog goed, dan levert isolatie van dak, muur of vloer vaak meer comfort op. Soms kan nieuw glas in het bestaande kozijn. Gijs zet de opties voor jouw huis naast elkaar, zodat je niet te vroeg iets vervangt."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-        { h3: "Zonnepanelen in Borculo en omgeving", alineas: [["Een vrijstaand huis of een schuur heeft vaak veel dakruimte. Of zonnepanelen passen, hangt af van de richting, de schaduw en je eigen stroomverbruik. We kijken ook of het dak eerst isolatie nodig heeft."]], afbeelding: "/images/maatregelen/zonnepanelen/zonnepanelen-schuin-dak.jpg", alt: "Zonnepanelen op een schuin pannendak", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
+        { h3: "Eerst isoleren of eerst kozijnen?", alineas: [["Zijn je kozijnen nog goed, dan levert isolatie van dak, muur of vloer vaak meer comfort op. Soms kan nieuw glas in het bestaande kozijn. Gijs zet de opties voor jouw huis naast elkaar, zodat je niet te vroeg iets vervangt."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Zonnepanelen in Borculo en omgeving", alineas: [["Een vrijstaand huis of een schuur heeft vaak veel dakruimte. Of zonnepanelen passen, hangt af van de richting, de schaduw en je eigen stroomverbruik. We kijken ook of het dak eerst isolatie nodig heeft."]], afbeelding: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
       ],
       adviseurTekst: "Nieuwe kozijnen in Eibergen of een koude boerderij bij Ruurlo: {naam} kijkt bij jou thuis wat het meeste verschil maakt.",
     },
@@ -7329,10 +7359,10 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     woningen: {
       lead: "Het bouwjaar zegt veel over hoe een huis gebouwd is. Zo is de woningvoorraad van Ede verdeeld.",
       kerncijfers: [
-        { waarde: "49.152", label: "woningen" },
-        { waarde: "69%", label: "eengezinswoningen" },
+        { waarde: "52.757", label: "woningen" },
+        { waarde: "67%", label: "eengezinswoningen" },
         { waarde: "77%", label: "gebouwd vóór 2000" },
-        { waarde: "66%", label: "koopwoningen" },
+        { waarde: "65%", label: "koopwoningen" },
       ],
       bouwperiodes: [
         { label: "Vóór 1975", percentage: 42, tekst: "Vaak gebouwd met weinig of geen isolatie. De spouw is regelmatig nog leeg; dak en vloer zijn vaak de eerste winst." },
@@ -7340,7 +7370,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         { label: "Na 2000", percentage: 23, tekst: "Vaak al redelijk tot goed geïsoleerd. De winst zit vaker in beter glas, zonnepanelen of de overstap naar een warmtepomp." },
       ],
       voetnoot: "Het bouwjaar is een eerste indicatie, geen conclusie: veel woningen zijn later al verbeterd. Gijs kijkt altijd naar jouw eigen huis.",
-      bron: { naam: "CBS Kerncijfers wijken en buurten 2022", url: "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84799NED" },
+      bron: { naam: "CBS via AlleCijfers.nl, 2025 (bouwjaren: CBS, 2022)", url: "https://allecijfers.nl/gemeente/ede/" },
     },
     lokaal: {
       titel: "Wijken in gemeente Ede",
@@ -7374,16 +7404,25 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     },
     isolatieAntwoord: {
       rustig: true,
+      feiten: {
+        h3: "Ede is al goed op weg",
+        lijst: [
+          { waarde: "77%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "De meeste huizen hebben dus al een goede basis. Gijs kijkt met welke stap jouw huis nog comfortabeler wordt." },
+          { waarde: "18%", label: "van de woningen is al aardgasvrij", tekst: "Landelijk is dat 12 procent. Wil jij dat later ook? Met goede isolatie zet je nu al een slimme eerste stap." },
+          { waarde: "38%", label: "van de woningen heeft zonnepanelen", tekst: "Denk jij ook aan panelen? Dan kun je het dak meteen laten isoleren en alles in één plan zetten." },
+        ],
+        bronUrl: "https://allecijfers.nl/gemeente/ede/",
+      },
       eyebrow: "Isolatie in Ede",
       h2: "Isolatie laten plaatsen in Ede",
       alineas: [
-        ["De gemeente Ede telt ruim 49.000 woningen, van boerderijen bij Otterlo tot rijtjeshuizen in Ede-West. Bij huizen van vóór 1975 zijn dak, muren en vloer vaak niet of nauwelijks geïsoleerd. In Kernhem zijn de meeste woningen van na 2000. Daar is de basis meestal al op orde."],
+        ["De gemeente Ede telt bijna 53.000 woningen, van boerderijen bij Otterlo tot rijtjeshuizen in Ede-West. Bij huizen van vóór 1975 zijn dak, muren en vloer vaak niet of nauwelijks geïsoleerd. In Kernhem zijn de meeste woningen van na 2000. Daar is de basis meestal al op orde."],
         ["Een adviseur van Gijs zet de mogelijkheden voor jouw huis naast elkaar. Wil je verder? Dan regelen we de uitvoering door vakspecialisten, ook in Bennekom, Lunteren en Ederveen. Je hoeft niet zelf verschillende isolatiebedrijven te bellen."],
       ],
       onderdelen: [
-        { h3: "Dakisolatie in Ede", alineas: [["Is je zolder in de winter koud en in de zomer erg warm? Dan is het dak een goede plek om te beginnen. Gijs werkt met houtvezel, inblaaswol en isolatiefolie. Wat past, hangt af van je dak en de ruimte die er is."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-        { h3: "Spouwmuurisolatie in Ede", alineas: [["In Veldhuizen en Ede-Oost is het overgrote deel van de woningen van vóór 2000. Of de spouw daar nog leeg is, verschilt per huis. We controleren dat eerst met een kleine camera. Zo betaal je niet voor isolatie die er al in zit."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
-        { h3: "Vloerisolatie in Ede en Bennekom", alineas: [["Blijft de begane grond koud terwijl de verwarming aanstaat? Dan kan isolatie onder de vloer helpen. Daarvoor is een kruipruimte nodig die droog, goed bereikbaar en minimaal 45 centimeter hoog is."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+        { h3: "Dakisolatie in Ede", alineas: [["Is je zolder in de winter koud en in de zomer erg warm? Dan is het dak een goede plek om te beginnen. Gijs werkt met houtvezel, inblaaswol en isolatiefolie. Wat past, hangt af van je dak en de ruimte die er is."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Spouwmuurisolatie in Ede", alineas: [["In Veldhuizen en Ede-Oost is het overgrote deel van de woningen van vóór 2000. Of de spouw daar nog leeg is, verschilt per huis. We controleren dat eerst met een kleine camera. Zo betaal je niet voor isolatie die er al in zit."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Zonnepanelen in Ede en Bennekom", alineas: [["Bij een huis met bomen eromheen is schaduw belangrijk. We kijken daarom eerst hoeveel zon je dak echt krijgt. Daarna bepalen we hoeveel panelen passen bij wat je zelf aan stroom gebruikt."]], afbeelding: "/images/kennis/zonnepanelen/panelen-blauwe-lucht.jpg", alt: "Zonnepanelen onder een blauwe lucht met wolken", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
       ],
       adviseurTekst: "Van een boerderij bij Otterlo tot een rijtjeshuis in Veldhuizen: {naam} bekijkt bij jou thuis wat er al zit en waar je het beste kunt beginnen.",
     },
@@ -8798,10 +8837,10 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     woningen: {
       lead: "Het bouwjaar zegt veel over hoe een huis gebouwd is. Zo is de woningvoorraad van Scherpenzeel verdeeld.",
       kerncijfers: [
-        { waarde: "4.002", label: "woningen" },
-        { waarde: "84%", label: "eengezinswoningen" },
+        { waarde: "4.265", label: "woningen" },
+        { waarde: "85%", label: "eengezinswoningen" },
         { waarde: "79%", label: "gebouwd vóór 2000" },
-        { waarde: "72%", label: "koopwoningen" },
+        { waarde: "73%", label: "koopwoningen" },
       ],
       bouwperiodes: [
         { label: "Vóór 1975", percentage: 43, tekst: "Vaak gebouwd met weinig of geen isolatie. De spouw is regelmatig nog leeg; dak en vloer zijn vaak de eerste winst." },
@@ -8809,7 +8848,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         { label: "Na 2000", percentage: 21, tekst: "Vaak al redelijk tot goed geïsoleerd. De winst zit vaker in beter glas, zonnepanelen of de overstap naar een warmtepomp." },
       ],
       voetnoot: "Het bouwjaar is een eerste indicatie, geen conclusie: veel woningen zijn later al verbeterd. Gijs kijkt altijd naar jouw eigen huis.",
-      bron: { naam: "CBS Kerncijfers wijken en buurten 2022", url: "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84799NED" },
+      bron: { naam: "CBS via AlleCijfers.nl, 2025 (bouwjaren: CBS, 2022)", url: "https://allecijfers.nl/gemeente/scherpenzeel/" },
     },
     lokaal: {
       titel: "Wijken in gemeente Scherpenzeel",
@@ -8832,6 +8871,15 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     },
     isolatieAntwoord: {
       rustig: true,
+      feiten: {
+        h3: "Scherpenzeel is al goed op weg",
+        lijst: [
+          { waarde: "44%", label: "van de woningen heeft zonnepanelen", tekst: "Landelijk is dat 37 procent. Heb jij ook al panelen? Dan is een warm en comfortabel huis een mooie volgende stap." },
+          { waarde: "76%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "Drie op de vier dus. De basis is vaak al goed. Gijs kijkt welke stap jouw huis nog fijner maakt." },
+          { waarde: "85%", label: "van de woningen is een eengezinswoning", tekst: "Met een eigen huis kies je meestal zelf wat je aanpakt. Dat hoeft ook niet allemaal tegelijk." },
+        ],
+        bronUrl: "https://allecijfers.nl/gemeente/scherpenzeel/",
+      },
       eyebrow: "Isolatie in Scherpenzeel",
       h2: "Isolatie laten plaatsen in Scherpenzeel",
       alineas: [
@@ -8839,9 +8887,9 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         ["Gijs kijkt tijdens een gratis energiescan wat er al zit en wat nog loont. Wil je verder? Dan regelen we de uitvoering door vakspecialisten en houd je bij ons één aanspreekpunt."],
       ],
       onderdelen: [
-        { h3: "Spouwmuurisolatie in Scherpenzeel", alineas: [["Een tussenwoning heeft twee buitengevels, een hoekwoning drie. Een hoekhuis verliest dus meer warmte via de muur. We kijken met een kleine camera of er al isolatie in de spouw zit en of vullen of aanvullen mogelijk is."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
-        { h3: "Dakisolatie in Scherpenzeel", alineas: [["Ruim acht op de tien woningen in Scherpenzeel zijn eengezinswoningen. Je hebt dan meestal een eigen dak waar je zelf over beslist. Zit er al een dunne laag isolatie, dan bekijken we of een extra laag genoeg oplevert."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-        { h3: "Vloerisolatie in Scherpenzeel", alineas: [["Is de muur al gedaan maar blijven je voeten koud? Dan kan de vloer de volgende stap zijn. De kruipruimte moet droog, goed bereikbaar en minimaal 45 centimeter hoog zijn. Dat controleren we vooraf."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+        { h3: "Spouwmuurisolatie in Scherpenzeel", alineas: [["Een tussenwoning heeft twee buitengevels, een hoekwoning drie. Een hoekhuis verliest dus meer warmte via de muur. We kijken met een kleine camera of er al isolatie in de spouw zit en of vullen of aanvullen mogelijk is."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Dakisolatie in Scherpenzeel", alineas: [["Ruim acht op de tien woningen in Scherpenzeel zijn eengezinswoningen. Je hebt dan meestal een eigen dak waar je zelf over beslist. Zit er al een dunne laag isolatie, dan bekijken we of een extra laag genoeg oplevert."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Zonnepanelen in Scherpenzeel", alineas: [["Heb je een eigen dak? Dan kun je vaak zelf beslissen over zonnepanelen. Gijs kijkt naar de ruimte, de zon en je stroomverbruik. Zo krijg je een aantal panelen dat bij jouw huishouden past."]], afbeelding: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
       ],
       adviseurTekst: "In Scherpenzeel staan veel huizen uit de jaren zeventig en tachtig. {naam} kijkt bij jou thuis wat er destijds is gedaan en wat nu nog zin heeft.",
     },
@@ -8928,10 +8976,10 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     woningen: {
       lead: "Het bouwjaar zegt veel over hoe een huis gebouwd is. Zo is de woningvoorraad van Voorst verdeeld.",
       kerncijfers: [
-        { waarde: "10.641", label: "woningen" },
+        { waarde: "10.931", label: "woningen" },
         { waarde: "83%", label: "eengezinswoningen" },
         { waarde: "82%", label: "gebouwd vóór 2000" },
-        { waarde: "66%", label: "koopwoningen" },
+        { waarde: "69%", label: "koopwoningen" },
       ],
       bouwperiodes: [
         { label: "Vóór 1975", percentage: 45, tekst: "Vaak gebouwd met weinig of geen isolatie. De spouw is regelmatig nog leeg; dak en vloer zijn vaak de eerste winst." },
@@ -8939,7 +8987,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         { label: "Na 2000", percentage: 18, tekst: "Vaak al redelijk tot goed geïsoleerd. De winst zit vaker in beter glas, zonnepanelen of de overstap naar een warmtepomp." },
       ],
       voetnoot: "Het bouwjaar is een eerste indicatie, geen conclusie: veel woningen zijn later al verbeterd. Gijs kijkt altijd naar jouw eigen huis.",
-      bron: { naam: "CBS Kerncijfers wijken en buurten 2022", url: "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84799NED" },
+      bron: { naam: "CBS via AlleCijfers.nl, 2025 (bouwjaren: CBS, 2022)", url: "https://allecijfers.nl/gemeente/voorst/" },
     },
     lokaal: {
       titel: "Wijken in gemeente Voorst",
@@ -8965,6 +9013,15 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     },
     isolatieAntwoord: {
       rustig: true,
+      feiten: {
+        h3: "Voorst is al goed op weg",
+        lijst: [
+          { waarde: "52%", label: "van de woningen heeft zonnepanelen", tekst: "Meer dan de helft wekt dus zelf stroom op. Isoleren past daar goed bij: zo houd je de warmte ook langer binnen." },
+          { waarde: "66%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "Twee op de drie dus. Hoort jouw huis daar nog niet bij? Dan kan juist een eerste stap veel verschil maken." },
+          { waarde: "13%", label: "van de woningen wordt vooral elektrisch verwarmd", tekst: "Landelijk is dat 10 procent. Een warmtepomp werkt het fijnst in een huis dat de warmte goed vasthoudt." },
+        ],
+        bronUrl: "https://allecijfers.nl/gemeente/voorst/",
+      },
       eyebrow: "Isolatie in de gemeente Voorst",
       h2: "Isolatie laten plaatsen in Twello, Voorst en omgeving",
       alineas: [
@@ -8972,9 +9029,9 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         ["Een adviseur van Gijs bekijkt gratis bij je thuis waar je het beste kunt beginnen. Daarna regelt Gijs de uitvoering door vakspecialisten, ook in Wilp, Terwolde en De Vecht. Jij hoeft niet zelf uit te zoeken welk isolatiebedrijf je voor welk onderdeel nodig hebt."],
       ],
       onderdelen: [
-        { h3: "Spouwmuurisolatie in Twello", alineas: [["Woon je in Twello in een huis van na de oorlog? Dan is er vaak een spouwmuur. Soms is die nog leeg, soms al eens gevuld. Met een kleine camera zien we hoe het zit en of isoleren zinvol is."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
-        { h3: "Dakisolatie in het buitengebied", alineas: [["Een vrijstaand huis of een boerderij heeft vaak een groot dak. Daar kan veel warmte verdwijnen. We kijken naar de bouw van het dak, de ruimte en de isolatie die er al zit. Daarna kiezen we samen het materiaal."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/zolder-na.jpg", alt: "Schuin dak dat van binnenuit is geïsoleerd", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-        { h3: "Vloerisolatie in Voorst, Wilp en Terwolde", alineas: [["Een koude vloer aanpakken kan vaak vanuit de kruipruimte. Die moet droog, goed bereikbaar en minimaal 45 centimeter hoog zijn. Lukt dat niet? Dan bekijken we of bodemisolatie een optie is."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+        { h3: "Spouwmuurisolatie in Twello", alineas: [["Woon je in Twello in een huis van na de oorlog? Dan is er vaak een spouwmuur. Soms is die nog leeg, soms al eens gevuld. Met een kleine camera zien we hoe het zit en of isoleren zinvol is."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Dakisolatie in het buitengebied", alineas: [["Een vrijstaand huis of een boerderij heeft vaak een groot dak. Daar kan veel warmte verdwijnen. We kijken naar de bouw van het dak, de ruimte en de isolatie die er al zit. Daarna kiezen we samen het materiaal."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Zonnepanelen in Voorst, Wilp en Terwolde", alineas: [["In het buitengebied is er vaak ruimte op het dak van een huis of schuur. Meer panelen is niet altijd beter. We stemmen het aantal af op wat je zelf verbruikt, nu en straks met bijvoorbeeld een warmtepomp."]], afbeelding: "/images/kennis/zonnepanelen/panelen-blauwe-lucht.jpg", alt: "Zonnepanelen onder een blauwe lucht met wolken", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
       ],
       adviseurTekst: "Een rijtjeshuis in Twello of een boerderij bij Terwolde: {naam} komt graag langs en kijkt samen met jou waar de warmte weglekt.",
     },
@@ -9003,10 +9060,10 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     woningen: {
       lead: "Het bouwjaar zegt veel over hoe een huis gebouwd is. Zo is de woningvoorraad van Wageningen verdeeld.",
       kerncijfers: [
-        { waarde: "17.721", label: "woningen" },
-        { waarde: "48%", label: "eengezinswoningen" },
+        { waarde: "19.040", label: "woningen" },
+        { waarde: "47%", label: "eengezinswoningen" },
         { waarde: "77%", label: "gebouwd vóór 2000" },
-        { waarde: "43%", label: "koopwoningen" },
+        { waarde: "42%", label: "koopwoningen" },
       ],
       bouwperiodes: [
         { label: "Vóór 1975", percentage: 42, tekst: "Vaak gebouwd met weinig of geen isolatie. De spouw is regelmatig nog leeg; dak en vloer zijn vaak de eerste winst." },
@@ -9014,7 +9071,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         { label: "Na 2000", percentage: 23, tekst: "Vaak al redelijk tot goed geïsoleerd. De winst zit vaker in beter glas, zonnepanelen of de overstap naar een warmtepomp." },
       ],
       voetnoot: "Het bouwjaar is een eerste indicatie, geen conclusie: veel woningen zijn later al verbeterd. Gijs kijkt altijd naar jouw eigen huis.",
-      bron: { naam: "CBS Kerncijfers wijken en buurten 2022", url: "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84799NED" },
+      bron: { naam: "CBS via AlleCijfers.nl, 2025 (bouwjaren: CBS, 2022)", url: "https://allecijfers.nl/gemeente/wageningen/" },
     },
     lokaal: {
       titel: "Wijken in gemeente Wageningen",
@@ -9048,6 +9105,15 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     },
     isolatieAntwoord: {
       rustig: true,
+      feiten: {
+        h3: "Wageningen is al goed op weg",
+        lijst: [
+          { waarde: "16%", label: "van de woningen is al aardgasvrij", tekst: "Landelijk is dat 12 procent. Wil jij dat later ook? Met goede isolatie zet je nu al een slimme eerste stap." },
+          { waarde: "73%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "De meeste huizen hebben dus al een goede basis. Vaak zijn er nog maar een paar stappen nodig voor meer comfort." },
+          { waarde: "34%", label: "van de woningen heeft zonnepanelen", tekst: "Eén op de drie wekt dus zelf stroom op. Ook in een appartement kan er soms meer dan je denkt." },
+        ],
+        bronUrl: "https://allecijfers.nl/gemeente/wageningen/",
+      },
       eyebrow: "Isolatie in Wageningen",
       h2: "Op zoek naar een isolatiebedrijf in Wageningen?",
       alineas: [
@@ -9055,9 +9121,9 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         ["Gijs kijkt tijdens een gratis energiescan wat in jouw situatie kan. Daarna regelen we de uitvoering door vakspecialisten. Bij een ouder pand in het centrum kijken we ook of er regels voor het aanzicht gelden."],
       ],
       onderdelen: [
-        { h3: "Spouwmuurisolatie in Wageningen", alineas: [["In de Nude en Noordwest is het overgrote deel van de woningen van vóór 2000. Een deel van die huizen heeft een spouwmuur die nog niet of niet goed is gevuld. We controleren dat eerst met een kleine camera."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
-        { h3: "Dakisolatie in Wageningen", alineas: [["Een schuin dak isoleren kan vaak van binnenuit. Is je zolder al afgewerkt? Dan kan de isolatie soms via openingen in de afwerking worden ingeblazen. Het dak moet wel waterdicht zijn en vrij van asbest."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-        { h3: "Isoleren in een appartement", alineas: [["In een appartement kun je niet zelf over het dak of de gevel beslissen. Beter glas is vaak wel bespreekbaar met de VvE. Je merkt het vooral aan minder kou bij het raam. Gijs helpt je op weg met de juiste vragen."]], afbeelding: "/images/maatregelen/glas/isolatieglas.png", alt: "Isolatieglas wordt geplaatst in een woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
+        { h3: "Spouwmuurisolatie in Wageningen", alineas: [["In de Nude en Noordwest is het overgrote deel van de woningen van vóór 2000. Een deel van die huizen heeft een spouwmuur die nog niet of niet goed is gevuld. We controleren dat eerst met een kleine camera."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Dakisolatie in Wageningen", alineas: [["Een schuin dak isoleren kan vaak van binnenuit. Is je zolder al afgewerkt? Dan kan de isolatie soms via openingen in de afwerking worden ingeblazen. Het dak moet wel waterdicht zijn en vrij van asbest."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Isoleren in een appartement", alineas: [["In een appartement kun je niet zelf over het dak of de gevel beslissen. Beter glas is vaak wel bespreekbaar met de VvE. Je merkt het vooral aan minder kou bij het raam. Gijs helpt je op weg met de juiste vragen."]], afbeelding: "/images/maatregelen/kozijnen/kozijnen-referentie-3.jpg", alt: "Groot raam met lichte kozijnen in een bakstenen woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
       ],
       adviseurTekst: "Een huis in Noordwest, een appartement of een pand in het centrum: {naam} kijkt bij jou thuis wat je zelf kunt doen en wat je met de VvE regelt.",
     },
@@ -9624,10 +9690,10 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     woningen: {
       lead: "Het bouwjaar zegt veel over hoe een huis gebouwd is. Zo is de woningvoorraad van Zutphen verdeeld.",
       kerncijfers: [
-        { waarde: "22.267", label: "woningen" },
-        { waarde: "68%", label: "eengezinswoningen" },
+        { waarde: "23.655", label: "woningen" },
+        { waarde: "66%", label: "eengezinswoningen" },
         { waarde: "84%", label: "gebouwd vóór 2000" },
-        { waarde: "56%", label: "koopwoningen" },
+        { waarde: "57%", label: "koopwoningen" },
       ],
       bouwperiodes: [
         { label: "Vóór 1975", percentage: 46, tekst: "Vaak gebouwd met weinig of geen isolatie. De spouw is regelmatig nog leeg; dak en vloer zijn vaak de eerste winst." },
@@ -9635,7 +9701,7 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         { label: "Na 2000", percentage: 16, tekst: "Vaak al redelijk tot goed geïsoleerd. De winst zit vaker in beter glas, zonnepanelen of de overstap naar een warmtepomp." },
       ],
       voetnoot: "Het bouwjaar is een eerste indicatie, geen conclusie: veel woningen zijn later al verbeterd. Gijs kijkt altijd naar jouw eigen huis.",
-      bron: { naam: "CBS Kerncijfers wijken en buurten 2022", url: "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/84799NED" },
+      bron: { naam: "CBS via AlleCijfers.nl, 2025 (bouwjaren: CBS, 2022)", url: "https://allecijfers.nl/gemeente/zutphen/" },
     },
     lokaal: {
       titel: "Wijken in gemeente Zutphen",
@@ -9663,6 +9729,15 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
     },
     isolatieAntwoord: {
       rustig: true,
+      feiten: {
+        h3: "Zutphen is al goed op weg",
+        lijst: [
+          { waarde: "75%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "Drie op de vier dus. Ook in een oude Hanzestad kan er veel. Gijs kijkt wat bij jouw huis past." },
+          { waarde: "35%", label: "van de adressen met een energielabel heeft label A of hoger", tekst: "Landelijk is dat 32 procent. Met de juiste stappen in de juiste volgorde kan jouw huis ook een flink eind komen." },
+          { waarde: "35%", label: "van de woningen heeft zonnepanelen", tekst: "Ruim een derde wekt dus zelf stroom op. Wil jij dat ook? We kijken meteen of je dak er klaar voor is." },
+        ],
+        bronUrl: "https://allecijfers.nl/gemeente/zutphen/",
+      },
       eyebrow: "Isolatie in Zutphen",
       h2: "Isolatie laten plaatsen in Zutphen en Warnsveld",
       alineas: [
@@ -9670,9 +9745,9 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         ["Gijs komt gratis langs en vertelt je wat bij jouw woning past. De uitvoering door vakspecialisten regelen we daarna voor je, met één aanspreekpunt."],
       ],
       onderdelen: [
-        { h3: "Zonnepanelen in Zutphen", alineas: [["Of zonnepanelen passen, hangt af van de richting, de schaduw en de staat van je dak. In de beschermde binnenstad gelden vaak extra regels. Vraag die vooraf na bij de gemeente. Is je dak ook aan isolatie toe? Bekijk dat dan eerst of tegelijk."]], afbeelding: "/images/maatregelen/zonnepanelen/zonnepanelen-schuin-dak.jpg", alt: "Zonnepanelen op een schuin pannendak", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
-        { h3: "Spouwmuurisolatie in Warnsveld", alineas: [["De meeste huizen in Warnsveld zijn van vóór 2000. Een naoorlogs huis heeft vaak een spouwmuur, maar die is niet altijd gevuld. We kijken met een kleine camera wat er in de muur zit en of isoleren kan."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
-        { h3: "Beter glas in de binnenstad", alineas: [["Heb je nog enkel glas of ouder dubbel glas? Nieuw glas kan soms in het bestaande kozijn. Dat is prettig bij een ouder pand, waar je de gevel liever laat zoals die is. Bij een monument overleg je vooraf met de gemeente."]], afbeelding: "/images/maatregelen/glas/isolatieglas.png", alt: "Isolatieglas wordt geplaatst in een woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
+        { h3: "Zonnepanelen in Zutphen", alineas: [["Of zonnepanelen passen, hangt af van de richting, de schaduw en de staat van je dak. In de beschermde binnenstad gelden vaak extra regels. Vraag die vooraf na bij de gemeente. Is je dak ook aan isolatie toe? Bekijk dat dan eerst of tegelijk."]], afbeelding: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
+        { h3: "Spouwmuurisolatie in Warnsveld", alineas: [["De meeste huizen in Warnsveld zijn van vóór 2000. Een naoorlogs huis heeft vaak een spouwmuur, maar die is niet altijd gevuld. We kijken met een kleine camera wat er in de muur zit en of isoleren kan."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Beter glas in de binnenstad", alineas: [["Heb je nog enkel glas of ouder dubbel glas? Nieuw glas kan soms in het bestaande kozijn. Dat is prettig bij een ouder pand, waar je de gevel liever laat zoals die is. Bij een monument overleg je vooraf met de gemeente."]], afbeelding: "/images/maatregelen/kozijnen/kozijnen-referentie-3.jpg", alt: "Groot raam met lichte kozijnen in een bakstenen woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
       ],
       adviseurTekst: "Een pand in de binnenstad of een gezinswoning in Leesten: {naam} kijkt graag met je mee wat er kan en in welke volgorde.",
     },
