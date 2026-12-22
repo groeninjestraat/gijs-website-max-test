@@ -1,6 +1,7 @@
 import { HOUSE_MODELS, parseHouseType, type HouseType } from "./woning-types";
 import { MEASURES, MEASURE_GROUPS } from "./measures";
 import { MC_PRIJZEN, GIJS_WARMTEPRIJS } from "./content/milieu-centraal";
+import { aanwezigUitOudFormaat, eersteOpenTab, leegAanwezig, leesAanwezig, metStatus, statusVoorAdviseur, type Aanwezigheid } from "./aanwezigheid";
 
 // De maatregellijst en groepsindeling komen uit lib/measures.ts (de
 // gedeelde "measure_catalog"), zodat dezelfde maatregel overal dezelfde id,
@@ -131,7 +132,11 @@ export type ScanSession = {
   /** Warm water in de badkamer: douche, douche en bad, en/of stortdouche/luxe bad. */
   warmWater: string[];
 
+  /** Bron van stap 2: per onderdeel ja, deels, nee of weet ik niet (null = nog niet beantwoord). Zie lib/aanwezigheid.ts. */
+  aanwezig: Aanwezigheid;
+  /** Afgeleid van `aanwezig`: alleen wat er helemaal is ("ja"). */
   bestaandeMaatregelen: string[];
+  /** Afgeleid van `aanwezig`: de bewoner weet het van minstens één onderdeel niet. */
   aanwezigOnbekend: boolean;
   zonnepanelenAantal: string;
 
@@ -150,7 +155,10 @@ export type ScanSession = {
   wishes: string[];
   wensenOnbekend: boolean;
 
+  /** Wat de bewoner wil laten doen; afgeleid van `aanwezig` en `kansKeuzes` (zie werkScanBij in lib/scan-kansen.ts). */
   measures: string[];
+  /** Eigen keuzes bij "Wat wil je nog laten doen?" (id → aan/uit). Die winnen altijd van het vooraf aanvinken. */
+  kansKeuzes: Record<string, boolean>;
   /** "Ik wil iets wijzigen aan wat ik al heb" (veldnaam blijft voor bestaande scans). */
   advice: boolean;
   /** Bij advice: wat de bewoner wil wijzigen, in eigen woorden. */
@@ -213,6 +221,7 @@ export const freshScan = (postcode = "", huisnummer = "", houseType: HouseType =
   warmteafgifte: [],
   warmteafgifteAnders: "",
   warmWater: [],
+  aanwezig: leegAanwezig(),
   bestaandeMaatregelen: [],
   aanwezigOnbekend: false,
   zonnepanelenAantal: "",
@@ -228,6 +237,7 @@ export const freshScan = (postcode = "", huisnummer = "", houseType: HouseType =
   wishes: [],
   wensenOnbekend: false,
   measures: [],
+  kansKeuzes: {},
   advice: false,
   wijzigToelichting: "",
   name: "",
@@ -251,6 +261,8 @@ const antwoord = (v: unknown): Antwoord | null => (v === "ja" || v === "nee" || 
 const lijst = (v: unknown, toegestaan: (s: string) => boolean) =>
   Array.isArray(v) ? [...new Set(v.filter((s: unknown): s is string => typeof s === "string" && toegestaan(s)))] : [];
 const bekendeMaatregel = (id: string) => SCAN_MEASURES.some((m) => m.id === id);
+const leesKeuzes = (v: unknown): Record<string, boolean> =>
+  Object.fromEntries(Object.entries(v && typeof v === "object" ? v : {}).filter(([id, aan]) => bekendeMaatregel(id) && typeof aan === "boolean"));
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function readScan(raw: string | null): ScanSession | null {
@@ -262,11 +274,22 @@ export function readScan(raw: string | null): ScanSession | null {
     }
     const bevestigd = v.woningBevestigd === true;
     const basis = freshScan(v.postcode, v.huisnummer, v.houseType);
+    // Oud formaat (vóór 22-12-2026): alleen vinkjes, geen `aanwezig`. Vinkjes en eigen keuzes blijven staan.
+    const oudFormaat = v.aanwezig === undefined;
+    const oudBestaand = lijst(v.bestaandeMaatregelen, bekendeMaatregel);
+    const measures = lijst(v.measures, bekendeMaatregel);
+    const aanwezig = oudFormaat ? aanwezigUitOudFormaat(oudBestaand, v.aanwezigOnbekend === true) : leesAanwezig(v.aanwezig);
+    const bestaandeMaatregelen: string[] = metStatus(aanwezig, "ja");
+    const warmteafgifte = lijst(metNieuweOpties(v.warmteafgifte), (o) => (AFGIFTE_OPTIES as readonly string[]).includes(o));
+    // Het woningplan pas tonen als alles beantwoord is, en een oude scan altijd eerst langs stap 2: daar staan de
+    // vooraf aangevinkte kansen die de bewoner nog niet heeft gezien. Een al verstuurde aanvraag blijft gewoon staan.
+    const naarStap2 = v.scanAfgerond !== true && (oudFormaat || eersteOpenTab(aanwezig, warmteafgifte) !== null);
+    const hoogsteStap = !bevestigd ? 0 : naarStap2 ? STAP.gegevens : laatste;
     return {
       ...basis,
-      step: bevestigd ? v.step : 0,
-      reached: bevestigd ? v.reached : 0,
-      terugNaarPlan: v.terugNaarPlan === true && bevestigd,
+      step: Math.min(v.step, hoogsteStap),
+      reached: Math.min(v.reached, hoogsteStap),
+      terugNaarPlan: v.terugNaarPlan === true && bevestigd && !naarStap2,
       woningtypeBron: v.woningtypeBron === "automatisch" || v.woningtypeBron === "handmatig" ? v.woningtypeBron : "",
       addressLabel: tekst(v.addressLabel, 200),
       straat: tekst(v.straat, 120),
@@ -291,11 +314,12 @@ export function readScan(raw: string | null): ScanSession | null {
       verwarming: lijst(metNieuweOpties(v.verwarming), (o) => (VERWARMING_OPTIES as readonly string[]).includes(o)),
       verwarmingAnders: tekst(v.verwarmingAnders, 200),
       verwarmdeVerdiepingen: optie(v.verwarmdeVerdiepingen, VERDIEPINGEN_OPTIES),
-      warmteafgifte: lijst(metNieuweOpties(v.warmteafgifte), (o) => (AFGIFTE_OPTIES as readonly string[]).includes(o)),
+      warmteafgifte,
       warmteafgifteAnders: tekst(v.warmteafgifteAnders, 200),
       warmWater: lijst(metNieuweOpties(v.warmWater), (o) => (WARMWATER_OPTIES as readonly string[]).includes(o)),
-      bestaandeMaatregelen: lijst(v.bestaandeMaatregelen, bekendeMaatregel),
-      aanwezigOnbekend: v.aanwezigOnbekend === true,
+      aanwezig,
+      bestaandeMaatregelen,
+      aanwezigOnbekend: metStatus(aanwezig, "onbekend").length > 0,
       zonnepanelenAantal: tekst(v.zonnepanelenAantal, 10),
       aantalBewoners: optie(v.aantalBewoners, BEWONERS_OPTIES),
       aantalBewonersAantal: tekst(v.aantalBewonersAantal, 10),
@@ -308,7 +332,10 @@ export function readScan(raw: string | null): ScanSession | null {
       warmteprijs: typeof v.warmteprijs === "string" && v.warmteprijs.length <= 15 ? v.warmteprijs : basis.warmteprijs,
       wishes: lijst(v.wishes, (w) => SCAN_WISHES.includes(w)),
       wensenOnbekend: v.wensenOnbekend === true,
-      measures: lijst(v.measures, bekendeMaatregel),
+      measures,
+      kansKeuzes: oudFormaat
+        ? Object.fromEntries(measures.filter((id) => !bestaandeMaatregelen.includes(id)).map((id) => [id, true]))
+        : leesKeuzes(v.kansKeuzes),
       advice: v.advice === true,
       wijzigToelichting: tekst(v.wijzigToelichting, 500),
       name: tekst(v.name, 100),
@@ -347,6 +374,8 @@ export const bewonersTekst = (s: Pick<ScanSession, "aantalBewoners" | "aantalBew
 
 export function scanMessage(s: ScanSession) {
   const namen = (ids: string[]) => SCAN_MEASURES.filter((m) => ids.includes(m.id)).map((m) => m.label).join(", ");
+  const status = statusVoorAdviseur(s.aanwezig, s.warmteafgifte);
+  const allesBeantwoord = eersteOpenTab(s.aanwezig, s.warmteafgifte) === null;
   return [
     "Hoi Gijs, ik wil graag een gratis energiescan aan huis bespreken.",
     "",
@@ -368,8 +397,13 @@ export function scanMessage(s: ScanSession) {
     "Verwarmde verdiepingen: " + (s.verwarmdeVerdiepingen || "Niet ingevuld"),
     "Warmteafgifte: " + (s.warmteafgifte.includes("Anders") && s.warmteafgifteAnders.trim() ? s.warmteafgifte.map(w => w === "Anders" ? `Anders: ${s.warmteafgifteAnders.trim()}` : w).join(", ") : s.warmteafgifte.join(", ") || "Niet ingevuld"),
     "Warm water badkamer: " + (s.warmWater.join(", ") || "Niet ingevuld"),
-    "Al aanwezig: " + (namen(s.bestaandeMaatregelen) || (s.aanwezigOnbekend ? "Weet ik niet precies" : "Nog niet aangegeven")) +
+    "Al aanwezig: " + (namen(s.bestaandeMaatregelen) || (s.aanwezigOnbekend ? "Weet ik niet precies" : allesBeantwoord ? "Niets volledig aanwezig" : "Nog niet aangegeven")) +
       (s.bestaandeMaatregelen.includes("zonnepanelen") && s.zonnepanelenAantal ? ` (${s.zonnepanelenAantal} panelen)` : ""),
+    // Gaat als vrije tekst mee in de notitie bij de deal in Teamleader; Make en Teamleader kennen hier geen eigen veld voor.
+    "Status per onderdeel:",
+    ...status.perOnderdeel.map((regel) => "- " + regel),
+    status.ontbreekt.length ? "Ontbreekt of deels: " + status.ontbreekt.join(", ") : "",
+    status.controleren.length ? "Controleren bij de scan (klant weet het niet): " + status.controleren.join(", ") : "",
     "Aantal bewoners: " + bewonersTekst(s),
     "Stroomverbruik: " + (s.elektriciteitsverbruik ? s.elektriciteitsverbruik + " kWh per jaar" : "Niet ingevuld"),
     gebruiktGas(s.verwarming) ? "Gasverbruik: " + (s.gasverbruik ? s.gasverbruik + " m³ per jaar" : "Niet ingevuld") : "",

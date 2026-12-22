@@ -223,3 +223,13 @@
 .plan .samenvatting{padding:22px 24px}
 .plan .samenvattingKop h3{font-size:19px}
 .plan .nuStraks dd{font-size:30px}
+/* Na de aanvraag (22-12-2026): de energiescan plannen via WhatsApp is de hoofdactie, bellen de kleine tweede keuze. */
+.succesPaneel{scroll-margin-top:120px}
+.succesPaneel:focus{outline:none}
+.planKop{margin:14px 0 0;font-size:22px;font-weight:700;line-height:1.25;letter-spacing:-0.02em;color:var(--gijs-donkergroen)}
+.succesPaneel .planTekst{margin:6px 0 16px;font-weight:400;line-height:1.6;color:var(--grey-800)}
+.planKnop{width:100%;height:auto!important;min-height:56px;padding:12px 20px!important;line-height:1.3!important;white-space:normal!important}
+.planKnop svg{flex-shrink:0}
+@media(max-width:600px){.planKnop{padding:12px 14px!important;font-size:15px!important}}
+.succesPaneel .planBellen{margin-top:12px;font-size:15px;font-weight:400;color:var(--text-muted)}
+.planBellen a{display:inline-block;padding:8px 2px;font-weight:600;color:var(--accent-700);text-decoration:underline}

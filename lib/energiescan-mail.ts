@@ -5,6 +5,7 @@ import { Resend } from "resend";
 import { isLokaleOmgeving, meldGeblokkeerd } from "@/lib/lokale-omgeving";
 import { createClient } from "@supabase/supabase-js";
 import { SCAN_MEASURES } from "@/lib/scan-session";
+import { leesAanwezig, statusVoorAdviseur } from "@/lib/aanwezigheid";
 
 // Stuurt, ná een succesvolle opslag in `energiescanaanvraag`, één interne
 // e-mail naar Gijs met het volledige dossier. Haalt daarvoor de VIEW
@@ -45,6 +46,8 @@ type OverzichtRij = {
   voornaam?: string | null; achternaam?: string | null; wil_wijzigen?: boolean | null; wijzig_toelichting?: string | null;
   // Uit de aanvraag zelf (de view kent deze kolom nog niet); zie verstuurEnergiescanMail.
   whatsapp_toestemming?: boolean | null;
+  // Uit de scan zelf (de view kent dit niet); zie verstuurEnergiescanMail.
+  status?: ReturnType<typeof statusVoorAdviseur>;
   adres?: string | null; hoek_zijde?: string | null; verwarmde_verdiepingen?: string | null;
   warmteverbruik?: number | null; warmteprijs?: number | null;
   vloeroppervlakte?: number | null; dakoppervlakte?: number | null; gevel_oppervlakte?: number | null;
@@ -171,6 +174,8 @@ function secties(r: OverzichtRij, adres: string) {
   const lijsten: [string, string[]][] = [
     ["Wensen", wensen.length ? wensen : r.wensen_onbekend ? ["Weet ik nog niet"] : []],
     ["Bestaande maatregelen", bestaande.length ? bestaande : r.bestaande_onbekend ? ["Weet ik niet"] : []],
+    ...(r.status ? [["Status per onderdeel", r.status.perOnderdeel] as [string, string[]]] : []),
+    ...(r.status?.controleren.length ? [["Controleren bij de scan (klant weet het niet)", r.status.controleren] as [string, string[]]] : []),
     ["Woningplan / gekozen maatregelen", maatregelenWeergave(r.gekozen_maatregelen)],
   ];
   return { tabellen: [["Contactgegevens", contact], ["Woning", woning], ["Energie", energie]] as [string, [string, string][]][], lijsten };
@@ -219,7 +224,7 @@ function bouwEmailText(r: OverzichtRij, datumTijd: string, adres: string) {
  * al veilig in Supabase voordat dit wordt aangeroepen, dus een mailfout mag
  * daar niets aan veranderen.
  */
-export async function verstuurEnergiescanMail(woningdossierId: string, extra: { whatsappToestemming?: boolean } = {}): Promise<{ verzonden: boolean }> {
+export async function verstuurEnergiescanMail(woningdossierId: string, extra: { whatsappToestemming?: boolean; aanwezig?: unknown; warmteafgifte?: string[] } = {}): Promise<{ verzonden: boolean }> {
   if (await isLokaleOmgeving()) { meldGeblokkeerd("Interne energiescan-mail (Resend)"); return { verzonden: false }; }
   if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) { console.warn("[energiescan-mail] SUPABASE_SECRET_KEY ontbreekt; kon dossier niet ophalen."); return { verzonden: false }; }
   if (!RESEND_API_KEY || !EMAIL_TO || !EMAIL_FROM) { console.warn("[energiescan-mail] RESEND_API_KEY, ENERGIESCAN_EMAIL_TO of ENERGIESCAN_EMAIL_FROM ontbreekt; mail niet verstuurd."); return { verzonden: false }; }
@@ -228,6 +233,8 @@ export async function verstuurEnergiescanMail(woningdossierId: string, extra: { 
     const { data, error } = await db.from("woningdossier_overzicht").select("*").eq("id", woningdossierId).maybeSingle();
     if (error || !data) { console.error("[energiescan-mail] kon woningdossier_overzicht niet ophalen:", error?.message ?? "geen rij gevonden"); return { verzonden: false }; }
     const rij: OverzichtRij = { ...(data as OverzichtRij), whatsapp_toestemming: extra.whatsappToestemming ?? (data as OverzichtRij).whatsapp_toestemming ?? null };
+    // leesAanwezig laat alleen bekende onderdelen en antwoorden door, dus er kan geen vrije tekst in de mail komen.
+    if (extra.aanwezig) rij.status = statusVoorAdviseur(leesAanwezig(extra.aanwezig), Array.isArray(extra.warmteafgifte) ? extra.warmteafgifte : []);
     const datumTijd = new Date().toLocaleString("nl-NL", { dateStyle: "long", timeStyle: "short", timeZone: "Europe/Amsterdam" });
     const adres = adresWeergave(rij);
 
