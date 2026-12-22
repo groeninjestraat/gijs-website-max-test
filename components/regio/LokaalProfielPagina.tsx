@@ -270,7 +270,9 @@ export function LokaalProfielPagina({
   const p = profiel ?? v.lokaalProfiel;
   if (!p) return null;
   const naam = plaatsnaam ?? gemeente;
-  const buurtschapLinks = kernen.filter(k => k.href);
+  // De lange plaatsenregel onder de hero is weg op pagina's met de rustige opzet; dezelfde links staan
+  // bij "Plaatsen". Pagina's in een lopende SEO-meting houden de regel tot die meting klaar is.
+  const buurtschapLinks = v.isolatieAntwoord?.rustig ? [] : kernen.filter(k => k.href);
   const heeftKernen = !!p.buurtschappen && kernen.some(k => k.href || (eigenSecties && v.lokaal.kernTekst[k.slug]));
   const kernenZin = p.hero.kernenZin ?? `Gijs werkt in het dorp ${gemeente} en in`;
   const foto = p.hero.foto;

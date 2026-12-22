@@ -1,15 +1,18 @@
 import type { ProfielFoto } from "./gemeente-verhalen";
 
-// Gemeente-specifieke Pexels-foto's: per slug een ID + alt-tekst.
+// Gemeente-specifieke Pexels-foto's: per slug een ID (of een lokale foto als src) + alt-tekst.
+// `eigen`: foto die al op de site stond, zonder Pexels als bron. Max wil scherpe foto's van woningen in Nederland,
+// liefst met zonnepanelen: geen landschap, geen monteurs en geen AI-beelden. Blauwe lucht, niet grijs. Straatbeeld alleen bij een stad of als het echt dat dorp is.
+// Het getal in de bestandsnaam is het Pexels-id.
 // Pexels-foto's zijn rechtenvrij (geen verplichte bronvermelding nodig).
-const GEMEENTE_PEXELS: Record<string, { id: string; alt: string }> = {
+const GEMEENTE_PEXELS: Record<string, { id?: string; src?: string; alt: string; eigen?: boolean; positie?: string }> = {
   // ── Gelderland ──
   aalten:               { id: "40491143", alt: "Groene weilanden in de Achterhoek" },
   apeldoorn:            { id: "9736502",  alt: "Het Loo Paleis met groene tuinen" },
   arnhem:               { id: "34295423", alt: "Brug over de Rijn bij Arnhem" },
   barneveld:            { id: "10479347", alt: "Herfstbos in Gelderland" },
   "berg-en-dal":        { id: "17881052", alt: "Uitgestrekte groene akkers ten zuiden van Nijmegen" },
-  berkelland:           { id: "40491143", alt: "Koeien in een weiland" },
+  berkelland:           { src: "/images/regio/woningen/boerderij-33404647.jpg", alt: "Nederlandse woonboerderij van baksteen" },
   beuningen:            { id: "30519576", alt: "Kanaalpolder met molen in het rivierengebied" },
   bronckhorst:          { id: "40491143", alt: "Groene weilanden in de Achterhoek" },
   brummen:              { id: "14297696", alt: "Heide op de Veluwe bij het IJsseldal" },
@@ -19,7 +22,7 @@ const GEMEENTE_PEXELS: Record<string, { id: string; alt: string }> = {
   doetinchem:           { id: "34076840", alt: "Historisch kasteel met gracht in Doetinchem" },
   druten:               { id: "17881052", alt: "Luchtfoto polderland langs de Waal" },
   duiven:               { id: "17881052", alt: "Uitgestrekte groene akkers langs de Waal" },
-  ede:                  { id: "14297696", alt: "Heidepaden op de Veluwe bij Ede" },
+  ede:                  { src: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht" },
   elburg:               { id: "20827474", alt: "Molen aan het water langs de IJsselmeerkust" },
   epe:                  { id: "14297696", alt: "Heidepaden op de Veluwe bij Epe" },
   ermelo:               { id: "14297696", alt: "Glooiende heide op de Veluwe" },
@@ -44,19 +47,20 @@ const GEMEENTE_PEXELS: Record<string, { id: string; alt: string }> = {
   renkum:               { id: "6203038",  alt: "Landhuis aan rustig meer bij Arnhem" },
   rheden:               { id: "33287267", alt: "Edelherten in bos op de Veluwe" },
   rozendaal:            { id: "14297696", alt: "Bos op de Veluwezoom" },
-  scherpenzeel:         { id: "40491143", alt: "Weiland met schapen op de Gelderse Vallei" },
+  scherpenzeel:         { src: "/images/kennis/zonnepanelen/panelen-blauwe-lucht.jpg", alt: "Zonnepanelen onder een blauwe lucht met wolken" },
   tiel:                 { id: "11661685", alt: "Rivierlandschap bij Tiel in de Betuwe" },
-  voorst:               { id: "14297696", alt: "Solitaire boom langs de IJssel bij Voorst" },
-  wageningen:           { id: "17881052", alt: "Groene akkers langs de Rijn bij Wageningen" },
+  voorst:               { src: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht" },
+  wageningen:           { src: "/images/regio/sfeer/sfeer-10.jpg", alt: "Bakstenen rijwoningen met heg" },
   "west-maas-en-waal":  { id: "20827474", alt: "Molen tussen de Maas en Waal" },
   westervoort:          { id: "17881052", alt: "Luchtfoto polderland bij de IJssel" },
   wijchen:              { id: "17881052", alt: "Groene akkers ten zuidwesten van Nijmegen" },
   winterswijk:          { id: "36965918", alt: "Zonsondergang over weiland in de Achterhoek" },
   zaltbommel:           { id: "20827474", alt: "Molen aan de Waal bij Zaltbommel" },
   zevenaar:             { id: "17881052", alt: "Luchtfoto poldervelden bij zonsondergang" },
-  zutphen:              { id: "8290871",  alt: "Huizen langs de IJssel-oever bij Zutphen" },
+  zutphen:              { src: "/images/regio/woningen/puntgevels-33644923.jpg", alt: "Bakstenen puntgevels met oranje dakpannen" },
   // ── Utrecht ──
   amersfoort:            { id: "33722625", alt: "Zomers gracht in het centrum van Amersfoort" },
+  "amersfoort/hoogland": { src: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht" },
   baarn:                 { id: "38051151", alt: "Heteluchtballonnen bij zonsondergang boven Baarn" },
   bunnik:                { id: "33573087", alt: "Charmante Hollandse gracht met waterreflecties" },
   bunschoten:            { id: "33558939", alt: "Historische houten boten in de haven van Spakenburg" },
@@ -68,7 +72,7 @@ const GEMEENTE_PEXELS: Record<string, { id: string; alt: string }> = {
   leusden:               { id: "15136637", alt: "Bospad met herfstbladeren op de Utrechtse Heuvelrug" },
   lopik:                 { id: "40161097", alt: "Winterzonsondergang met molen langs het water bij Lopik" },
   montfoort:             { id: "5816750",  alt: "Groene bomen langs de Hollandsche IJssel bij Montfoort" },
-  nieuwegein:            { id: "28893362", alt: "Charmante Hollandse rijtjeswoningen omgeven door groen" },
+  nieuwegein:            { src: "/images/kennis/zonnepanelen/zonnepanelen-blauwe-lucht.jpg", alt: "Zonnepanelen in de zon onder een blauwe lucht" },
   oudewater:             { id: "36600932", alt: "Gracht in het historische stadscentrum van Oudewater" },
   renswoude:             { id: "13166137", alt: "Idyllisch weiland met solitaire boom in de Gelderse Vallei" },
   rhenen:                { id: "34981482", alt: "Herfstlandschap met boomgaarden in Rhenen" },
@@ -79,15 +83,16 @@ const GEMEENTE_PEXELS: Record<string, { id: string; alt: string }> = {
   veenendaal:            { id: "34340969", alt: "Schilderachtig landschap met kronkelend pad" },
   vijfheerenlanden:      { id: "35014445", alt: "Brug over het water in Vianen, Vijfheerenlanden" },
   "wijk-bij-duurstede":  { id: "29927587", alt: "Historische kerktoren in Wijk bij Duurstede" },
-  woerden:               { id: "39101913", alt: "Luchtfoto historisch Nederlands dorp met klokkentoren" },
-  woudenberg:            { id: "34340969", alt: "Schilderachtig bospad op de Utrechtse Heuvelrug bij Woudenberg" },
+  woerden:               { src: "/images/regio/woningen/gevels-14982455.jpg", alt: "Bakstenen gevels van Nederlandse rijwoningen" },
+  woudenberg:            { src: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht" },
   zeist:                 { id: "32062427", alt: "Zonnig parklandschap met groene bomen in Zeist" },
   // ── Flevoland ──
   almere:                { id: "40737388", alt: "Herfstgracht met kleurrijke bomen in Almere" },
   dronten:               { id: "2480070",  alt: "Luchtfoto groen akkerland in Flevoland" },
   lelystad:              { id: "33730665", alt: "Hollands polderlandschap met open velden en water bij Lelystad" },
   noordoostpolder:       { id: "38524983", alt: "Zomerse poldergracht met eenden in Noordoostpolder" },
-  urk:                   { id: "16423703", alt: "Pier met houten golfbrekers in het historische vissersdorp Urk" },
+  "noordoostpolder/emmeloord": { src: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht" },
+  urk:                   { src: "/images/kennis/zonnepanelen/zonnepanelen-blauwe-lucht.jpg", alt: "Zonnepanelen in de zon onder een blauwe lucht" },
   zeewolde:              { id: "12290874", alt: "Houten steiger bij het Wolderwijd in Zeewolde" },
   // ── Overijssel ──
   almelo:               { id: "32298063", alt: "Regenboog boven een kerktoren in Almelo" },
@@ -103,7 +108,7 @@ const GEMEENTE_PEXELS: Record<string, { id: string; alt: string }> = {
   "hof-van-twente":     { id: "40491143", alt: "Groene weilanden met houtwallen in Hof van Twente" },
   kampen:               { id: "31065882", alt: "Historische kerk van Kampen aan de IJssel" },
   losser:               { id: "16629702", alt: "Bospad in het buitengebied van Twente" },
-  oldenzaal:            { id: "14297696", alt: "Glooiend heidelandschap in de avondzon" },
+  oldenzaal:            { src: "/images/kennis/zonnepanelen/panelen-blauwe-lucht.jpg", alt: "Zonnepanelen onder een blauwe lucht met wolken" },
   "olst-wijhe":         { id: "8290871",  alt: "Huizen langs de IJssel-oever bij Olst" },
   ommen:                { id: "8290871",  alt: "Rivieroever langs de Vecht bij Ommen" },
   raalte:               { id: "40491143", alt: "Weiland in het Sallandse coulisselandschap" },
@@ -113,7 +118,7 @@ const GEMEENTE_PEXELS: Record<string, { id: string; alt: string }> = {
   tubbergen:            { id: "40491143", alt: "Weiland met houtwallen in Twente bij Tubbergen" },
   twenterand:           { id: "40491143", alt: "Groene weilanden in het coulisselandschap van Twente" },
   wierden:              { id: "40491143", alt: "Weiland met houtwallen in het buitengebied van Twente" },
-  zwartewaterland:      { id: "20827474", alt: "Molen aan het water in Zwartewaterland" },
+  zwartewaterland:      { src: "/images/kennis/zonnepanelen/zonnepanelen-blauwe-lucht.jpg", alt: "Zonnepanelen in de zon onder een blauwe lucht" },
   zwolle:               { id: "11155970", alt: "Station Zwolle bij schemering met waterreflectie" },
 };
 
@@ -146,9 +151,9 @@ const FOTOS_LOKAAL: ProfielFoto[] = [
  *  De sleutel is de gemeenteslug (bijv. "borne") of gemeente/plaatsslug ("borne/zenderen"). */
 export function sfeerFoto(sleutel: string): ProfielFoto {
   const gemeenteSlug = sleutel.split("/")[0];
-  const pexels = GEMEENTE_PEXELS[gemeenteSlug];
+  const pexels = GEMEENTE_PEXELS[sleutel] ?? GEMEENTE_PEXELS[gemeenteSlug];
   if (pexels) {
-    return { src: pexelsUrl(pexels.id), alt: pexels.alt, bron: "pexels" };
+    return { src: pexels.src ?? pexelsUrl(pexels.id!), alt: pexels.alt, positie: pexels.positie, ...(pexels.eigen ? {} : { bron: "pexels" as const }) };
   }
   // Stabiele hash voor plaatsen zonder gemeentemapping.
   let h = 0;

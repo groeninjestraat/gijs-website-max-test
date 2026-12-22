@@ -85,6 +85,15 @@ export const PLAATS_ISOLATIE_ANTWOORD: Record<string, NonNullable<GemeenteVerhaa
   // Gemeentecijfer en geschiedenis uit de Amersfoort-pagina (CBS/BAG via AlleCijfers.nl).
   "amersfoort/hoogland": {
     rustig: true,
+    feiten: {
+      h3: "Hoogland is al goed op weg",
+      lijst: [
+        { waarde: "50%", label: "van de woningen heeft zonnepanelen", tekst: "De helft wekt dus zelf stroom op. Landelijk is dat 37 procent. Isoleren past daar goed bij." },
+        { waarde: "81%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "Vier op de vijf dus. Vaak zijn er nog maar een paar stappen nodig voor meer comfort." },
+        { waarde: "85%", label: "van de woningen is een eengezinswoning", tekst: "Met een eigen huis kies je meestal zelf wat je aanpakt en wanneer." },
+      ],
+      bronUrl: "https://allecijfers.nl/woonplaats/hoogland/",
+    },
     eyebrow: "Isolatie in Hoogland",
     h2: "Dak of vloer laten isoleren in Hoogland",
     alineas: [
@@ -92,9 +101,9 @@ export const PLAATS_ISOLATIE_ANTWOORD: Record<string, NonNullable<GemeenteVerhaa
       ["Na een gratis energiescan aan huis weet je welke stap bij jouw woning past. Gijs regelt daarna de uitvoering door vakspecialisten en blijft je aanspreekpunt tot het werk klaar is."],
     ],
     onderdelen: [
-      { h3: "Dakisolatie in Hoogland", alineas: [["Is je zolder in de winter koud en in de zomer erg warm? Dan is het dak een logische plek om te beginnen. Isoleren kan van binnenuit of van buitenaf. Wat past, hangt af van je dak en de isolatie die er al zit."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-      { h3: "Vloerisolatie in Hoogland", alineas: [["Heb je vaak koude voeten? Met een kruipruimte die droog is en minimaal 45 centimeter hoog, kan isolatie tegen de onderkant van de vloer. Past dat niet, dan bekijken we een andere oplossing."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
-      { h3: "Spouwmuurisolatie in Hoogland", alineas: [["Een huis van na de oorlog heeft meestal een spouwmuur. Of die al gevuld is, zie je van buiten niet. We kijken met een kleine camera in de muur, zodat je weet of isoleren nog zin heeft."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+      { h3: "Dakisolatie in Hoogland", alineas: [["Is je zolder in de winter koud en in de zomer erg warm? Dan is het dak een logische plek om te beginnen. Isoleren kan van binnenuit of van buitenaf. Wat past, hangt af van je dak en de isolatie die er al zit."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+      { h3: "Vloerisolatie in Hoogland", alineas: [["Heb je vaak koude voeten? Met een kruipruimte die droog is en minimaal 45 centimeter hoog, kan isolatie tegen de onderkant van de vloer. Past dat niet, dan bekijken we een andere oplossing."]], afbeelding: "https://images.pexels.com/photos/19966784/pexels-photo-19966784.jpeg?auto=compress&cs=tinysrgb&w=1200", alt: "Lichte woonkamer met een houten vloer", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+      { h3: "Spouwmuurisolatie in Hoogland", alineas: [["Een huis van na de oorlog heeft meestal een spouwmuur. Of die al gevuld is, zie je van buiten niet. We kijken met een kleine camera in de muur, zodat je weet of isoleren nog zin heeft."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
     ],
     adviseurTekst: "{naam} komt graag naar Hoogland om je dak, muren en vloer te bekijken. Je hoort direct wat er al goed is en waar nog winst zit.",
   },
@@ -104,6 +113,15 @@ export const PLAATS_ISOLATIE_ANTWOORD: Record<string, NonNullable<GemeenteVerhaa
 export const PROVINCIE_ISOLATIE_ANTWOORD: Record<string, NonNullable<GemeenteVerhaal["isolatieAntwoord"]>> = {
   flevoland: {
     rustig: true,
+    feiten: {
+      h3: "Flevoland is al goed op weg",
+      lijst: [
+        { waarde: "95%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "Landelijk is dat 72 procent. De basis is dus vaak al goed. Met een extra laag dakisolatie kan je zolder nog comfortabeler worden." },
+        { waarde: "44%", label: "van de woningen heeft zonnepanelen", tekst: "Landelijk is dat 37 procent. Komen er bij jou nog panelen? Dan kun je het dak meteen laten isoleren." },
+        { waarde: "45%", label: "van de woningen heeft stadsverwarming", tekst: "Isoleren werkt hier net zo goed. Je hebt minder warmte nodig en je huis voelt behaaglijker." },
+      ],
+      bronUrl: "https://allecijfers.nl/provincie/flevoland/",
+    },
     eyebrow: "Isolatie in Flevoland",
     h2: "Dakisolatie in Flevoland",
     alineas: [
@@ -111,9 +129,9 @@ export const PROVINCIE_ISOLATIE_ANTWOORD: Record<string, NonNullable<GemeenteVer
       ["In Almere en Zeewolde staan vrijwel geen woningen van vóór 1975. Daar zit meestal al isolatie in het dak. Bij huizen uit de jaren zeventig en tachtig is die laag vaak dunner dan nu gebruikelijk is. Gijs kijkt tijdens een gratis energiescan of een extra laag nog loont en regelt daarna de uitvoering."],
     ],
     onderdelen: [
-      { h3: "Dak van binnenuit isoleren", alineas: [["Een schuin dak isoleren kan vaak van binnenuit. De dakpannen blijven dan liggen. Het dak moet wel waterdicht zijn en vrij van asbest. Welk materiaal past, hangt af van de ruimte en van wat er al zit."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/zolder-na.jpg", alt: "Schuin dak dat van binnenuit is geïsoleerd", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-      { h3: "Spouwmuurisolatie in Flevoland", alineas: [["In Emmeloord en andere oudere delen van de polder is de spouw soms nog leeg. In Lelystad en Almere is die vaker al gevuld. Met een kleine camera zien we hoe het bij jouw huis zit."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
-      { h3: "Vloerisolatie in Flevoland", alineas: [["Heb je een koude vloer? Vanuit een droge, goed bereikbare kruipruimte kan de isolatie tegen de onderkant van de vloer. De ruimte moet minimaal 45 centimeter hoog zijn."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+      { h3: "Dak van binnenuit isoleren", alineas: [["Een schuin dak isoleren kan vaak van binnenuit. De dakpannen blijven dan liggen. Het dak moet wel waterdicht zijn en vrij van asbest. Welk materiaal past, hangt af van de ruimte en van wat er al zit."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+      { h3: "Spouwmuurisolatie in Flevoland", alineas: [["In Emmeloord en andere oudere delen van de polder is de spouw soms nog leeg. In Lelystad en Almere is die vaker al gevuld. Met een kleine camera zien we hoe het bij jouw huis zit."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+      { h3: "Zonnepanelen in Flevoland", alineas: [["Is je huis al goed geïsoleerd? Dan kan eigen stroom de volgende stap zijn. Hoeveel panelen passen, hangt af van je dak, de schaduw en wat je zelf verbruikt."]], afbeelding: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
     ],
   },
 };

@@ -117,6 +117,15 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     },
     isolatieAntwoord: {
       rustig: true,
+      feiten: {
+        h3: "Almere is al goed op weg",
+        lijst: [
+          { waarde: "82%", label: "van de adressen met een energielabel heeft label B of hoger", tekst: "Een mooi begin dus. Met nieuw glas of een extra laag dakisolatie maak je je huis nog comfortabeler." },
+          { waarde: "58%", label: "van de woningen heeft stadsverwarming", tekst: "Isoleren werkt hier net zo goed. Je hebt minder warmte nodig en je huis voelt behaaglijker." },
+          { waarde: "37%", label: "van de woningen heeft zonnepanelen", tekst: "Zij wekken dus zelf stroom op. Is jouw dak nog vrij? Dan kijken we graag wat er mogelijk is." },
+        ],
+        bronUrl: "https://allecijfers.nl/gemeente/almere/",
+      },
       eyebrow: "Isolatie in Almere",
       h2: "Woningisolatie in Almere: wat heeft nog zin?",
       alineas: [
@@ -124,9 +133,9 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
         ["Heb je een huis van na 1995, dan zegt Gijs het ook als extra isolatie weinig toevoegt. Dat bekijken we tijdens een gratis energiescan. Is er wel iets te winnen, dan regelt Gijs de uitvoering door vakspecialisten."],
       ],
       onderdelen: [
-        { h3: "Dakisolatie in Almere", alineas: [["Woon je in een huis uit de eerste jaren van Almere Haven of Almere Stad? Dan kan een extra laag dakisolatie verschil maken, vooral op zolder. We kijken eerst wat er al zit en of er genoeg ruimte is."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/zolder-na.jpg", alt: "Schuin dak dat van binnenuit is geïsoleerd", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-        { h3: "Isolatieglas in Almere", alineas: [["Het eerste dubbele glas houdt minder warmte binnen dan het glas van nu. Voel je kou bij het raam, dan is nieuw isolatieglas een logische stap. Zijn je kozijnen nog goed, dan kunnen die vaak blijven zitten."]], afbeelding: "/images/maatregelen/glas/isolatieglas.png", alt: "Isolatieglas wordt geplaatst in een woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
-        { h3: "Zonnepanelen in Almere", alineas: [["In Almere heeft 37 procent van de woningen zonnestroom. Is je huis al redelijk geïsoleerd, dan kan je eigen stroom opwekken de volgende stap zijn. Hoeveel panelen zinvol zijn, hangt af van je dak en je eigen verbruik."]], afbeelding: "/images/maatregelen/zonnepanelen/zonnepanelen-schuin-dak.jpg", alt: "Zonnepanelen op een schuin pannendak", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
+        { h3: "Dakisolatie in Almere", alineas: [["Woon je in een huis uit de eerste jaren van Almere Haven of Almere Stad? Dan kan een extra laag dakisolatie verschil maken, vooral op zolder. We kijken eerst wat er al zit en of er genoeg ruimte is."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Isolatieglas in Almere", alineas: [["Het eerste dubbele glas houdt minder warmte binnen dan het glas van nu. Voel je kou bij het raam, dan is nieuw isolatieglas een logische stap. Zijn je kozijnen nog goed, dan kunnen die vaak blijven zitten."]], afbeelding: "/images/maatregelen/kozijnen/kozijnen-referentie-3.jpg", alt: "Groot raam met lichte kozijnen in een bakstenen woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
+        { h3: "Zonnepanelen in Almere", alineas: [["In Almere heeft 37 procent van de woningen zonnestroom. Is je huis al redelijk geïsoleerd, dan kan je eigen stroom opwekken de volgende stap zijn. Hoeveel panelen zinvol zijn, hangt af van je dak en je eigen verbruik."]], afbeelding: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
       ],
       adviseurTekst: "Een huis uit de jaren tachtig in Almere Haven of een nieuwe woning in Poort: {naam} kijkt bij jou thuis welke stap echt iets toevoegt.",
     },
@@ -223,6 +232,15 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     },
     isolatieAntwoord: {
       rustig: true,
+      feiten: {
+        h3: "Amersfoort is al goed op weg",
+        lijst: [
+          { waarde: "80%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "Vier op de vijf dus. De basis is vaak al goed. Gijs kijkt met welke stap jouw huis nog comfortabeler wordt." },
+          { waarde: "41%", label: "van de woningen heeft zonnepanelen", tekst: "Landelijk is dat 37 procent. Denk jij er ook over? Dan kijken we meteen of je dak er klaar voor is." },
+          { waarde: "13%", label: "van de woningen is al aardgasvrij", tekst: "Wil jij dat later ook? Met goede isolatie zet je nu al een slimme eerste stap." },
+        ],
+        bronUrl: "https://allecijfers.nl/gemeente/amersfoort/",
+      },
       eyebrow: "Isolatie in Amersfoort",
       h2: "Isolatie laten plaatsen in Amersfoort",
       alineas: [
@@ -230,9 +248,9 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
         ["Gijs komt gratis bij je thuis kijken wat er al zit en welke stap het meeste oplevert. Daarna regelen we de uitvoering door vakspecialisten. Je hebt één aanspreekpunt, ook als je meerdere maatregelen na elkaar laat doen."],
       ],
       onderdelen: [
-        { h3: "Dakisolatie in Amersfoort", alineas: [["Heb je een eengezinswoning uit een oudere wijk? Dan is het dak vaak een goede eerste stap. Bij een schuin dak kan isoleren in veel gevallen van binnenuit. Zo blijft de buitenkant van je huis hetzelfde."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-        { h3: "Spouwmuurisolatie in Amersfoort", alineas: [["De meeste Nederlandse huizen vanaf de jaren twintig hebben een spouwmuur. Of die van jou nog leeg is, zien we met een kleine camera. We kijken ook naar de staat van het metselwerk, want niet elke gevel is geschikt."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
-        { h3: "Isolatieglas in een appartement", alineas: [["In Amersfoort is 38 procent van de woningen een appartement. Over het dak en de gevel beslist dan meestal de VvE. Beter glas is vaak de stap die je als eerste bespreekt, omdat je die direct merkt in huis."]], afbeelding: "/images/maatregelen/glas/isolatieglas.png", alt: "Isolatieglas wordt geplaatst in een woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
+        { h3: "Dakisolatie in Amersfoort", alineas: [["Heb je een eengezinswoning uit een oudere wijk? Dan is het dak vaak een goede eerste stap. Bij een schuin dak kan isoleren in veel gevallen van binnenuit. Zo blijft de buitenkant van je huis hetzelfde."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Spouwmuurisolatie in Amersfoort", alineas: [["De meeste Nederlandse huizen vanaf de jaren twintig hebben een spouwmuur. Of die van jou nog leeg is, zien we met een kleine camera. We kijken ook naar de staat van het metselwerk, want niet elke gevel is geschikt."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Isolatieglas in een appartement", alineas: [["In Amersfoort is 38 procent van de woningen een appartement. Over het dak en de gevel beslist dan meestal de VvE. Beter glas is vaak de stap die je als eerste bespreekt, omdat je die direct merkt in huis."]], afbeelding: "/images/maatregelen/kozijnen/kozijnen-referentie-3.jpg", alt: "Groot raam met lichte kozijnen in een bakstenen woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
       ],
       adviseurTekst: "Een appartement bij het centrum, een gezinswoning in Schothorst of een huis in Hooglanderveen: {naam} kijkt graag met je mee.",
     },
@@ -1049,6 +1067,15 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     },
     isolatieAntwoord: {
       rustig: true,
+      feiten: {
+        h3: "Nieuwegein is al goed op weg",
+        lijst: [
+          { waarde: "87%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "De basis is dus vaak al goed. Met een warme vloer of nieuw glas maak je je huis nog comfortabeler." },
+          { waarde: "51%", label: "van de woningen heeft stadsverwarming", tekst: "Isoleren werkt hier net zo goed. Je hebt minder warmte nodig en je huis voelt behaaglijker." },
+          { waarde: "35%", label: "van de woningen heeft zonnepanelen", tekst: "Ruim een derde wekt dus zelf stroom op. Wil jij dat ook? We kijken meteen of je dak er klaar voor is." },
+        ],
+        bronUrl: "https://allecijfers.nl/gemeente/nieuwegein/",
+      },
       eyebrow: "Isolatie in Nieuwegein",
       h2: "Isolatie laten plaatsen in Nieuwegein",
       alineas: [
@@ -1056,9 +1083,9 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
         ["Gijs controleert dat tijdens een gratis energiescan. Zo betaal je niet voor iets wat er al zit. Daarna regelen we de uitvoering door vakspecialisten. Woon je in een appartement, dan lopen dak en gevel meestal via de Vereniging van Eigenaren (VvE)."],
       ],
       onderdelen: [
-        { h3: "Vloerisolatie in Nieuwegein", alineas: [["Heb je koude voeten terwijl de muren al geïsoleerd zijn? Dan kan de vloer een logische stap zijn. We kijken of de kruipruimte droog, bereikbaar en minimaal 45 centimeter hoog is."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
-        { h3: "Isolatieglas in Nieuwegein", alineas: [["Zit er nog dubbel glas in van bijna veertig jaar oud? Nieuw isolatieglas houdt de warmte beter binnen. Je merkt het vooral als je dicht bij het raam zit. Zijn de kozijnen nog goed, dan kunnen die vaak blijven."]], afbeelding: "/images/maatregelen/glas/isolatieglas.png", alt: "Isolatieglas wordt geplaatst in een woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
-        { h3: "Extra dakisolatie in Nieuwegein", alineas: [["Een dak uit de jaren tachtig heeft vaak een dunne laag isolatie. Een extra laag kan zinvol zijn, zeker als je op zolder slaapt of werkt. Tijdens de energiescan bekijken we of het genoeg oplevert."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/zolder-na.jpg", alt: "Schuin dak dat van binnenuit is geïsoleerd", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Isolatieglas in Nieuwegein", alineas: [["Zit er nog dubbel glas in van bijna veertig jaar oud? Nieuw isolatieglas houdt de warmte beter binnen. Je merkt het vooral als je dicht bij het raam zit. Zijn de kozijnen nog goed, dan kunnen die vaak blijven."]], afbeelding: "/images/maatregelen/kozijnen/kozijnen-referentie-3.jpg", alt: "Groot raam met lichte kozijnen in een bakstenen woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
+        { h3: "Extra dakisolatie in Nieuwegein", alineas: [["Een dak uit de jaren tachtig heeft vaak een dunne laag isolatie. Een extra laag kan zinvol zijn, zeker als je op zolder slaapt of werkt. Tijdens de energiescan bekijken we of het genoeg oplevert."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Zonnepanelen in Nieuwegein", alineas: [["Is je huis al redelijk geïsoleerd? Dan kan eigen stroom een mooie volgende stap zijn. Woon je in een appartement, dan beslist meestal de VvE over het dak. Gijs helpt je bepalen wat er kan."]], afbeelding: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
       ],
       adviseurTekst: "In Batau, Doorslag en Galecop zit vaak al isolatie in huis. {naam} kijkt bij jou thuis wat er precies zit en vertelt eerlijk of een extra stap loont.",
     },
@@ -1541,6 +1568,15 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     },
     isolatieAntwoord: {
       rustig: true,
+      feiten: {
+        h3: "Urk is al goed op weg",
+        lijst: [
+          { waarde: "48%", label: "van de woningen heeft zonnepanelen", tekst: "Bijna de helft wekt dus zelf stroom op. Landelijk is dat 37 procent. Isoleren past daar goed bij." },
+          { waarde: "82%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "Ruim vier op de vijf dus. De basis is vaak al goed. Gijs kijkt welke stap jouw huis nog fijner maakt." },
+          { waarde: "12%", label: "van de woningen wordt vooral elektrisch verwarmd", tekst: "Landelijk is dat 10 procent. Een warmtepomp werkt het fijnst in een huis dat de warmte goed vasthoudt." },
+        ],
+        bronUrl: "https://allecijfers.nl/gemeente/urk/",
+      },
       eyebrow: "Isolatie op Urk",
       h2: "Op zoek naar een isolatiebedrijf op Urk?",
       alineas: [
@@ -1548,9 +1584,9 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
         ["Gijs vertelt je eerlijk of isoleren bij jouw huis zin heeft. We komen gratis langs voor een energiescan en regelen daarna de uitvoering door vakspecialisten, met één aanspreekpunt."],
       ],
       onderdelen: [
-        { h3: "Isoleren in de oude kern van Urk", alineas: [["Mag de gevel er niet anders uitzien? Dan kijken we naar wat je van binnen kunt doen. Denk aan beter glas in het bestaande kozijn of isolatie aan de binnenkant van het dak. Overleg vooraf met de gemeente wat er mag."]], afbeelding: "/images/maatregelen/glas/isolatieglas.png", alt: "Isolatieglas wordt geplaatst in een woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
-        { h3: "Vloerisolatie op Urk", alineas: [["Bij een ouder huis is de vloer vaak nog niet geïsoleerd. Is er een kruipruimte die droog, bereikbaar en minimaal 45 centimeter hoog is? Dan kan de isolatie tegen de onderkant van de vloer."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
-        { h3: "Dakisolatie op Urk", alineas: [["Ruim acht op de tien woningen op Urk zijn eengezinswoningen. Je beslist dan meestal zelf over je dak. Bij huizen uit de jaren zeventig en tachtig is de isolatie vaak dunner dan nu gebruikelijk is. Een extra laag kan dan helpen."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Isoleren in de oude kern van Urk", alineas: [["Mag de gevel er niet anders uitzien? Dan kijken we naar wat je van binnen kunt doen. Denk aan beter glas in het bestaande kozijn of isolatie aan de binnenkant van het dak. Overleg vooraf met de gemeente wat er mag."]], afbeelding: "/images/maatregelen/kozijnen/kozijnen-referentie-3.jpg", alt: "Groot raam met lichte kozijnen in een bakstenen woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
+        { h3: "Dakisolatie op Urk", alineas: [["Ruim acht op de tien woningen op Urk zijn eengezinswoningen. Je beslist dan meestal zelf over je dak. Bij huizen uit de jaren zeventig en tachtig is de isolatie vaak dunner dan nu gebruikelijk is. Een extra laag kan dan helpen."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Zonnepanelen op Urk", alineas: [["Bij een huis in de nieuwere wijken is het dak vaak goed te gebruiken voor zonnepanelen. Woon je in de oude kern? Dan kunnen er extra regels gelden. Vraag die vooraf na bij de gemeente."]], afbeelding: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
       ],
       adviseurTekst: "Een huis in de oude kern of een woning in een nieuwere wijk: {naam} komt graag naar Urk om te kijken wat er bij jou kan.",
     },
@@ -1979,6 +2015,15 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     },
     isolatieAntwoord: {
       rustig: true,
+      feiten: {
+        h3: "Woerden is al goed op weg",
+        lijst: [
+          { waarde: "43%", label: "van de woningen heeft zonnepanelen", tekst: "Landelijk is dat 37 procent. Heb jij ook al panelen? Dan is een warm en comfortabel huis een mooie volgende stap." },
+          { waarde: "79%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "Bijna vier op de vijf dus. Vaak zijn er nog maar een paar stappen nodig voor meer comfort." },
+          { waarde: "35%", label: "van de adressen met een energielabel heeft label A of hoger", tekst: "Landelijk is dat 32 procent. Met een goed plan kan ook een ouder huis een flink eind komen." },
+        ],
+        bronUrl: "https://allecijfers.nl/gemeente/woerden/",
+      },
       eyebrow: "Isolatie in Woerden",
       h2: "Isolatie laten plaatsen in Woerden",
       alineas: [
@@ -1986,9 +2031,9 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
         ["Gijs kijkt tijdens een gratis energiescan waar bij jou de meeste warmte weglekt. Daarna regelen we de uitvoering door vakspecialisten, met één aanspreekpunt voor dak, muur, vloer en glas."],
       ],
       onderdelen: [
-        { h3: "Dakisolatie in Woerden", alineas: [["Via een slecht geïsoleerd dak verlies je veel warmte. Bij een schuin dak kan isoleren vaak van binnenuit. Moeten de dakpannen er toch af? Dan is isoleren aan de buitenkant het overwegen waard."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-        { h3: "Spouwmuurisolatie in Woerden", alineas: [["Bij een naoorlogs huis is de spouw soms nog leeg. Of vullen kan, hangt af van de breedte van de spouw en de staat van de gevel. Dat controleren we eerst. Je hoort ook altijd welk materiaal er in je muur komt."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
-        { h3: "Vloerisolatie in Woerden en Harmelen", alineas: [["Een koude of vochtige kruipruimte merk je in huis. Voor isolatie onder de vloer moet de ruimte droog zijn, goed geventileerd en minimaal 45 centimeter hoog. Past dat niet, dan bekijken we een andere oplossing."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+        { h3: "Dakisolatie in Woerden", alineas: [["Via een slecht geïsoleerd dak verlies je veel warmte. Bij een schuin dak kan isoleren vaak van binnenuit. Moeten de dakpannen er toch af? Dan is isoleren aan de buitenkant het overwegen waard."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Spouwmuurisolatie in Woerden", alineas: [["Bij een naoorlogs huis is de spouw soms nog leeg. Of vullen kan, hangt af van de breedte van de spouw en de staat van de gevel. Dat controleren we eerst. Je hoort ook altijd welk materiaal er in je muur komt."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Zonnepanelen in Woerden en Harmelen", alineas: [["Wil je zelf stroom opwekken? We kijken naar de richting van je dak, de schaduw en de staat van de dakpannen. Is het dak ook aan isolatie toe, dan zetten we beide in één plan."]], afbeelding: "/images/kennis/zonnepanelen/panelen-pannendak-dakramen.jpg", alt: "Zonnepanelen op een oranje pannendak onder een blauwe lucht", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
       ],
       adviseurTekst: "Een rijtjeshuis in Woerden-West of een vrijstaand huis bij Kamerik: {naam} bekijkt bij jou thuis wat er al zit en wat nog loont.",
     },
@@ -2045,6 +2090,15 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     },
     isolatieAntwoord: {
       rustig: true,
+      feiten: {
+        h3: "Woudenberg is al goed op weg",
+        lijst: [
+          { waarde: "53%", label: "van de woningen heeft zonnepanelen", tekst: "Meer dan de helft wekt dus zelf stroom op. Isoleren past daar goed bij: zo houd je de warmte ook langer binnen." },
+          { waarde: "79%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "Bijna vier op de vijf dus. De basis is vaak al goed. Gijs kijkt welke stap jouw huis nog fijner maakt." },
+          { waarde: "18%", label: "van de woningen wordt vooral elektrisch verwarmd", tekst: "Landelijk is dat 10 procent. Een warmtepomp werkt het fijnst in een huis dat de warmte goed vasthoudt." },
+        ],
+        bronUrl: "https://allecijfers.nl/gemeente/woudenberg/",
+      },
       eyebrow: "Isolatie in Woudenberg",
       h2: "Isolatie laten plaatsen in Woudenberg",
       alineas: [
@@ -2052,9 +2106,9 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
         ["Zeker weten wat er al zit, doe je pas na een controle. Een adviseur van Gijs komt daarvoor gratis bij je langs. Past isoleren bij jouw woning, dan regelt Gijs de uitvoering door vakspecialisten."],
       ],
       onderdelen: [
-        { h3: "Spouwmuurisolatie in Woudenberg", alineas: [["Huizen uit de jaren zestig en zeventig hebben meestal een spouwmuur, maar vaak zonder goede isolatie. We kijken met een kleine camera in de muur. Is de spouw geschikt, dan is het werk meestal in één dag klaar."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
-        { h3: "Vloerisolatie in Woudenberg", alineas: [["De vloer wordt vaak vergeten. Bij een huis uit de jaren zestig of zeventig is die regelmatig nog niet geïsoleerd. Is de kruipruimte droog en hoog genoeg? Dan kan de isolatie tegen de onderkant van de vloer."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
-        { h3: "Dakisolatie in Woudenberg", alineas: [["Ruim acht op de tien woningen in Woudenberg zijn eengezinswoningen. Je beslist dan meestal zelf over je dak. Isoleren kan van binnenuit of van buitenaf. Wat handig is, hangt af van je dak en je plannen met de zolder."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Spouwmuurisolatie in Woudenberg", alineas: [["Huizen uit de jaren zestig en zeventig hebben meestal een spouwmuur, maar vaak zonder goede isolatie. We kijken met een kleine camera in de muur. Is de spouw geschikt, dan is het werk meestal in één dag klaar."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Dakisolatie in Woudenberg", alineas: [["Ruim acht op de tien woningen in Woudenberg zijn eengezinswoningen. Je beslist dan meestal zelf over je dak. Isoleren kan van binnenuit of van buitenaf. Wat handig is, hangt af van je dak en je plannen met de zolder."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Zonnepanelen in Woudenberg", alineas: [["Een eigen dak met genoeg zon is een goed begin. Hoeveel panelen zinvol zijn, hangt af van wat je zelf verbruikt. Heb je er al een paar liggen? Dan kijkt Gijs of uitbreiden iets toevoegt."]], afbeelding: "/images/kennis/zonnepanelen/panelen-blauwe-lucht.jpg", alt: "Zonnepanelen onder een blauwe lucht met wolken", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
       ],
       adviseurTekst: "Een huis in het Zeeheldenkwartier vraagt iets anders dan een woning van na 1995. {naam} komt graag bij je langs om te kijken wat voor jou zin heeft.",
     },
@@ -2610,6 +2664,15 @@ export const PLAATSVERHALEN_FLEVOLAND: Record<string, Record<string, GemeenteVer
       },
       isolatieAntwoord: {
         rustig: true,
+        feiten: {
+          h3: "Emmeloord is al goed op weg",
+          lijst: [
+            { waarde: "86%", label: "van de adressen met een energielabel heeft label C of hoger", tekst: "Landelijk is dat 72 procent. Er is dus al veel gedaan. Gijs kijkt welke stap jouw huis nog fijner maakt." },
+            { waarde: "49%", label: "van de woningen heeft zonnepanelen", tekst: "Bijna de helft wekt dus zelf stroom op. Landelijk is dat 37 procent. Isoleren past daar goed bij." },
+            { waarde: "80%", label: "van de woningen is een eengezinswoning", tekst: "Met een eigen huis kies je meestal zelf wat je aanpakt en wanneer. Je kunt het ook rustig in stappen doen." },
+          ],
+          bronUrl: "https://allecijfers.nl/woonplaats/emmeloord/",
+        },
         eyebrow: "Isolatie in Emmeloord",
         h2: "Isolatie laten plaatsen in Emmeloord",
         alineas: [
@@ -2617,9 +2680,9 @@ export const PLAATSVERHALEN_FLEVOLAND: Record<string, Record<string, GemeenteVer
           ["Welke plek je als eerste aanpakt, hangt af van wat er in de loop der jaren al is gedaan. Gijs zoekt dat uit tijdens een gratis energiescan bij je thuis. Daarna regelen we de uitvoering door vakspecialisten."],
         ],
         onderdelen: [
-          { h3: "Dakisolatie in Emmeloord", alineas: [["Bij een polderwoning uit de jaren veertig of vijftig is het dak vaak niet of nauwelijks geïsoleerd. Isoleren kan in veel gevallen van binnenuit. Het dak moet wel waterdicht zijn en vrij van asbest. Daar letten we vooraf op."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
-          { h3: "Spouwmuurisolatie in Emmeloord", alineas: [["Veel huizen hebben een spouwmuur, maar niet elke spouw is breed genoeg om te vullen. We meten dat na en kijken met een kleine camera of er al isolatie in zit. Pas daarna hoor je of het zin heeft."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
-          { h3: "Vloerisolatie in Emmeloord", alineas: [["Een koude vloer in de woonkamer? Vanuit de kruipruimte kan er isolatie tegen de onderkant van de vloer. De ruimte moet droog, goed geventileerd en minimaal 45 centimeter hoog zijn."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+          { h3: "Dakisolatie in Emmeloord", alineas: [["Bij een polderwoning uit de jaren veertig of vijftig kan het dak nog niet of nauwelijks geïsoleerd zijn. Isoleren kan in veel gevallen van binnenuit. Het dak moet wel waterdicht zijn en vrij van asbest. Daar letten we vooraf op."]], afbeelding: "/images/regio/woningen/pannendak-33644923.jpg", alt: "Oranje dakpannen tussen bakstenen gevels", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+          { h3: "Spouwmuurisolatie in Emmeloord", alineas: [["Veel huizen hebben een spouwmuur, maar niet elke spouw is breed genoeg om te vullen. We meten dat na en kijken met een kleine camera of er al isolatie in zit. Pas daarna hoor je of het zin heeft."]], afbeelding: "/images/regio/sfeer/sfeer-08.jpg", alt: "Bakstenen gevels tegen een blauwe lucht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+          { h3: "Zonnepanelen in Emmeloord", alineas: [["Een open ligging geeft vaak weinig schaduw op het dak. Dat is gunstig voor zonnepanelen. We bekijken ook de richting en de staat van je dak. Is isoleren eerst slimmer, dan hoor je dat eerlijk."]], afbeelding: "/images/kennis/zonnepanelen/panelen-blauwe-lucht.jpg", alt: "Zonnepanelen onder een blauwe lucht met wolken", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
         ],
         adviseurTekst: "Een woning uit de beginjaren van de polder of een nieuwer huis: {naam} kijkt bij jou thuis wat er al is gedaan en wat de volgende stap is.",
       },
