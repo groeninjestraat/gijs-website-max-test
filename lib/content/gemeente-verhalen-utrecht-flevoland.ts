@@ -5,7 +5,10 @@ import type { GemeenteVerhaal } from "./gemeente-verhalen";
 
 export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
   "almere": {
-    seo: { title: "Woning verduurzamen in Almere | Gijs", description: "Almere heeft veel huizen uit 1975 tot 1995 en veel stadsverwarming. Gijs kijkt onafhankelijk wat bij jouw woning past. Gratis energiescan aan huis." },
+    seo: {
+      title: "Isolatie in Almere laten plaatsen | Gijs",
+      description: "Wil je je woning in Almere laten isoleren? Gijs kijkt eerst wat er al zit en wat nog loont, en regelt daarna de uitvoering. Gratis energiescan aan huis.",
+    },
     kicker: "Gemeente Almere",
     h1: "Verduurzamen in Almere: wat past bij jouw huis?",
     intro: [
@@ -112,6 +115,14 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
       },
       ontwikkeling: {"titel":"Verduurzamen in Flevoland","tekst":"Flevoland is de jongste provincie van Nederland: bijna alle woningen zijn gebouwd nadat de polders waren drooggelegd. Isolatie is daardoor vaak al aanwezig, maar soms dunner dan nu gebruikelijk. De winst zit dan in bijisoleren, beter glas, zonnepanelen of een warmtepomp."},
     },
+    isolatieAntwoord: {
+      eyebrow: "Isolatie in Almere",
+      h2: "Isolatie laten plaatsen in Almere",
+      alineas: [
+        ["In Almere vind je geen huizen van vóór 1975, dus bijna elke woning heeft al wel íets van isolatie. Is laten isoleren dan nog zinvol? Dat hangt af van het bouwjaar. Ruim vier op de tien woningen zijn gebouwd tussen 1975 en 1995. Daar is de isolatielaag vaak dunner dan nu gebruikelijk is, en kan extra ", { tekst: "dakisolatie", href: "/maatregelen/dakisolatie" }, " of beter glas verschil maken."],
+        ["Heb je een huis van na 1995, dan zegt Gijs het ook als extra isolatie weinig toevoegt. Dat bekijken we tijdens een gratis energiescan. Is er wel iets te winnen, dan regelt Gijs de uitvoering door vakspecialisten. Ook met stadsverwarming heb je met goede isolatie minder warmte nodig."],
+      ],
+    },
     faq: [
       { question: "Mijn huis in Almere zit op stadsverwarming. Heeft een warmtepomp dan zin?", answer: "Dat verschilt per woning. Met een aansluiting op het warmtenet krijg je je warmte al van buiten, dus een warmtepomp is dan meestal niet de eerste stap. Of je van het warmtenet af kunt, en onder welke voorwaarden, hangt af van je contract en de leverancier. Wat wel vaak helpt, is een beter geïsoleerd huis. Dat bekijken we tijdens de energiescan." },
       { question: "Ik woon in een appartement in Almere. Wat kan ik doen?", answer: "In Almere is 30 procent van de woningen een appartement. In het centrum van Almere Stad zijn het zelfs alle woningen. Voor dak, gevel en vloer beslis je meestal samen met de VvE. Sommige dingen, zoals het glas in je eigen ramen, kun je soms zelf regelen. Kijk wel eerst wat de afspraken binnen je VvE zeggen." },
@@ -123,7 +134,10 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "amersfoort": {
-    seo: { title: "Woning verduurzamen in Amersfoort | Gijs", description: "Van middeleeuwse binnenstad tot Vathorst: in Amersfoort verschilt elk huis. Gijs helpt je van isolatie tot en met subsidie." },
+    seo: {
+      title: "Isolatie in Amersfoort laten plaatsen | Gijs",
+      description: "Wil je isolatie laten plaatsen in Amersfoort? Gijs kijkt eerst wat bij jouw woning past en regelt daarna de uitvoering. Vraag een gratis energiescan aan.",
+    },
     kicker: "Gemeente Amersfoort",
     h1: "Je woning verduurzamen in Amersfoort",
     intro: [
@@ -197,6 +211,14 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
         bron: { naam: "CBS Kerncijfers wijken en buurten 2025", url: "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86165NED" },
       },
       ontwikkeling: {"titel":"Verduurzamen in de provincie Utrecht","tekst":"In de provincie Utrecht staan historische binnensteden en dorpskernen naast grote uitbreidingswijken van na de jaren zeventig. Wat isolatie oplevert, verschilt daardoor sterk per wijk en per huis. Gijs kijkt daarom altijd eerst naar het bouwjaar en de staat van jouw woning."},
+    },
+    isolatieAntwoord: {
+      eyebrow: "Isolatie in Amersfoort",
+      h2: "Isolatie laten plaatsen in Amersfoort",
+      alineas: [
+        ["Wil je je huis in Amersfoort laten isoleren? Dan maakt je wijk veel uit. Van alle woningen is 36 procent van vóór 1975, en daar valt vaak het meeste te winnen. In Vathorst is de isolatie meestal al op orde. Woon je in een eengezinswoning uit een oudere wijk, dan komen ", { tekst: "dakisolatie", href: "/maatregelen/dakisolatie" }, ", spouwmuurisolatie en ", { tekst: "vloerisolatie", href: "/maatregelen/vloerisolatie" }, " als eerste in beeld."],
+        ["Gijs komt gratis bij je thuis kijken wat er al zit en welke stap het meeste oplevert. Daarna regelen we de uitvoering door vakspecialisten. Je hebt één aanspreekpunt, ook als er meerdere maatregelen na elkaar worden uitgevoerd."],
+      ],
     },
     faq: [
       { question: "Ik woon in een monument of in de binnenstad van Amersfoort. Mag ik zomaar isoleren?", answer: "Niet altijd. Volgens de gemeente Amersfoort is voor veel verduurzamingsmaatregelen aan een monument of een pand in het beschermd stadsgezicht een omgevingsvergunning nodig, ook voor isoleren. Neem daarom eerst contact op met de gemeente. Gijs kan meekijken wat technisch past, maar de vergunning regel je zelf via de gemeente." },
@@ -939,7 +961,10 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "nieuwegein": {
-    seo: { title: "Woning verduurzamen in Nieuwegein | Gijs", description: "Nieuwegein groeide vanaf 1971 als groeikern. Ruim de helft van de woningen is uit 1975 tot 1995 en veel huizen hebben stadsverwarming." },
+    seo: {
+      title: "Isolatie in Nieuwegein laten plaatsen | Gijs",
+      description: "Wil je je woning in Nieuwegein laten isoleren? Gijs kijkt eerst wat er al zit en wat nog loont, en regelt daarna de uitvoering. Gratis energiescan aan huis.",
+    },
     kicker: "Gemeente Nieuwegein",
     h1: "Je woning verduurzamen in Nieuwegein",
     intro: [
@@ -1003,6 +1028,14 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
         bron: { naam: "CBS Kerncijfers wijken en buurten 2025", url: "https://opendata.cbs.nl/statline/#/CBS/nl/dataset/86165NED" },
       },
       ontwikkeling: {"titel":"Verduurzamen in de provincie Utrecht","tekst":"In de provincie Utrecht staan historische binnensteden en dorpskernen naast grote uitbreidingswijken van na de jaren zeventig. Wat isolatie oplevert, verschilt daardoor sterk per wijk en per huis. Gijs kijkt daarom altijd eerst naar het bouwjaar en de staat van jouw woning."},
+    },
+    isolatieAntwoord: {
+      eyebrow: "Isolatie in Nieuwegein",
+      h2: "Isolatie laten plaatsen in Nieuwegein",
+      alineas: [
+        ["Meer dan de helft van de woningen in Nieuwegein is gebouwd tussen 1975 en 1995. In wijken als Doorslag, Batau en Galecop zit dus vaak al isolatie, maar minder dan nu gebruikelijk is. Heb je koude voeten of tocht het bij de ramen? Dan kunnen ", { tekst: "vloerisolatie", href: "/maatregelen/vloerisolatie" }, " of beter glas een logische stap zijn, terwijl de spouwmuur misschien al gevuld is."],
+        ["Gijs controleert dat tijdens een gratis energiescan, zodat je niet betaalt voor iets wat er al zit. Daarna regelen we de uitvoering door vakspecialisten. Woon je in een appartement, dan lopen dak en gevel meestal via de Vereniging van Eigenaren (VvE)."],
+      ],
     },
     faq: [
       { question: "Mijn huis in Nieuwegein heeft stadsverwarming. Kan ik dan een warmtepomp nemen?", answer: "Ongeveer de helft van de woningen in Nieuwegein is aangesloten op stadsverwarming. Je krijgt je warmte dan al via een warmtenet, en een eigen warmtepomp is meestal niet de eerste stap. Of overstappen kan en verstandig is, hangt af van je aansluiting, je contract met de warmteleverancier en je woning. Isoleren levert in elk geval comfort op. Tijdens de energiescan kijken we samen wat in jouw situatie mogelijk is." },
@@ -1439,7 +1472,10 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "urk": {
-    seo: { title: "Je huis verduurzamen op Urk | Gijs", description: "Urk was tot 1939 een eiland en heeft een beschermde oude kern. Gijs bekijkt onafhankelijk welke isolatie bij jouw woning past. Gratis energiescan." },
+    seo: {
+      title: "Isolatie op Urk laten plaatsen | Gijs",
+      description: "Op zoek naar een isolatiebedrijf op Urk? Gijs kijkt eerst wat bij jouw woning past en regelt daarna de uitvoering. Vraag een gratis energiescan aan.",
+    },
     kicker: "Gemeente Urk",
     h1: "Je woning verduurzamen op Urk",
     voorzetsel: "op",
@@ -1475,6 +1511,14 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
       ],
       kernTekst: {},
       ontwikkeling: {"titel":"Verduurzamen in Flevoland","tekst":"Flevoland is de jongste provincie van Nederland: bijna alle woningen zijn gebouwd nadat de polders waren drooggelegd. Isolatie is daardoor vaak al aanwezig, maar soms dunner dan nu gebruikelijk. De winst zit dan in bijisoleren, beter glas, zonnepanelen of een warmtepomp."},
+    },
+    isolatieAntwoord: {
+      eyebrow: "Isolatie op Urk",
+      h2: "Isolatie laten plaatsen op Urk",
+      alineas: [
+        ["Zoek je een isolatiebedrijf op Urk? Kijk dan eerst wat jouw huis nodig heeft. In de oude kern staan woningen in een beschermd dorpsgezicht. Daar kan de buitenkant vaak niet zomaar veranderen, en kijk je eerder naar de vloer, het dak van binnenuit of beter glas. Van alle woningen op Urk is 27 procent van vóór 1975."],
+        ["Bijna de helft is juist van na 1995 en meestal al redelijk geïsoleerd. Gijs vertelt je eerlijk of isoleren dan nog zin heeft. We komen gratis langs voor een energiescan en regelen daarna de uitvoering door vakspecialisten, met één aanspreekpunt."],
+      ],
     },
     faq: [
       { question: "Mijn huis staat in de oude kern van Urk. Mag ik zomaar isoleren?", answer: "De oude dorpskern van Urk is beschermd dorpsgezicht. Voor veranderingen aan de buitenkant, zoals nieuwe kozijnen of ander glas, kan een vergunning nodig zijn. Isoleren aan de binnenkant of onder de vloer is vaak eenvoudiger, maar vraagt wel aandacht voor vocht. Neem bij twijfel eerst contact op met de gemeente Urk." },
@@ -1844,7 +1888,10 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "woerden": {
-    seo: { title: "Woning verduurzamen in Woerden en omgeving | Gijs", description: "Woerden, Harmelen, Kamerik en Zegveld: woningen uit alle bouwperiodes, dus geen standaardoplossing. Gijs helpt je van isolatie tot en met subsidie." },
+    seo: {
+      title: "Isolatie in Woerden laten plaatsen | Gijs",
+      description: "Wil je dak, spouwmuur of vloer laten isoleren in Woerden of Harmelen? Gijs geeft onafhankelijk advies en regelt de uitvoering. Gratis energiescan aan huis.",
+    },
     kicker: "Gemeente Woerden",
     h1: "Je woning verduurzamen in Woerden",
     intro: [
@@ -1894,6 +1941,17 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
       },
       ontwikkeling: {"titel":"Verduurzamen in de provincie Utrecht","tekst":"In de provincie Utrecht staan historische binnensteden en dorpskernen naast grote uitbreidingswijken van na de jaren zeventig. Wat isolatie oplevert, verschilt daardoor sterk per wijk en per huis. Gijs kijkt daarom altijd eerst naar het bouwjaar en de staat van jouw woning."},
     },
+    isolatieAntwoord: {
+      eyebrow: "Isolatie in Woerden",
+      h2: "Isolatie laten plaatsen in Woerden",
+      alineas: [
+        ["Wil je je huis in Woerden, Harmelen, Kamerik of Zegveld laten isoleren? Van de woningen in de gemeente is 38 procent van vóór 1975 en 32 procent uit de twintig jaar daarna. Gijs kijkt tijdens een gratis energiescan wat er al zit en waar bij jou de meeste warmte weglekt. Daarna regelen we de uitvoering door vakspecialisten."],
+      ],
+      onderdelen: [
+        { h3: "Dakisolatie in Woerden", alineas: [["Warme lucht stijgt op, dus via een slecht geïsoleerd dak verlies je veel warmte. Bij een schuin dak kan isoleren vaak van binnenuit. Moeten de dakpannen er toch af, dan is isoleren aan de buitenkant het overwegen waard. Lees meer over ", { tekst: "dakisolatie", href: "/maatregelen/dakisolatie" }, "."]] },
+        { h3: "Spouwmuurisolatie in Woerden", alineas: [["Bij een naoorlogs huis is de spouw soms nog leeg. Of vullen kan, hangt af van de breedte van de spouw en de staat van de gevel. Dat controleren we eerst, want niet elke muur is geschikt."]] },
+      ],
+    },
     faq: [
       { question: "Waarom waarschuwt de gemeente Woerden voor UF-schuim?", answer: "UF-schuim is een isolatiemateriaal voor de spouwmuur dat formaldehyde bevat. Volgens de gemeente kan dat soms gezondheidsklachten geven, en de GGD adviseert het niet meer te gebruiken om woningen te isoleren. Laat je de spouw isoleren, vraag dan altijd welk materiaal het bedrijf gebruikt." },
       { question: "Ik woon in een appartement in Woerden. Kan ik ook isoleren?", answer: "In Woerden-Midden is bijna vier op de tien woningen een meergezinswoning. Over dak, gevel en vloer beslist dan meestal de VvE. De gemeente Woerden heeft daarvoor een aparte pagina over verduurzamen met je VvE, met advies en begeleiding. Binnen je eigen appartement kun je vaak zelf beginnen, bijvoorbeeld met beter glas." },
@@ -1905,7 +1963,10 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
     verwant: [],
   },
   "woudenberg": {
-    seo: { title: "Huis isoleren in Woudenberg | Gijs", description: "Woudenberg groeide vanaf de jaren zestig flink. Laat je woning gratis scannen en hoor welke isolatie of warmtepomp bij jouw huis past." },
+    seo: {
+      title: "Isolatie in Woudenberg laten plaatsen | Gijs",
+      description: "Wil je isolatie laten plaatsen in Woudenberg? Gijs kijkt eerst wat bij jouw woning past en regelt daarna de uitvoering. Vraag een gratis energiescan aan.",
+    },
     kicker: "Gemeente Woudenberg",
     h1: "Je huis verduurzamen in Woudenberg",
     intro: [
@@ -1939,6 +2000,14 @@ export const VERHALEN_UTRECHT_FLEVOLAND: Record<string, GemeenteVerhaal> = {
       ],
       kernTekst: {},
       ontwikkeling: {"titel":"Verduurzamen in de provincie Utrecht","tekst":"In de provincie Utrecht staan historische binnensteden en dorpskernen naast grote uitbreidingswijken van na de jaren zeventig. Wat isolatie oplevert, verschilt daardoor sterk per wijk en per huis. Gijs kijkt daarom altijd eerst naar het bouwjaar en de staat van jouw woning."},
+    },
+    isolatieAntwoord: {
+      eyebrow: "Isolatie in Woudenberg",
+      h2: "Isolatie laten plaatsen in Woudenberg",
+      alineas: [
+        ["Woon je in het Zeeheldenkwartier, de Verzetsheldenwijk of een andere wijk uit de jaren zestig of zeventig? Dan is laten isoleren vaak het eerste om naar te kijken. In Woudenberg is 39 procent van de woningen van vóór 1975. De spouwmuur en de vloer zijn bij die huizen regelmatig nog niet geïsoleerd."],
+        ["Zeker weten doe je dat pas na een controle. Een adviseur van Gijs komt daarvoor gratis bij je langs. Past isoleren bij jouw woning, dan regelt Gijs de uitvoering door vakspecialisten. Is je huis van na 1995, dan is een andere stap vaak logischer. Ook dat hoor je van ons."],
+      ],
     },
     faq: [
       { question: "Mijn huis staat in een Woudenbergse wijk uit de jaren zestig of zeventig. Waar begin ik?", answer: "Bijna vier op de tien woningen in Woudenberg zijn van voor 1975. Huizen uit die tijd hebben vaak een spouwmuur: twee muren met een holle ruimte ertussen. Die ruimte is bij de bouw vaak niet of maar dun gevuld. Of jouw spouw te vullen is, hangt af van de breedte en de staat van de muur. Dat bekijken we tijdens de energiescan, samen met het dak en de vloer." },
@@ -2463,8 +2532,8 @@ export const PLAATSVERHALEN_FLEVOLAND: Record<string, Record<string, GemeenteVer
   "noordoostpolder": {
     "emmeloord": {
       seo: {
-        title: "Woning verduurzamen in Emmeloord | Gijs",
-        description: "Emmeloord werd in 1943 gesticht als centrale stad van de polder, met ruim 12.000 woningen. Gijs kijkt onafhankelijk wat bij jouw huis past. Gratis energiescan.",
+        title: "Isolatie in Emmeloord laten plaatsen | Gijs",
+        description: "Wil je isolatie laten plaatsen in Emmeloord? Gijs kijkt eerst wat bij jouw woning past en regelt daarna de uitvoering. Vraag een gratis energiescan aan.",
       },
       kicker: "Emmeloord, gemeente Noordoostpolder",
       h1: "Je woning verduurzamen in Emmeloord",
@@ -2487,6 +2556,14 @@ export const PLAATSVERHALEN_FLEVOLAND: Record<string, Record<string, GemeenteVer
           "noordoostpolder": "De gemeente Noordoostpolder omvat Emmeloord en tien omringende polderdorpen.",
         },
         ontwikkeling: FLEVOLAND_ONTWIKKELING,
+      },
+      isolatieAntwoord: {
+        eyebrow: "Isolatie in Emmeloord",
+        h2: "Isolatie laten plaatsen in Emmeloord",
+        alineas: [
+          ["De eerste huizen van Emmeloord zijn uit de jaren veertig en vijftig, gebouwd in een tijd waarin isolatie nog niet gewoon was. De meeste woningen in Emmeloord zijn tussenwoningen. Daar verlies je vooral warmte via het dak, de vloer en de voor- en achtergevel. Welke van die plekken je als eerste aanpakt, hangt af van wat er in de loop der jaren al is gedaan."],
+          ["Gijs zoekt dat uit tijdens een gratis energiescan bij je thuis. Je krijgt onafhankelijk advies over dak, spouwmuur, vloer en glas. Daarna regelt Gijs de uitvoering door vakspecialisten, zodat je niet zelf een isolatiebedrijf hoeft te zoeken."],
+        ],
       },
       faq: [
         { question: "Emmeloord is ruim 80 jaar oud. Hoe staat het met de isolatie van de oudere huizen?", answer: "De oudste woningen in Emmeloord dateren uit de jaren veertig en vijftig. Die huizen zijn gebouwd voordat isoleren gebruikelijk was. In de gemeente Noordoostpolder is 44 procent van de woningen van voor 1975. Voor die huizen zijn de eerste kansen doorgaans de spouwmuur, het dak en de vloer. Na het bijisoleren van de schil is een warmtepomp een logische volgende stap." },
