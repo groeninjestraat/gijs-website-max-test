@@ -269,6 +269,7 @@ export function LokaalRedactioneelSectie({ v, alineas, naam, gemeenteSlug, class
 /** Direct antwoord op de lokale isolatievraag; onderdelen staan naast elkaar (twee per rij). */
 export function IsolatieAntwoordSectie({ a, className, naast }: { a: NonNullable<GemeenteVerhaal["isolatieAntwoord"]>; className: string; naast?: ReactNode }) {
   const onderdelen = a.onderdelen ?? [];
+  const fotokaarten = onderdelen.length > 0 && onderdelen.every(o => o.afbeelding);
   const tekst = (
     <div className="flex flex-col gap-4 max-w-3xl">
       <p className={EYEBROW}>{a.eyebrow}</p>
@@ -280,12 +281,32 @@ export function IsolatieAntwoordSectie({ a, className, naast }: { a: NonNullable
     <section id="isoleren" className={className}>
       {naast ? (
         // Zelfde twee kolommen als de onderdelen eronder, zodat alle blokken op één lijn staan.
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-5 lg:items-stretch">
+        <div className={`grid grid-cols-1 lg:items-stretch ${a.rustig ? "gap-10 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-14" : "gap-8 lg:grid-cols-2 lg:gap-5"}`}>
           {tekst}
           <div className="flex">{naast}</div>
         </div>
       ) : tekst}
-      {onderdelen.length > 0 && (
+      {fotokaarten && (
+        <ul className={`mt-12 md:mt-16 grid grid-cols-1 gap-4 lg:gap-5 ${onderdelen.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}>
+          {onderdelen.map(o => (
+            <li key={o.h3} className={`flex h-full flex-col overflow-hidden rounded-[var(--radius-lg)] bg-[var(--grey-050)] ${KAART_HOVER}`}>
+              <div className="relative aspect-[4/3] w-full overflow-hidden">
+                <Image src={o.afbeelding!} alt={o.alt ?? ""} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" />
+              </div>
+              <div className="flex flex-1 flex-col gap-3 p-6 lg:p-7">
+                <h3 className={KAARTTITEL}>{o.h3}</h3>
+                {o.alineas.map((al, n) => <RijkeTekst key={n} alinea={al} className={KAARTTEKST} />)}
+                {o.link && (
+                  <Link href={o.link.href} className="mt-auto pt-2 text-[15px] font-semibold text-[var(--accent-700)] no-underline hover:underline underline-offset-4">
+                    {o.link.tekst} <span aria-hidden="true">&rarr;</span>
+                  </Link>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+      {onderdelen.length > 0 && !fotokaarten && (
         <div className={`${naast ? "mt-8 lg:mt-5" : "mt-10 md:mt-12"} grid grid-cols-1 gap-4 lg:gap-5 ${onderdelen.length > 1 ? "md:grid-cols-2" : ""}`}>
           {onderdelen.map(o => (
             <div key={o.h3} className={`flex flex-col gap-3 rounded-[var(--radius-lg)] bg-[var(--grey-050)] p-6 sm:p-8 ${KAART_HOVER}`}>

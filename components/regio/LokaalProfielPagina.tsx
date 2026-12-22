@@ -351,8 +351,10 @@ export function LokaalProfielPagina({
       {/* Eerst de uitleg wat Gijs doet, met de adviseur erbij; daarna pas de maatregelen. */}
       {isolatieAntwoord && (
         <IsolatieAntwoordSectie a={isolatieAntwoord} className={SECTIE} naast={adviseurNaUitleg ? (
-          <AdviseurBlok compact foto={ADVISEUR_FOTO[uitlegAdviseur.adviseur ?? "thom"]} naam={uitlegAdviseur.adviseur === "naud" ? "Naud" : "Thom"} titel={uitlegAdviseur.h3} knopTekst="Vraag een gratis energiescan aan">
-            <AdviseurTekst tekst={uitlegAdviseur.tekst} />
+          <AdviseurBlok compact rustig={isolatieAntwoord.rustig} foto={ADVISEUR_FOTO[uitlegAdviseur.adviseur ?? "thom"]} naam={uitlegAdviseur.adviseur === "naud" ? "Naud" : "Thom"} titel={uitlegAdviseur.h3} knopTekst="Vraag een gratis energiescan aan">
+            <AdviseurTekst tekst={isolatieAntwoord.adviseurTekst
+              ? [[isolatieAntwoord.adviseurTekst.replaceAll("{naam}", uitlegAdviseur.adviseur === "naud" ? "Naud" : "Thom")]]
+              : uitlegAdviseur.tekst} />
           </AdviseurBlok>
         ) : undefined} />
       )}
@@ -412,7 +414,7 @@ export function LokaalProfielPagina({
       {v.faq.length > 0 && <FaqSectie naamVoorKop={naam} faq={v.faq} verwant={v.verwant} className={SECTIE} />}
 
       <section className={`scroll-mt-52 ${styles.opkomen}`}>
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between rounded-[var(--radius-xl)] bg-[var(--surface-tint)] px-6 py-7 sm:px-10 sm:py-8 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_8px_30px_-8px_rgba(0,0,0,0.08)]">
+        <div className={`flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between rounded-[var(--radius-xl)] ${isolatieAntwoord?.rustig ? "bg-[var(--grey-050)]" : "bg-[var(--surface-tint)]"} px-6 py-7 sm:px-10 sm:py-8 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_8px_30px_-8px_rgba(0,0,0,0.08)]`}>
           <p className="max-w-xl text-[clamp(16px,0.95rem+0.2vw,18px)] leading-[1.6] text-zinc-700 [text-wrap:pretty]">{p.afsluiting.tekst}</p>
           <div className="flex flex-col sm:flex-row gap-3 self-start shrink-0 max-w-full">
             {p.afsluiting.scanKnop && scanKnop(knopBreekt("lg"))}

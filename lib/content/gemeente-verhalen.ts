@@ -133,7 +133,13 @@ export type GemeenteVerhaal = {
     eyebrow: string;
     h2: string;
     alineas: Alinea[];
-    onderdelen?: { h3: string; alineas: Alinea[] }[];
+    /** Met een `afbeelding` worden de onderdelen fotokaarten; `link` staat dan onderaan de kaart. */
+    onderdelen?: { h3: string; alineas: Alinea[]; afbeelding?: string; alt?: string; link?: { tekst: string; href: string } }[];
+    /** Rustige opzet: adviseur zonder groen vlak, afsluiting in grijs. Pagina's in een lopende
+     *  SEO-meting houden de oude weergave tot die meting klaar is. */
+    rustig?: boolean;
+    /** Eigen tekst bij de adviseur; {naam} wordt Thom of Naud. */
+    adviseurTekst?: string;
   };
   /** Optioneel: direct antwoord bovenaan de subsidiesectie, vóór de standaardtekst. */
   subsidieAntwoord?: Alinea[];
@@ -1060,14 +1066,14 @@ const HOF_VAN_TWENTE: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 21 oktober 2026.
 const OLDENZAAL: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren en verduurzamen in Oldenzaal | Gijs",
-    description: "Je woning verduurzamen in Oldenzaal? Lees wat het bouwjaar zegt over jouw woning, hoe je omgaat met beschermde dieren bij isolatie, en welke subsidies er nu zijn.",
+    title: "Isolatiebedrijf in Oldenzaal nodig? | Gijs",
+    description: "Spouwmuur, dak of vloer laten isoleren in Oldenzaal? Gijs kijkt eerst wat bij jouw woning past en regelt daarna de uitvoering. Gratis energiescan aan huis.",
   },
   kicker: "Gemeente Oldenzaal",
-  h1: "Je woning verduurzamen in Oldenzaal",
+  h1: "Je woning isoleren in Oldenzaal",
   intro: [
     ["Woon je in Oldenzaal? Ontdek welke isolatie en installaties bij jouw woning passen, welke regelingen er nu zijn en waar je rekening mee moet houden."],
-    ["Bijna twee vijfde van de woningen in Oldenzaal is gebouwd in de periode 1945-1975. Juist die naoorlogse woningen hebben spouwmuren, maar de spouw zit er zelden goed in. Gijs kijkt eerst wat er al is gedaan."],
+    ["Bijna twee vijfde van de woningen in Oldenzaal is van vóór 1975. Huizen uit de periode 1945-1975 hebben vaak wel een spouwmuur, maar daar zit zelden goede isolatie in. Gijs kijkt eerst wat er al is gedaan."],
   ],
   kernen: ["oldenzaal"],
   woningen: {
@@ -1155,7 +1161,24 @@ const OLDENZAAL: GemeenteVerhaal = {
     zelf: "Isoleer je zelf? Dan moet je zelf laten onderzoeken of er beschermde dieren in je woning leven en een vergunning aanvragen bij de provincie Overijssel.",
     bron: { naam: "Provincie Overijssel", url: "https://www.overijssel.nl/loket/natuur-en-landschap/ontheffing-flora-faunawet/" },
   },
+  isolatieAntwoord: {
+    rustig: true,
+    eyebrow: "Isolatie in Oldenzaal",
+    h2: "Op zoek naar een isolatiebedrijf in Oldenzaal?",
+    alineas: [
+      ["Dan wil je vooral weten wat jouw huis nodig heeft. Dat verschilt hier per wijk. In De Thij zijn ruim acht op de tien woningen gebouwd tussen 1965 en 1975. In Zuid-Berghuizen is meer dan de helft van 1945 tot 1965. In De Essen staan vooral huizen uit 1975 tot 1995, waar meestal al een dunne laag isolatie in zit."],
+      ["Gijs bekijkt daarom eerst je hele woning tijdens een gratis energiescan aan huis. Daarna regelen we de uitvoering door vakspecialisten. Je hebt één aanspreekpunt, van het eerste gesprek tot het werk klaar is."],
+    ],
+    onderdelen: [
+      { h3: "Spouwmuurisolatie in Oldenzaal", alineas: [["Naoorlogse huizen in Zuid-Berghuizen, Glinde-Hooiland en De Thij hebben vaak een spouwmuur met weinig of geen isolatie. Met een kleine camera bekijken we wat er in de spouw zit en of die breed genoeg is. Het isoleren zelf duurt meestal één dag."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+      { h3: "Dakisolatie in Oldenzaal", alineas: [["In Het Inslag-De Kleies is 37 procent van de woningen van vóór 1945. Zulke huizen hebben niet altijd een spouw die je kunt vullen. Dan is het dak vaak een logischere plek om te beginnen. Isoleren kan in veel gevallen van binnenuit."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+      { h3: "Vloerisolatie in Oldenzaal", alineas: [["Koude voeten in een huis uit de jaren zeventig of tachtig? Dan kan de muur al geïsoleerd zijn en de vloer nog niet. Is je kruipruimte droog, goed bereikbaar en minimaal 45 centimeter hoog? Dan kan de isolatie tegen de onderkant van de vloer."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+    ],
+    adviseurTekst: "Een huis in De Thij vraagt iets anders dan een vooroorlogs huis in de Binnenstad. {naam} kijkt bij jou thuis wat er al zit en maakt er een helder plan van.",
+  },
   faq: [
+    { question: "Welk isolatiebedrijf past bij mijn huis in Oldenzaal?", answer: "Dat hangt af van wat er moet gebeuren. Een spouwmuur vraagt ander vakwerk dan een dak of een vloer. Gijs bekijkt eerst je hele woning en regelt daarna de juiste vakspecialisten. Zo hoef je niet zelf verschillende bedrijven te bellen." },
+    { question: "Is de spouwmuur van mijn huis in Oldenzaal geschikt voor isolatie?", answer: "Dat hangt af van de breedte en de staat van de spouw en de gevel. De spouw moet minimaal 40 millimeter breed zijn, of 30 millimeter bij PUR. Ook mag de spouw niet ernstig vervuild zijn. Gijs controleert dit tijdens de energiescan." },
     { question: "Welke subsidies zijn er nu in Oldenzaal?", answer: "Dat verandert regelmatig. Op deze pagina zie je de regelingen die nu voor Oldenzaal in de Energiesubsidiewijzer van Milieu Centraal staan. Met de subsidiecheck zie je wat er voor jouw adres geldt, ook landelijk." },
     { question: "Mijn woning in Oldenzaal is van vóór 1975. Waar begin ik?", answer: "Vaak bij de spouw, het dak of de vloer. Gijs kijkt wat er al is gedaan en wat de volgende logische stap is." },
     { question: "Moet ik bij isolatie rekening houden met beschermde dieren?", answer: "Ja. In Oldenzaal wonen vleermuizen, huismussen en gierzwaluwen in muren en daken. Kies een isolatiebedrijf dat natuurvriendelijk werkt." },
@@ -1170,11 +1193,11 @@ const OLDENZAAL: GemeenteVerhaal = {
   woningInzichtenBlok: {
     h2: "Je woning laten isoleren, zonder alles zelf te hoeven regelen",
     feitVariant: "subtiel",
-    percentageTekst: "Oldenzaal telt ruim 13.000 woningen, waarvan 62% koopwoning",
+    percentageTekst: "Oldenzaal telt bijna 15.000 woningen, waarvan 62% koopwoning",
     bodytekst: "Je wilt je woning verduurzamen, maar waar begin je? En hoe weet je of een isolatiebedrijf goed werk levert? In Oldenzaal zijn veel woningen uit de naoorlogse periode, toen isolatienormen nog niet bestonden. Gijs neemt het hele traject uit handen: van het eerste advies tot de oplevering door vakspecialisten. Zo hoef je het niet zelf uit te zoeken.",
     kaarten: [
-      { icon: "shield-check", titel: "Onafhankelijk advies, geen verkooppraatje", tekst: "Gijs is geen isolatiebedrijf. Je krijgt eerst eerlijk advies over wat bij jouw woning past. Pas daarna wordt er iets uitgevoerd.", href: "/zo-werkt-gijs", linkTekst: "Lees hoe Gijs werkt" },
-      { icon: "layers", titel: "Spouwmuurisolatie in Oldenzaal", tekst: "Veel naoorlogse woningen in Oldenzaal hebben een lege spouw. Spouwmuurisolatie is dan de snelste maatregel met het meeste resultaat.", href: "/maatregelen/spouwmuurisolatie", linkTekst: "Lees over spouwmuurisolatie" },
+      { icon: "shield-check", titel: "Eerst kijken, dan pas uitvoeren", tekst: "Je hoort eerst eerlijk wat bij jouw woning past en wat niet nodig is. Daarna regelt Gijs de uitvoering met vakspecialisten.", href: "/zo-werkt-gijs", linkTekst: "Lees hoe Gijs werkt" },
+      { icon: "layers", titel: "Een nieuwer huis in De Graven Es?", tekst: "In deze wijk zijn vrijwel alle woningen van na 1985. Extra isolatie voegt daar soms weinig toe. Dan kijken we eerder naar een warmtepomp of zonnepanelen.", href: "/maatregelen/warmtepomp", linkTekst: "Lees over warmtepompen" },
     ],
     adviseur: { naam: "naud", h3: "Naud helpt je verder in Oldenzaal", tekst: "Veel bewoners in Oldenzaal weten dat er iets te verbeteren valt, maar niet precies wat of in welke volgorde. Naud kijkt naar jouw situatie en maakt er een helder plan van." },
   },
@@ -6154,8 +6177,8 @@ const STEENWIJKERLAND: GemeenteVerhaal = {
 // CBS/BAG-cijfers via AlleCijfers.nl, peiljaar 2026, gecontroleerd op 27 oktober 2026.
 const ZWARTEWATERLAND: GemeenteVerhaal = {
   seo: {
-    title: "Woning isoleren in Zwartewaterland | Van isolatie tot subsidie | Gijs",
-    description: "Zoek je hulp bij het isoleren van je woning in Hasselt, Genemuiden of Zwartsluis? Gijs helpt je van isolatie tot en met subsidie.",
+    title: "Isolatiebedrijf in Zwartewaterland nodig? | Gijs",
+    description: "Je woning laten isoleren in Hasselt, Genemuiden of Zwartsluis? Gijs kijkt wat bij jouw woning past en regelt de uitvoering. Gratis energiescan aan huis.",
   },
   kicker: "Gemeente Zwartewaterland",
   h1: "Je woning isoleren en verduurzamen in Zwartewaterland",
@@ -6236,7 +6259,24 @@ const ZWARTEWATERLAND: GemeenteVerhaal = {
     zelf: "Isoleer je zelf? Dan moet je zelf onderzoek laten doen naar beschermde soorten en een ontheffing aanvragen bij de provincie Overijssel.",
     bron: { naam: "Provincie Overijssel", url: "https://www.overijssel.nl/loket/natuur-flora-fauna/" },
   },
+  isolatieAntwoord: {
+    rustig: true,
+    eyebrow: "Isolatie in Zwartewaterland",
+    h2: "Op zoek naar een isolatiebedrijf in Zwartewaterland?",
+    alineas: [
+      ["In deze gemeente is 44 procent van de woningen van vóór 1975 en is ongeveer een derde een tussenwoning. Een tussenwoning in Genemuiden verliest vooral warmte via het dak, de vloer en de voor- en achtergevel. Een vrijstaand huis in het buitengebied van Hasselt heeft vier gevels die warmte doorlaten. De beste eerste stap verschilt dus per huis."],
+      ["Gijs kijkt daarom naar je hele woning. Daarna regelen we de uitvoering door vakspecialisten en houden we het overzicht. Zo heb je in Hasselt, Genemuiden, Zwartsluis en Mastenbroek één aanspreekpunt."],
+    ],
+    onderdelen: [
+      { h3: "Spouwmuurisolatie in Genemuiden en Hasselt", alineas: [["Genemuiden en Hasselt zijn in stappen gegroeid. Daardoor verschilt het per straat of er al isolatie in de spouw zit. We kijken eerst met een kleine camera in de muur. Is de spouw geschikt? Dan is het isoleren meestal in één dag klaar."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+      { h3: "Dakisolatie in Zwartsluis", alineas: [["In Zwartsluis is 15 procent van de woningen van vóór 1945 en 23 procent uit de jaren 1965 tot 1975. Bij de oudste huizen ontbreekt een spouw soms. Dan kijken we als eerste naar het dak of naar beter glas."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/zolder-na.jpg", alt: "Schuin dak dat van binnenuit is geïsoleerd", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+      { h3: "Vloerisolatie in Zwartewaterland", alineas: [["Een koude vloer aanpakken kan vaak vanuit de kruipruimte. Die moet droog zijn, goed geventileerd en minimaal 45 centimeter hoog. Past dat niet? Dan bekijken we of isolatie op de bodem van de kruipruimte een oplossing is."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+    ],
+    adviseurTekst: "Een tussenwoning in Genemuiden of een vrijstaand huis bij Mastenbroek: {naam} komt graag bij je langs en vertelt eerlijk welke stap het meeste oplevert.",
+  },
   faq: [
+    { question: "Kan ik mijn spouwmuur in Zwartsluis, Hasselt of Genemuiden laten isoleren?", answer: "Vaak wel, als de spouw breed genoeg is en de gevel in goede staat verkeert. De spouw moet minimaal 40 millimeter breed zijn, of 30 millimeter bij PUR. Gijs bekijkt dat tijdens de energiescan met een kleine camera." },
+    { question: "Wat isoleer ik als eerste in een tussenwoning?", answer: "Begin waar de meeste warmte weglekt. Bij een tussenwoning is dat meestal het dak, de vloer of de voor- en achtergevel. Welke van die plekken als eerste aan de beurt is, hangt af van wat er al is gedaan." },
     { question: "Is Gijs een isolatiebedrijf in Zwartewaterland?", answer: "Gijs is geen isolatiebedrijf en dat is bewust. Een isolatiebedrijf kijkt vaak alleen naar zijn eigen specialisme, terwijl bijvoorbeeld vloerisolatie soms beter werkt dan dakisolatie. Gijs geeft onafhankelijk advies over alle isolatie en installaties: wat het beste past bij jouw woning. Vakspecialisten voeren het werk daarna uit; Gijs verzorgt dat traject en alles eromheen, ook in Genemuiden, Zwartsluis en Mastenbroek, tot de uitvoering helemaal is afgerond." },
     { question: "Welke subsidies zijn er voor mijn woning in Zwartewaterland?", answer: "Op deze pagina zie je de regelingen die nu voor Zwartewaterland gelden uit de Energiesubsidiewijzer van Milieu Centraal. Met de subsidiecheck zie je wat er voor jouw adres geldt, ook landelijk." },
     { question: "Mijn woning is van vóór 1975. Waar begin ik?", answer: "Dat hangt af van wat er al is gedaan. Veel woningen zijn later al verbeterd. Gijs kijkt tijdens de energiescan wat er al zit en welke stap de meeste winst geeft." },
@@ -6636,14 +6676,14 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   },
   berkelland: {
     seo: {
-      title: "Woning isoleren in Berkelland | Gijs",
-      description: "Wil je je woning isoleren in Berkelland? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 19.525 woningen en welke subsidies gelden.",
+      title: "Kunststof kozijnen en isolatie in Berkelland | Gijs",
+      description: "Kunststof kozijnen of isolatie laten plaatsen in Borculo, Eibergen, Neede of Ruurlo? Gijs kijkt wat bij jouw woning past en regelt de uitvoering.",
     },
     kicker: "Gemeente Berkelland",
-    h1: "Woning isoleren in Berkelland",
+    h1: "Isolatie en kunststof kozijnen in Berkelland",
     intro: [
       ["Woon je in ", { tekst: "Borculo", href: "/regio/gelderland/berkelland/borculo" }, ", ", { tekst: "Eibergen", href: "/regio/gelderland/berkelland/eibergen" }, ", ", { tekst: "Ruurlo", href: "/regio/gelderland/berkelland/ruurlo" }, ", ", { tekst: "Neede", href: "/regio/gelderland/berkelland/neede" }, " of een van de andere Achterhoekse kernen? Berkelland heeft een uitgesproken landelijk karakter, met een woningvoorraad die voor een groot deel bestaat uit vrijstaande woningen en boerderijen van vóór 1970."],
-      ["Gijs geeft onafhankelijk advies. Tijdens een gratis energiescan aan huis kijkt een adviseur wat er technisch bij jouw woning past, en welke stap het meeste oplevert."],
+      ["Wil je je kozijnen vervangen, je huis isoleren of allebei? Een adviseur van Gijs komt gratis bij je langs voor een energiescan en kijkt welke stap bij jouw huis het meeste oplevert."],
     ],
     kernen: [],
     woningen: {
@@ -6685,7 +6725,24 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         tekst: "Gelderland heeft veel woningen uit de jaren zestig en zeventig, die met relatief eenvoudige stappen goed te verbeteren zijn. De provincie en gemeenten ondersteunen eigenaren met advies en subsidies.",
       },
     },
+    isolatieAntwoord: {
+      rustig: true,
+      eyebrow: "Isolatie en kozijnen in Berkelland",
+      h2: "Kunststof kozijnen of isolatie laten plaatsen in Berkelland",
+      alineas: [
+        ["Van de woningen in Berkelland is 47 procent van vóór 1975. In het buitengebied staan veel vrijstaande huizen, die aan alle kanten warmte verliezen. Tocht het bij de ramen, dan denk je al snel aan nieuwe kozijnen. Soms zit het grootste warmtelek toch in het dak, de muur of de vloer."],
+        ["Gijs kijkt daarom naar je hele woning, in Borculo, Eibergen, Neede, Ruurlo en de dorpen eromheen. Daarna regelen we de uitvoering door vakspecialisten. Je hebt één aanspreekpunt voor je kozijnen én je isolatie."],
+      ],
+      onderdelen: [
+        { h3: "Kunststof kozijnen in Berkelland", alineas: [["Zijn je kozijnen aan vervanging toe? Dan is dat een goed moment om meteen beter glas te nemen. Kunststof vraagt weinig onderhoud en is leverbaar in alle RAL-kleuren. Past houtlook beter bij jouw huis of boerderij? Dat kan ook."]], afbeelding: "/images/maatregelen/kozijnen/kozijnen-hero.jpg", alt: "Kunststof kozijn in een bakstenen gevel", link: { tekst: "Lees over kozijnen", href: "/maatregelen/kozijnen" } },
+        { h3: "Eerst isoleren of eerst kozijnen?", alineas: [["Zijn je kozijnen nog goed, dan levert isolatie van dak, muur of vloer vaak meer comfort op. Soms kan nieuw glas in het bestaande kozijn. Gijs zet de opties voor jouw huis naast elkaar, zodat je niet te vroeg iets vervangt."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Zonnepanelen in Borculo en omgeving", alineas: [["Een vrijstaand huis of een schuur heeft vaak veel dakruimte. Of zonnepanelen passen, hangt af van de richting, de schaduw en je eigen stroomverbruik. We kijken ook of het dak eerst isolatie nodig heeft."]], afbeelding: "/images/maatregelen/zonnepanelen/zonnepanelen-schuin-dak.jpg", alt: "Zonnepanelen op een schuin pannendak", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
+      ],
+      adviseurTekst: "Nieuwe kozijnen in Eibergen of een koude boerderij bij Ruurlo: {naam} kijkt bij jou thuis wat het meeste verschil maakt.",
+    },
     faq: [
+      { question: "Welke kunststof kozijnen passen bij een ouder huis in Berkelland?", answer: "Kunststof en aluminium kozijnen zijn leverbaar in alle RAL-kleuren en in houtlook. Daarmee kun je vaak dicht bij de oude uitstraling blijven. Is je huis een monument? Vraag dan eerst bij de gemeente Berkelland na wat er mag." },
+      { question: "Moet ik het hele kozijn vervangen of alleen het glas?", answer: "Dat hangt af van de staat van het kozijn. Is het kozijn nog goed, dan kan nieuw isolatieglas soms in het bestaande kozijn. Is het hout slecht of tocht het langs de randen? Dan is een nieuw kozijn vaak verstandiger." },
       { question: "Welke gemeentelijke subsidies gelden in Berkelland?", answer: "Gemeenten kunnen eigen subsidies of regelingen hebben voor het verduurzamen van een woning. Controleer de actuele mogelijkheden bij de gemeente Berkelland zelf of via de Energiesubsidiewijzer van Milieu Centraal." },
       { question: "Welke isolatie past bij mijn woning?", answer: "Dat hangt af van je woning. Tijdens de gratis energiescan aan huis bekijkt een adviseur van Gijs wat technisch bij je woning past." },
       { question: "Is de energiescan aan huis gratis en vrijblijvend?", answer: "Ja. De energiescan is gratis en vrijblijvend, ter waarde van €349. Je bespreekt je woning en wensen met een adviseur." },
@@ -7259,14 +7316,14 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   },
   ede: {
     seo: {
-      title: "Je woning isoleren in Ede | Gijs",
-      description: "Wil je je woning isoleren in Ede? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 49.152 woningen en welke subsidies gelden.",
+      title: "Isolatie en dakisolatie in Ede | Gijs",
+      description: "Wil je je dak, spouwmuur of vloer laten isoleren in Ede, Bennekom of Lunteren? Gijs kijkt wat bij jouw woning past en regelt de uitvoering. Gratis energiescan.",
     },
     kicker: "Gemeente Ede",
     h1: "Je woning isoleren in Ede",
     intro: [
       ["Woon je in Ede, ", { tekst: "Bennekom", href: "/regio/gelderland/ede/bennekom" }, ", ", { tekst: "Lunteren", href: "/regio/gelderland/ede/lunteren" }, ", ", { tekst: "Otterlo", href: "/regio/gelderland/ede/otterlo" }, " of een van de andere kernen van deze grote Veluwse gemeente? Ede heeft een zeer gevarieerde woningvoorraad: van historische boerderijcomplexen tot uitgebreide naoorlogse woonwijken en recente nieuwbouwgebieden in het Food Valley-gebied."],
-      ["Gijs geeft onafhankelijk advies. Tijdens een gratis energiescan aan huis kijkt een adviseur wat er technisch bij jouw woning past, en welke stap het meeste oplevert."],
+      ["Van de woningen in de gemeente is 42 procent van vóór 1975. Daar valt met isolatie vaak veel te winnen. Een adviseur van Gijs komt gratis bij je langs en kijkt welke stap bij jouw huis het meeste oplevert."],
     ],
     kernen: [],
     woningen: {
@@ -7315,7 +7372,24 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         tekst: "Gelderland heeft veel woningen uit de jaren zestig en zeventig, die met relatief eenvoudige stappen goed te verbeteren zijn. De provincie en gemeenten ondersteunen eigenaren met advies en subsidies.",
       },
     },
+    isolatieAntwoord: {
+      rustig: true,
+      eyebrow: "Isolatie in Ede",
+      h2: "Isolatie laten plaatsen in Ede",
+      alineas: [
+        ["De gemeente Ede telt ruim 49.000 woningen, van boerderijen bij Otterlo tot rijtjeshuizen in Ede-West. Bij huizen van vóór 1975 zijn dak, muren en vloer vaak niet of nauwelijks geïsoleerd. In Kernhem zijn de meeste woningen van na 2000. Daar is de basis meestal al op orde."],
+        ["Een adviseur van Gijs zet de mogelijkheden voor jouw huis naast elkaar. Wil je verder? Dan regelen we de uitvoering door vakspecialisten, ook in Bennekom, Lunteren en Ederveen. Je hoeft niet zelf verschillende isolatiebedrijven te bellen."],
+      ],
+      onderdelen: [
+        { h3: "Dakisolatie in Ede", alineas: [["Is je zolder in de winter koud en in de zomer erg warm? Dan is het dak een goede plek om te beginnen. Gijs werkt met houtvezel, inblaaswol en isolatiefolie. Wat past, hangt af van je dak en de ruimte die er is."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Spouwmuurisolatie in Ede", alineas: [["In Veldhuizen en Ede-Oost is het overgrote deel van de woningen van vóór 2000. Of de spouw daar nog leeg is, verschilt per huis. We controleren dat eerst met een kleine camera. Zo betaal je niet voor isolatie die er al in zit."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Vloerisolatie in Ede en Bennekom", alineas: [["Blijft de begane grond koud terwijl de verwarming aanstaat? Dan kan isolatie onder de vloer helpen. Daarvoor is een kruipruimte nodig die droog, goed bereikbaar en minimaal 45 centimeter hoog is."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+      ],
+      adviseurTekst: "Van een boerderij bij Otterlo tot een rijtjeshuis in Veldhuizen: {naam} bekijkt bij jou thuis wat er al zit en waar je het beste kunt beginnen.",
+    },
     faq: [
+      { question: "Wat is de beste dakisolatie voor mijn huis in Ede?", answer: "Er is geen materiaal dat voor elk huis het beste is. De bouw van je dak, de ruimte en de isolatie die er al zit, bepalen de keuze. Gijs werkt met houtvezelisolatie, inblaaswol en reflecterende folie. Tijdens de energiescan hoor je wat bij jouw dak past." },
+      { question: "Wat isoleer ik als eerste: het dak, de spouwmuur of de vloer?", answer: "Dat verschilt per huis. Bij een huis van vóór 1975 is vaak op alle drie de plekken iets te winnen. Bij een nieuwer huis zit er meestal al isolatie in en kijken we wat er nog ontbreekt. Gijs zet de stappen in een logische volgorde voor je op een rij." },
       { question: "Welke gemeentelijke subsidies gelden in Ede?", answer: "Gemeenten kunnen eigen subsidies of regelingen hebben voor het verduurzamen van een woning. Controleer de actuele mogelijkheden bij de gemeente Ede zelf of via de Energiesubsidiewijzer van Milieu Centraal." },
       { question: "Welke isolatie past bij mijn woning?", answer: "Dat hangt af van je woning. Tijdens de gratis energiescan aan huis bekijkt een adviseur van Gijs wat technisch bij je woning past." },
       { question: "Is de energiescan aan huis gratis en vrijblijvend?", answer: "Ja. De energiescan is gratis en vrijblijvend, ter waarde van €349. Je bespreekt je woning en wensen met een adviseur." },
@@ -8711,14 +8785,14 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   },
   scherpenzeel: {
     seo: {
-      title: "Woning verduurzamen in Scherpenzeel | Gijs",
-      description: "Wil je je woning isoleren in Scherpenzeel? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 4.002 woningen en welke subsidies gelden.",
+      title: "Isolatie in Scherpenzeel laten plaatsen | Gijs",
+      description: "Wil je isolatie laten plaatsen in Scherpenzeel? Gijs kijkt eerst wat bij jouw woning past en regelt daarna de uitvoering. Vraag een gratis energiescan aan.",
     },
     kicker: "Gemeente Scherpenzeel",
-    h1: "Woning verduurzamen in Scherpenzeel",
+    h1: "Je woning isoleren in Scherpenzeel",
     intro: [
       ["Woon je in Scherpenzeel? De kleine gemeente in de Gelderse Vallei heeft een compacte woningvoorraad die voor een groot deel bestaat uit naoorlogse rijtjeswoningen en twee-onder-één-kapwoningen, gebouwd in de jaren zeventig en tachtig."],
-      ["Gijs geeft onafhankelijk advies. Tijdens een gratis energiescan aan huis kijkt een adviseur wat er technisch bij jouw woning past, en welke stap het meeste oplevert."],
+      ["Bij huizen uit die tijd is vaak wel iets aan isolatie gedaan, maar minder dan nu gebruikelijk is. Een adviseur van Gijs komt gratis bij je langs en kijkt wat er bij jouw huis nog te winnen valt."],
     ],
     kernen: [],
     woningen: {
@@ -8756,7 +8830,24 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         tekst: "Gelderland heeft veel woningen uit de jaren zestig en zeventig, die met relatief eenvoudige stappen goed te verbeteren zijn. De provincie en gemeenten ondersteunen eigenaren met advies en subsidies.",
       },
     },
+    isolatieAntwoord: {
+      rustig: true,
+      eyebrow: "Isolatie in Scherpenzeel",
+      h2: "Isolatie laten plaatsen in Scherpenzeel",
+      alineas: [
+        ["In Scherpenzeel is 43 procent van de woningen van vóór 1975 en 36 procent uit de periode 1975 tot 2000. Bij de oudste groep ontbreekt isolatie vaak. Bij de tweede groep zit er meestal al iets in de muur of het dak. Extra isolatie kan dan zinvol zijn, maar niet overal."],
+        ["Gijs kijkt tijdens een gratis energiescan wat er al zit en wat nog loont. Wil je verder? Dan regelen we de uitvoering door vakspecialisten en houd je bij ons één aanspreekpunt."],
+      ],
+      onderdelen: [
+        { h3: "Spouwmuurisolatie in Scherpenzeel", alineas: [["Een tussenwoning heeft twee buitengevels, een hoekwoning drie. Een hoekhuis verliest dus meer warmte via de muur. We kijken met een kleine camera of er al isolatie in de spouw zit en of vullen of aanvullen mogelijk is."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Dakisolatie in Scherpenzeel", alineas: [["Ruim acht op de tien woningen in Scherpenzeel zijn eengezinswoningen. Je hebt dan meestal een eigen dak waar je zelf over beslist. Zit er al een dunne laag isolatie, dan bekijken we of een extra laag genoeg oplevert."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Vloerisolatie in Scherpenzeel", alineas: [["Is de muur al gedaan maar blijven je voeten koud? Dan kan de vloer de volgende stap zijn. De kruipruimte moet droog, goed bereikbaar en minimaal 45 centimeter hoog zijn. Dat controleren we vooraf."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+      ],
+      adviseurTekst: "In Scherpenzeel staan veel huizen uit de jaren zeventig en tachtig. {naam} kijkt bij jou thuis wat er destijds is gedaan en wat nu nog zin heeft.",
+    },
     faq: [
+      { question: "Heeft extra isolatie zin bij een huis uit de jaren tachtig?", answer: "Dat hangt af van wat er al zit. Huizen uit die tijd hebben meestal een dunne laag isolatie. Op het dak, onder de vloer of in het glas valt dan soms nog winst te halen. Gijs zegt het ook eerlijk als een extra laag weinig toevoegt." },
+      { question: "Hoe lang duurt spouwmuurisolatie?", answer: "Het isoleren zelf neemt meestal één dag in beslag. Vooraf kijkt Gijs tijdens de energiescan of je spouw geschikt is." },
       { question: "Welke gemeentelijke subsidies gelden in Scherpenzeel?", answer: "Gemeenten kunnen eigen subsidies of regelingen hebben voor het verduurzamen van een woning. Controleer de actuele mogelijkheden bij de gemeente Scherpenzeel zelf of via de Energiesubsidiewijzer van Milieu Centraal." },
       { question: "Welke isolatie past bij mijn woning?", answer: "Dat hangt af van je woning. Tijdens de gratis energiescan aan huis bekijkt een adviseur van Gijs wat technisch bij je woning past." },
       { question: "Is de energiescan aan huis gratis en vrijblijvend?", answer: "Ja. De energiescan is gratis en vrijblijvend, ter waarde van €349. Je bespreekt je woning en wensen met een adviseur." },
@@ -8824,14 +8915,14 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   },
   voorst: {
     seo: {
-      title: "Woning isoleren in Voorst | Gijs",
-      description: "Wil je je woning isoleren in Voorst? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 10.641 woningen en welke subsidies gelden.",
+      title: "Isolatie in Voorst en Twello laten plaatsen | Gijs",
+      description: "Wil je isolatie laten plaatsen in Twello, Voorst, Wilp of Terwolde? Gijs kijkt wat bij jouw woning past en regelt de uitvoering. Gratis energiescan aan huis.",
     },
     kicker: "Gemeente Voorst",
-    h1: "Woning isoleren in Voorst",
+    h1: "Je woning isoleren in Voorst en Twello",
     intro: [
       ["Woon je in ", { tekst: "Twello", href: "/regio/gelderland/voorst/twello" }, ", Voorst, ", { tekst: "Wilp", href: "/regio/gelderland/voorst/wilp" }, " of ", { tekst: "Terwolde", href: "/regio/gelderland/voorst/terwolde" }, "? De gemeente Voorst is een landelijke gemeente in de IJsselvallei tussen Apeldoorn en Zutphen, met een woningbestand dat bestaat uit een mix van historische dorpswoningen en nieuwere vrijstaande huizen in het buitengebied."],
-      ["Gijs geeft onafhankelijk advies. Tijdens een gratis energiescan aan huis kijkt een adviseur wat er technisch bij jouw woning past, en welke stap het meeste oplevert."],
+      ["Van de woningen in de gemeente is 45 procent van vóór 1975. Een adviseur van Gijs komt gratis bij je langs voor een energiescan en kijkt welke stap bij jouw huis het meeste oplevert."],
     ],
     kernen: [],
     woningen: {
@@ -8872,7 +8963,24 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         tekst: "Gelderland heeft veel woningen uit de jaren zestig en zeventig, die met relatief eenvoudige stappen goed te verbeteren zijn. De provincie en gemeenten ondersteunen eigenaren met advies en subsidies.",
       },
     },
+    isolatieAntwoord: {
+      rustig: true,
+      eyebrow: "Isolatie in de gemeente Voorst",
+      h2: "Isolatie laten plaatsen in Twello, Voorst en omgeving",
+      alineas: [
+        ["De gemeente Voorst heeft veel eengezinswoningen: ruim acht op de tien. Heb je een eigen huis, dan beslis je meestal zelf over je dak, muren en vloer. Een vrijstaand huis in het buitengebied verliest warmte aan alle kanten. Bij een rijtjeshuis in Twello zijn dat vooral het dak, de vloer en twee gevels."],
+        ["Een adviseur van Gijs bekijkt gratis bij je thuis waar je het beste kunt beginnen. Daarna regelt Gijs de uitvoering door vakspecialisten, ook in Wilp, Terwolde en De Vecht. Jij hoeft niet zelf uit te zoeken welk isolatiebedrijf je voor welk onderdeel nodig hebt."],
+      ],
+      onderdelen: [
+        { h3: "Spouwmuurisolatie in Twello", alineas: [["Woon je in Twello in een huis van na de oorlog? Dan is er vaak een spouwmuur. Soms is die nog leeg, soms al eens gevuld. Met een kleine camera zien we hoe het zit en of isoleren zinvol is."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Dakisolatie in het buitengebied", alineas: [["Een vrijstaand huis of een boerderij heeft vaak een groot dak. Daar kan veel warmte verdwijnen. We kijken naar de bouw van het dak, de ruimte en de isolatie die er al zit. Daarna kiezen we samen het materiaal."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/zolder-na.jpg", alt: "Schuin dak dat van binnenuit is geïsoleerd", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Vloerisolatie in Voorst, Wilp en Terwolde", alineas: [["Een koude vloer aanpakken kan vaak vanuit de kruipruimte. Die moet droog, goed bereikbaar en minimaal 45 centimeter hoog zijn. Lukt dat niet? Dan bekijken we of bodemisolatie een optie is."]], afbeelding: "/images/maatregelen/vloerisolatie/hero_vloerisolatie.png", alt: "Vloerisolatie wordt aangebracht in een kruipruimte", link: { tekst: "Lees over vloerisolatie", href: "/maatregelen/vloerisolatie" } },
+      ],
+      adviseurTekst: "Een rijtjeshuis in Twello of een boerderij bij Terwolde: {naam} komt graag langs en kijkt samen met jou waar de warmte weglekt.",
+    },
     faq: [
+      { question: "Wat isoleer ik als eerste bij een vrijstaand huis in de gemeente Voorst?", answer: "Bij een vrijstaand huis kijken we eerst naar het dak en de gevels, omdat die samen het grootste oppervlak hebben. Ook de vloer en het glas tellen mee. Welke stap als eerste komt, hangt af van wat er al is gedaan." },
+      { question: "Werkt Gijs ook in Twello, Wilp en Terwolde?", answer: "Ja. Gijs komt in de hele gemeente Voorst, dus ook in Twello, Wilp, Terwolde, Klarenbeek en Teuge. De energiescan aan huis is gratis en vrijblijvend." },
       { question: "Welke gemeentelijke subsidies gelden in Voorst?", answer: "Gemeenten kunnen eigen subsidies of regelingen hebben voor het verduurzamen van een woning. Controleer de actuele mogelijkheden bij de gemeente Voorst zelf of via de Energiesubsidiewijzer van Milieu Centraal." },
       { question: "Welke isolatie past bij mijn woning?", answer: "Dat hangt af van je woning. Tijdens de gratis energiescan aan huis bekijkt een adviseur van Gijs wat technisch bij je woning past." },
       { question: "Is de energiescan aan huis gratis en vrijblijvend?", answer: "Ja. De energiescan is gratis en vrijblijvend, ter waarde van €349. Je bespreekt je woning en wensen met een adviseur." },
@@ -8882,14 +8990,14 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   },
   wageningen: {
     seo: {
-      title: "Woning verduurzamen in Wageningen | Gijs",
-      description: "Wil je je woning isoleren in Wageningen? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 17.721 woningen en welke subsidies gelden.",
+      title: "Isolatie in Wageningen laten plaatsen | Gijs",
+      description: "Op zoek naar een isolatiebedrijf in Wageningen? Gijs kijkt eerst wat bij jouw woning past en regelt daarna de uitvoering. Vraag een gratis energiescan aan.",
     },
     kicker: "Gemeente Wageningen",
-    h1: "Woning verduurzamen in Wageningen",
+    h1: "Je woning isoleren in Wageningen",
     intro: [
       ["Woon je in Wageningen? De universiteitsstad in de Gelderse Vallei, bekend als centrum van het Food Valley, heeft een diverse woningvoorraad: van historische panden in het centrum tot naoorlogse rijtjeswijken en studentenwoningen op en rondom de Wageningse Berg."],
-      ["Gijs geeft onafhankelijk advies. Tijdens een gratis energiescan aan huis kijkt een adviseur wat er technisch bij jouw woning past, en welke stap het meeste oplevert."],
+      ["Van de woningen in Wageningen is 42 procent van vóór 1975. Een adviseur van Gijs komt gratis bij je langs voor een energiescan en kijkt wat er in jouw huis of appartement kan."],
     ],
     kernen: [],
     woningen: {
@@ -8938,7 +9046,24 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         tekst: "Gelderland heeft veel woningen uit de jaren zestig en zeventig, die met relatief eenvoudige stappen goed te verbeteren zijn. De provincie en gemeenten ondersteunen eigenaren met advies en subsidies.",
       },
     },
+    isolatieAntwoord: {
+      rustig: true,
+      eyebrow: "Isolatie in Wageningen",
+      h2: "Op zoek naar een isolatiebedrijf in Wageningen?",
+      alineas: [
+        ["In Wageningen maakt het veel uit hoe je woont. Iets minder dan de helft van de woningen is een eengezinswoning. Heb je een eigen huis, dan kies je zelf voor dak, spouwmuur, vloer of glas. Woon je in een appartement, dan beslis je over dak en gevel meestal samen met de Vereniging van Eigenaren (VvE)."],
+        ["Gijs kijkt tijdens een gratis energiescan wat in jouw situatie kan. Daarna regelen we de uitvoering door vakspecialisten. Bij een ouder pand in het centrum kijken we ook of er regels voor het aanzicht gelden."],
+      ],
+      onderdelen: [
+        { h3: "Spouwmuurisolatie in Wageningen", alineas: [["In de Nude en Noordwest is het overgrote deel van de woningen van vóór 2000. Een deel van die huizen heeft een spouwmuur die nog niet of niet goed is gevuld. We controleren dat eerst met een kleine camera."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Dakisolatie in Wageningen", alineas: [["Een schuin dak isoleren kan vaak van binnenuit. Is je zolder al afgewerkt? Dan kan de isolatie soms via openingen in de afwerking worden ingeblazen. Het dak moet wel waterdicht zijn en vrij van asbest."]], afbeelding: "/images/maatregelen/dakisolatie/praktijk/inblazen-zolder.jpg", alt: "Dakisolatie wordt ingeblazen op een zolder", link: { tekst: "Lees over dakisolatie", href: "/maatregelen/dakisolatie" } },
+        { h3: "Isoleren in een appartement", alineas: [["In een appartement kun je niet zelf over het dak of de gevel beslissen. Beter glas is vaak wel bespreekbaar met de VvE. Je merkt het vooral aan minder kou bij het raam. Gijs helpt je op weg met de juiste vragen."]], afbeelding: "/images/maatregelen/glas/isolatieglas.png", alt: "Isolatieglas wordt geplaatst in een woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
+      ],
+      adviseurTekst: "Een huis in Noordwest, een appartement of een pand in het centrum: {naam} kijkt bij jou thuis wat je zelf kunt doen en wat je met de VvE regelt.",
+    },
     faq: [
+      { question: "Wat kan ik doen als ik in een appartement in Wageningen woon?", answer: "Over het dak, de gevel en vaak ook de kozijnen beslist meestal de VvE. Binnen je eigen woning kun je soms zelf iets doen. Begin met de vraag wat er in de splitsingsakte staat en of de VvE al plannen heeft. Gijs denkt met je mee over de technische mogelijkheden." },
+      { question: "Regelt Gijs ook de uitvoering van isolatie in Wageningen?", answer: "Ja. Na de gratis energiescan weet je wat bij jouw woning past. Wil je verder, dan regelt Gijs de vakspecialisten en blijf je bij ons één aanspreekpunt houden." },
       { question: "Welke gemeentelijke subsidies gelden in Wageningen?", answer: "Gemeenten kunnen eigen subsidies of regelingen hebben voor het verduurzamen van een woning. Controleer de actuele mogelijkheden bij de gemeente Wageningen zelf of via de Energiesubsidiewijzer van Milieu Centraal." },
       { question: "Welke isolatie past bij mijn woning?", answer: "Dat hangt af van je woning. Tijdens de gratis energiescan aan huis bekijkt een adviseur van Gijs wat technisch bij je woning past." },
       { question: "Is de energiescan aan huis gratis en vrijblijvend?", answer: "Ja. De energiescan is gratis en vrijblijvend, ter waarde van €349. Je bespreekt je woning en wensen met een adviseur." },
@@ -9486,14 +9611,14 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
   },
   zutphen: {
     seo: {
-      title: "Je woning verduurzamen in Zutphen | Gijs",
-      description: "Wil je je woning isoleren in Zutphen? Gijs helpt je van isolatie tot en met subsidie. Bekijk de 22.267 woningen en welke subsidies gelden.",
+      title: "Isolatie en zonnepanelen in Zutphen | Gijs",
+      description: "Wil je isolatie of zonnepanelen laten plaatsen in Zutphen of Warnsveld? Gijs kijkt eerst wat bij jouw woning past en regelt de uitvoering. Gratis energiescan.",
     },
     kicker: "Gemeente Zutphen",
-    h1: "Je woning verduurzamen in Zutphen",
+    h1: "Je woning isoleren en verduurzamen in Zutphen",
     intro: [
       ["Woon je in Zutphen, ", { tekst: "Warnsveld", href: "/regio/gelderland/zutphen/warnsveld" }, " of ", { tekst: "Leesten", href: "/regio/gelderland/zutphen/leesten" }, "? Zutphen is een historische Hanzestad aan de IJssel, met een gevarieerde woningvoorraad: van eeuwenoude panden in de beschermde binnenstad tot naoorlogse arbeiderswijken en recente nieuwbouw aan de stadsranden."],
-      ["Gijs geeft onafhankelijk advies. Tijdens een gratis energiescan aan huis kijkt een adviseur wat er technisch bij jouw woning past, en welke stap het meeste oplevert."],
+      ["Bijna de helft van de woningen in de gemeente is van vóór 1975. Een adviseur van Gijs komt gratis bij je langs voor een energiescan en kijkt welke stap bij jouw huis het meeste oplevert."],
     ],
     kernen: [],
     woningen: {
@@ -9536,7 +9661,24 @@ const VERHALEN: Record<string, GemeenteVerhaal> = {
         tekst: "Gelderland heeft veel woningen uit de jaren zestig en zeventig, die met relatief eenvoudige stappen goed te verbeteren zijn. De provincie en gemeenten ondersteunen eigenaren met advies en subsidies.",
       },
     },
+    isolatieAntwoord: {
+      rustig: true,
+      eyebrow: "Isolatie in Zutphen",
+      h2: "Isolatie laten plaatsen in Zutphen en Warnsveld",
+      alineas: [
+        ["Een eeuwenoud pand in de binnenstad isoleer je anders dan een naoorlogs huis in Warnsveld. In het beschermde stadsgezicht kan de buitenkant vaak niet zomaar veranderen. Dan kijk je eerder naar het dak van binnenuit, de vloer of beter glas. In het Waterkwartier en de Zuidwijken is meestal meer mogelijk."],
+        ["Gijs komt gratis langs en vertelt je wat bij jouw woning past. De uitvoering door vakspecialisten regelen we daarna voor je, met één aanspreekpunt."],
+      ],
+      onderdelen: [
+        { h3: "Zonnepanelen in Zutphen", alineas: [["Of zonnepanelen passen, hangt af van de richting, de schaduw en de staat van je dak. In de beschermde binnenstad gelden vaak extra regels. Vraag die vooraf na bij de gemeente. Is je dak ook aan isolatie toe? Bekijk dat dan eerst of tegelijk."]], afbeelding: "/images/maatregelen/zonnepanelen/zonnepanelen-schuin-dak.jpg", alt: "Zonnepanelen op een schuin pannendak", link: { tekst: "Lees over zonnepanelen", href: "/maatregelen/zonnepanelen" } },
+        { h3: "Spouwmuurisolatie in Warnsveld", alineas: [["De meeste huizen in Warnsveld zijn van vóór 2000. Een naoorlogs huis heeft vaak een spouwmuur, maar die is niet altijd gevuld. We kijken met een kleine camera wat er in de muur zit en of isoleren kan."]], afbeelding: "/images/maatregelen/spouwmuurisolatie/spouwmuurisolatie-aanbrengen-gijs.png", alt: "Spouwmuurisolatie wordt via een bakstenen gevel aangebracht", link: { tekst: "Lees over spouwmuurisolatie", href: "/maatregelen/spouwmuurisolatie" } },
+        { h3: "Beter glas in de binnenstad", alineas: [["Heb je nog enkel glas of ouder dubbel glas? Nieuw glas kan soms in het bestaande kozijn. Dat is prettig bij een ouder pand, waar je de gevel liever laat zoals die is. Bij een monument overleg je vooraf met de gemeente."]], afbeelding: "/images/maatregelen/glas/isolatieglas.png", alt: "Isolatieglas wordt geplaatst in een woning", link: { tekst: "Lees over isolatieglas", href: "/maatregelen/isolatieglas" } },
+      ],
+      adviseurTekst: "Een pand in de binnenstad of een gezinswoning in Leesten: {naam} kijkt graag met je mee wat er kan en in welke volgorde.",
+    },
     faq: [
+      { question: "Mag ik zonnepanelen op een huis in de binnenstad van Zutphen?", answer: "Soms wel, maar in een beschermd stadsgezicht of op een monument gelden extra regels. Vaak heb je dan een vergunning nodig. Vraag dit na bij de gemeente Zutphen voordat je iets laat plaatsen." },
+      { question: "Hoe kom ik aan een energielabel voor mijn woning in Zutphen?", answer: "Een officieel energielabel wordt vastgesteld door een vakbekwame energieadviseur. Die bekijkt je hele woning en registreert het label. De gratis energiescan van Gijs is iets anders: daarmee zie je welke stappen je huis zuiniger maken." },
       { question: "Welke gemeentelijke subsidies gelden in Zutphen?", answer: "Gemeenten kunnen eigen subsidies of regelingen hebben voor het verduurzamen van een woning. Controleer de actuele mogelijkheden bij de gemeente Zutphen zelf of via de Energiesubsidiewijzer van Milieu Centraal." },
       { question: "Welke isolatie past bij mijn woning?", answer: "Dat hangt af van je woning. Tijdens de gratis energiescan aan huis bekijkt een adviseur van Gijs wat technisch bij je woning past." },
       { question: "Is de energiescan aan huis gratis en vrijblijvend?", answer: "Ja. De energiescan is gratis en vrijblijvend, ter waarde van €349. Je bespreekt je woning en wensen met een adviseur." },
