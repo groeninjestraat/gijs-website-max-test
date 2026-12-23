@@ -44,12 +44,14 @@ function useRegelingen(postcode: string, huisnummer: string) {
 
 /** Stap 2, onderdeel 4 (Max, 25-11-2026): installaties en isolaties die de woning nog niet heeft, om aan te
  *  vinken wat de bewoner wil laten doen. Naast elkaar, compact en zonder foto. */
-export function KansenKeuze({ rapport, naamVan, slugVan, gekozen, onKies, onBekijk, postcode, huisnummer }: {
+export function KansenKeuze({ rapport, naamVan, slugVan, gekozen, deels, onKies, onBekijk, postcode, huisnummer }: {
   rapport: Rapport;
   naamVan: (id: string) => string;
   slugVan: (id: string) => string;
   /** Kansen die de bewoner met Gijs wil bespreken (scan.measures). */
   gekozen: string[];
+  /** Onderdelen die er al deels zijn: de indicatie geldt dan voor het hele onderdeel. */
+  deels: string[];
   onKies: (id: string) => void;
   /** Laat een kans in de 3D-woning zien (hover of toetsenbordfocus); null = hele woning. */
   onBekijk: (id: string | null) => void;
@@ -67,7 +69,7 @@ export function KansenKeuze({ rapport, naamVan, slugVan, gekozen, onKies, onBeki
           <div key={groep.label} className={flow.keuzeGroep} onPointerLeave={() => onBekijk(null)}>
             <h4>{groep.label}</h4>
             <ul className={flow.keuzeRijen}>
-              {kansen.map(kans => <KansRij key={kans.id} kans={kans} naam={naamVan(kans.id)} slug={slugVan(kans.id)} regelingen={regelingen ? regelingenVoor(kans.id) : null} gekozen={gekozen.includes(kans.id)} onKies={() => onKies(kans.id)} onBekijk={() => onBekijk(kans.id)} />)}
+              {kansen.map(kans => <KansRij key={kans.id} kans={kans} naam={naamVan(kans.id)} slug={slugVan(kans.id)} regelingen={regelingen ? regelingenVoor(kans.id) : null} gekozen={gekozen.includes(kans.id)} deels={deels.includes(kans.id)} onKies={() => onKies(kans.id)} onBekijk={() => onBekijk(kans.id)} />)}
             </ul>
           </div>
         );
@@ -173,9 +175,10 @@ const subsidieTekst = (regelingen: SubsidieRegeling[] | null) =>
   regelingen === null ? "Bekijkt je adviseur" : regelingen.length ? `${regelingen.length} ${regelingen.length === 1 ? "regeling" : "regelingen"} voor jouw adres` : "Geen regeling gevonden";
 
 /** Overige kansen: compacte aanvinkkaart met "Meer info", zonder foto. */
-function KansRij({ kans, naam, slug, regelingen, gekozen, onKies, onBekijk }: { kans: Kans; naam: string; slug: string; regelingen: SubsidieRegeling[] | null; gekozen: boolean; onKies: () => void; onBekijk: () => void }) {
+function KansRij({ kans, naam, slug, regelingen, gekozen, deels, onKies, onBekijk }: { kans: Kans; naam: string; slug: string; regelingen: SubsidieRegeling[] | null; gekozen: boolean; deels: boolean; onKies: () => void; onBekijk: () => void }) {
   const cijfers = [
-    kans.kort.besparing ? `Indicatie: besparing ${kans.kort.besparing}${kans.voorbeeld ? " (voorbeeld)" : ""}` : "",
+    deels ? "Nu deels aanwezig" : "",
+    kans.kort.besparing ? `${deels ? "Indicatie voor het hele onderdeel" : "Indicatie"}: besparing ${kans.kort.besparing}${kans.voorbeeld ? " (voorbeeld)" : ""}` : "",
     kans.kort.terugverdientijd ? `terugverdientijd ${kans.kort.terugverdientijd}` : "",
     regelingen && regelingen.length ? subsidieTekst(regelingen) : "",
   ].filter(Boolean).join(" · ");

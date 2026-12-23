@@ -144,6 +144,8 @@ function naarWoningdossierRij(s: ScanSession, afgerond: boolean) {
       warmteverbruik: leeg(s.warmteverbruik),
       warmteprijs: leeg(s.warmteprijs),
       aanwezigOnbekend: s.aanwezigOnbekend,
+      // Per onderdeel ja/deels/nee/onbekend (null = niet beantwoord). In deze bestaande jsonb-kolom, dus geen migratie nodig.
+      aanwezig: s.aanwezig,
       wensenOnbekend: s.wensenOnbekend,
       advice: s.advice,
     },

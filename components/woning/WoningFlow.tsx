@@ -7,9 +7,10 @@ import { HOUSE_MODELS, type HouseType } from "@/lib/woning-types";
 import { StapBevestigen } from "./StapBevestigen";
 import { WoningtypeRegel, OptieToggle, VerbruikVeld } from "./ScanVragen";
 import { KansenKeuze, Woningrapport } from "./Woningrapport";
-import { AanwezigVerkenner } from "./AanwezigVerkenner";
+import { AanwezigVerkenner, tabId, vraagId } from "./AanwezigVerkenner";
 import { GoogleScore } from "@/components/reviews/GoogleScore";
-import { CONTACT, WHATSAPP_NUMMER } from "@/lib/content/contact";
+import { WhatsAppIcon } from "@/components/WhatsAppButton";
+import { CONTACT, ENERGIESCAN_HREF } from "@/lib/content/contact";
 import { SCAN_TITELS } from "@/lib/content/maatregel-titels";
 import { MC_BRONNEN } from "@/lib/content/milieu-centraal";
 import { FinancieelWoningplan } from "./FinancieelWoningplan";
@@ -18,8 +19,12 @@ import {
   VOORKEURSMOMENT_OPTIES, gebruiktGas, gebruiktWarmtenet, bereikbareDagen, type ScanSession,
 } from "@/lib/scan-session";
 import { schatVerbruikVoorScan, energiekosten, leesGetal } from "@/lib/energie-schatting";
-import { maakWoningrapport } from "@/lib/woningrapport";
-import { track, logError } from "@/lib/analytics";
+import {
+  AANWEZIG_LABEL as ONDERDEEL_LABEL, AFGIFTE_ONBEKEND, eersteOpenTab, isolatieOnbekend, metStatus, ontbrekendInTab, TAB_VOLGORDE, wisselAlleInstallaties, wisselInstallatie,
+  type AanwezigTab, type Aanwezigheid, type AanwezigOnderdeel,
+} from "@/lib/aanwezigheid";
+import { afgeleideVerwarming, rapportVoorScan, werkScanBij } from "@/lib/scan-kansen";
+import { track, trackIfWhatsApp, logError } from "@/lib/analytics";
 import { leesRegioHerkomst, wisRegioHerkomst } from "@/lib/regio-source";
 import { maakWoningdossier } from "@/lib/woningdossier";
 import { slaWoningdossierOp } from "@/lib/woningdossier-opslag";
@@ -47,25 +52,8 @@ import { FeestdagenAanvraagRegel } from "@/components/Feestdagen";
 // warmtepomp (hybride of volledig elektrisch), anders gaan we uit van een cv-ketel. De warmteafgifte is
 // op verzoek van Max (17-11-2026) teruggekomen: die bepaalt mee hoe goed een warmtepomp past.
 
-// Stap 2: aanwezige maatregelen in twee groepen. De id's zijn die van lib/measures.ts.
-const AANWEZIG_GROEPEN: { kop: string; items: { id: string; label: string }[] }[] = [
-  // Binnen elke groep van boven naar beneden door de woning: de camera loopt zo mee van dak naar vloer.
-  { kop: "Isolatie", items: [
-    { id: "dakisolatie", label: "Dakisolatie" },
-    { id: "gevelisolatie", label: "Spouwmuurisolatie" },
-    { id: "glas-kozijnen", label: "Isolatieglas en kozijnen" },
-    { id: "vloerisolatie", label: "Vloer- of bodemisolatie" },
-  ] },
-  { kop: "Installaties", items: [
-    { id: "zonnepanelen", label: "Zonnepanelen" },
-    { id: "warmtepomp", label: "Warmtepomp" },
-    { id: "thuisbatterij", label: "Thuisbatterij" },
-    { id: "vloerverwarming", label: "Vloerverwarming" },
-  ] },
-];
-const AANWEZIG_LABEL: Record<string, string> = Object.fromEntries(AANWEZIG_GROEPEN.flatMap(g => g.items.map(i => [i.id, i.label])));
+const AANWEZIG_LABEL: Record<string, string> = ONDERDEEL_LABEL;
 const WARMTEPOMP_SOORTEN = ["Hybride", "Volledig elektrisch"] as const;
-const POMP_VERWARMING = ["Hybride warmtepomp", "Volledig elektrische warmtepomp met boiler"];
 // Zie de noot bij het financiële woningplan in stap 3.
 // Het financiële woningplan is de beloning voor het achterlaten van gegevens (18-11-2026): één formulier
 // (voornaam, achternaam, e-mail, telefoon, alle verplicht), daarna direct de cijfers en altijd contact.
@@ -92,6 +80,11 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
   const [confirmNew, setConfirmNew] = useState(false);
   const [fouten, setFouten] = useState<Fouten>({});
   const [aanvraagFouten, setAanvraagFouten] = useState<{ voornaam?: string; achternaam?: string; email?: string; telefoon?: string }>({});
+  // Stap 2, deel 2: welke tab open is en van welke tabs een ontbrekend antwoord een melding krijgt.
+  const [tab, setTab] = useState<AanwezigTab>("isolatie");
+  const [gecontroleerd, setGecontroleerd] = useState<AanwezigTab[]>([]);
+  // Waar de pagina na de volgende weergave naartoe springt (en de focus zet): een vraag zonder antwoord of een tab.
+  const [sprong, setSprong] = useState<{ id: string; blok: ScrollLogicalPosition } | null>(null);
   const [versturen, setVersturen] = useState(false);
   const [lokaleTest, setLokaleTest] = useState(false);
   // Welke vraag nu actief is: stuurt de camera van de 3D-woning naar het bijbehorende onderdeel (zie
@@ -115,11 +108,14 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
     try { saved = readScan(sessionStorage.getItem(SCAN_KEY)); } catch { /* sessionStorage kan ontbreken/geblokkeerd zijn */ }
     const incoming = freshScan(initialPostcode || draft.postcode, initialHuisnummer || draft.huisnummer, initialHouseType || draft.houseType);
     const restored = saved && (!(initialPostcode && initialHuisnummer) || sameAddress(saved, incoming)) ? { ...saved, houseType: initialHouseType || saved.houseType } : incoming;
-    // Vanaf een maatregelpagina ("Start de woningscan"): die maatregel staat alvast aangevinkt in het plan.
+    // Vanaf een maatregelpagina ("Start de woningscan"): die maatregel staat alvast aangevinkt in het plan. Daar koos de
+    // bewoner zelf voor, dus het telt als eigen keuze.
     if (initialMeasure && SCAN_MEASURES.some(m => m.id === initialMeasure) && !restored.bestaandeMaatregelen.includes(initialMeasure)) {
+      restored.kansKeuzes = { ...restored.kansKeuzes, [initialMeasure]: true };
       restored.measures = [...new Set([...restored.measures, initialMeasure])];
     }
-    setScan(restored);
+    // Een al verstuurde aanvraag blijft staan zoals die verstuurd is.
+    setScan(restored.scanAfgerond ? restored : werkScanBij(restored));
     setReady(true);
     // Vuur region_arrived als er een regioherkomst in de sessie staat — ongeacht of er al een scan
     // bezig is. Dit meet de daadwerkelijke aankomst op /woning vanuit een regiopagina, los van
@@ -145,6 +141,15 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
     if (scroll.current) { scroll.current = false; heading.current?.focus({ preventScroll: true }); heading.current?.scrollIntoView({ block: "start", behavior: "smooth" }); }
   }, [scan.step]);
 
+  useEffect(() => {
+    if (!sprong) return;
+    const doel = document.getElementById(sprong.id);
+    if (!doel) return;
+    const invoer = doel.matches("button,input,a") ? doel : doel.querySelector<HTMLElement>("input,button,a");
+    (invoer ?? doel).focus({ preventScroll: true });
+    doel.scrollIntoView({ block: sprong.blok, behavior: "smooth" });
+  }, [sprong]);
+
   // Eén "woningscan_step_viewed" per stapwissel (ook de allereerste, stap 1) — pas zodra de
   // teruggelezen sessie bekend is (ready), anders telt een hersteld "stap 3" bij het laden als een
   // valse eerste weergave van stap 1.
@@ -167,7 +172,7 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
     slaWoningdossierOp(JSON.stringify(s), s.scanAfgerond).catch(() => { /* optioneel; sessionStorage is de fallback */ });
   }, [ready, scan.step, scan.dossierId]);
 
-  const patch = (p: Partial<ScanSession>) => { setStatus(""); setScan(s => ({ ...s, ...p })); };
+  const patch = (p: Partial<ScanSession>) => { setStatus(""); setScan(s => werkScanBij({ ...s, ...p })); };
   const go = (step: number) => { scroll.current = true; setFocus(null); setScan(s => ({ ...s, step, reached: Math.max(s.reached, step) })); };
   // Vanuit het woningplan: spring gericht terug en kom daarna in één klik terug.
   const wijzig = (step: number) => { scroll.current = true; setFocus(null); setScan(s => ({ ...s, step, terugNaarPlan: true })); };
@@ -188,16 +193,13 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
     gewenstMaatregelen: scan.measures,
   });
 
-  // Verwarming wordt niet meer gevraagd maar afgeleid uit stap 2: een aangevinkte warmtepomp (hybride of
-  // volledig elektrisch), anders een cv-ketel. Een eerder gekozen andere verwarming (bv. stadsverwarming uit
-  // een opgeslagen scan) blijft staan zolang er geen warmtepomp is aangevinkt.
   const warmtepompSoort = scan.verwarming.includes("Volledig elektrische warmtepomp met boiler") ? "Volledig elektrisch" : "Hybride";
-  const verwarming = scan.bestaandeMaatregelen.includes("warmtepomp")
-    ? [warmtepompSoort === "Volledig elektrisch" ? "Volledig elektrische warmtepomp met boiler" : "Hybride warmtepomp"]
-    : scan.verwarming.length && !scan.verwarming.some(v => POMP_VERWARMING.includes(v)) ? scan.verwarming : ["Cv-ketel"];
+  const verwarming = afgeleideVerwarming(scan);
   // Vloerverwarming als afgiftesysteem uit een opgeslagen scan: dan liggen de leidingen in de vloer.
   const heeftVloerverwarming = scan.warmteafgifte.some(v => AFGIFTE_STAAT[v] === "vloerverwarming");
-  const zichtbareMaatregelen = [...new Set([...scan.bestaandeMaatregelen, ...scan.measures, ...(heeftVloerverwarming ? ["vloerverwarming"] : [])])];
+  // De woning toont alleen wat er (deels) is. Vooraf aangevinkte kansen horen daar niet bij: anders zou "Nee" het
+  // onderdeel juist laten verschijnen. Wijs je een kans aan, dan laat HouseViewer die via `focus` wel even zien.
+  const zichtbareMaatregelen = [...new Set([...metStatus(scan.aanwezig, "ja", "deels"), ...(heeftVloerverwarming ? ["vloerverwarming"] : [])])];
   // Dakkapel/garage zijn van buitenaf te zien: alleen "Geen"/"Nee" haalt het onderdeel uit de illustratieve weergave.
   // "Meerdere" toont er 2: meer dakkapellen kan de illustratieve woning niet laten zien.
   // De dakkapelvraag zit niet meer in de scan: standaard staat er één dakkapel op de woning (Max, 17-11-2026).
@@ -236,7 +238,7 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
   // "Help mij schatten" zonder aantal bewoners: zie schatVerbruikVoorScan (Milieu Centraal-tabellen).
   const schatting = schatVerbruikVoorScan({
     houseType: scan.houseType, bouwjaar: bouwjaarGetal, woonoppervlakte: leesGetal(scan.woonoppervlakte),
-    verwarming, bestaandeMaatregelen: scan.bestaandeMaatregelen, aanwezigOnbekend: scan.aanwezigOnbekend,
+    verwarming, bestaandeMaatregelen: scan.bestaandeMaatregelen, aanwezigOnbekend: isolatieOnbekend(scan.aanwezig),
     naamVan: id => AANWEZIG_LABEL[id] ?? titelVan(id).naam,
   });
   const kosten = energiekosten({ ...scan, verwarming });
@@ -248,12 +250,7 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
   const gekozenNieuw = scan.measures.filter(id => nieuweMaatregelen.some(m => m.id === id));
   // Het woningrapport rekent bij elke render opnieuw: wijzig je in stap 2 iets, dan klopt stap 3 direct.
   // (planMaatregelen staat hieronder, na het rapport.)
-  const rapport = maakWoningrapport({
-    houseType: scan.houseType, bouwjaar: bouwjaarGetal, energielabel: scan.energielabel,
-    bestaande: scan.bestaandeMaatregelen, aanwezigOnbekend: scan.aanwezigOnbekend, verwarming,
-    kruipruimte: scan.kruipruimte, warmteafgifte: scan.warmteafgifte, gasverbruik: gas ? leesGetal(scan.gasverbruik) : null,
-    gasprijs: leesGetal(scan.gasprijs), stroomprijs: leesGetal(scan.elektriciteitsprijs),
-  });
+  const rapport = rapportVoorScan(scan);
   const planMaatregelen = gekozenNieuw.length ? gekozenNieuw : rapport.kansen.filter(k => k.aanbevolen).map(k => k.id);
   // Alleen isolatie krijgt een prijsindicatie (tarieven Thom, Milieu Centraal voor glas); de rest bepaalt Gijs bij de opname.
   const PRIJS_IDS = ["dakisolatie", "gevelisolatie", "vloerisolatie", "glas-kozijnen"];
@@ -261,6 +258,8 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
     const namen = ids.map((id, i) => { const n = AANWEZIG_LABEL[id] ?? titelVan(id).naam; return i === 0 ? n : n.toLowerCase(); });
     return namen.length < 2 ? namen.join("") : `${namen.slice(0, -1).join(", ")} en ${namen[namen.length - 1]}`;
   };
+  const deelsIds = metStatus(scan.aanwezig, "deels");
+  const deelsInPlan = planMaatregelen.filter(id => (deelsIds as string[]).includes(id));
   const planMetPrijs = planMaatregelen.filter(id => PRIJS_IDS.includes(id));
   const planZonderPrijs = planMaatregelen.filter(id => !PRIJS_IDS.includes(id));
 
@@ -268,17 +267,28 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
   const actieveRij = focus
     ? Object.keys(MAATREGEL_STAAT).find(id => MAATREGEL_STAAT[id] === focus) ?? Object.keys(AFGIFTE_STAAT).find(o => AFGIFTE_STAAT[o] === focus) ?? null
     : null;
-  const toggleAanwezig = (id: string) => {
-    const bestaand = toggleIn(scan.bestaandeMaatregelen, id);
+  // Nieuw antwoord → opslaan, en scanantwoord → camerastaat: het onderdeel verschijnt en de camera gaat ernaartoe.
+  const zetAanwezig = (aanwezig: Aanwezigheid, id: AanwezigOnderdeel | null) => {
     patch({
-      bestaandeMaatregelen: bestaand, aanwezigOnbekend: false,
-      measures: scan.measures.filter(m => !bestaand.includes(m)),
-      ...(id === "warmtepomp" ? { verwarming: bestaand.includes("warmtepomp") ? ["Hybride warmtepomp"] : ["Cv-ketel"] } : {}),
+      aanwezig, measures: scan.measures.filter(m => !metStatus(aanwezig, "ja").includes(m as AanwezigOnderdeel)),
+      ...(aanwezig.warmtepomp !== scan.aanwezig.warmtepomp && (aanwezig.warmtepomp === "ja" || scan.aanwezig.warmtepomp === "ja")
+        ? { verwarming: aanwezig.warmtepomp === "ja" ? ["Hybride warmtepomp"] : ["Cv-ketel"] } : {}),
     });
-    // Scanantwoord → camerastaat: het onderdeel verschijnt en de camera gaat ernaartoe.
-    const staat = MAATREGEL_STAAT[id] as HouseFocus | undefined;
-    if (staat && bestaand.includes(id)) setFocus(staat);
-    else if (staat && focus === staat) setFocus(null);
+    const staat = id ? MAATREGEL_STAAT[id] as HouseFocus | undefined : undefined;
+    if (staat && id && metStatus(aanwezig, "ja", "deels").includes(id)) setFocus(staat);
+    else if (!id || (staat && focus === staat)) setFocus(null);
+  };
+  /** Zet de meldingen aan voor deze tabs en springt naar de eerste vraag zonder antwoord. true = alles beantwoord. */
+  const controleer = (tabs: AanwezigTab[]) => {
+    setGecontroleerd(g => [...new Set([...g, ...tabs])]);
+    for (const t of tabs) {
+      const [eerste] = ontbrekendInTab(t, scan.aanwezig, scan.warmteafgifte);
+      if (!eerste) continue;
+      setTab(t);
+      setSprong({ id: vraagId(fieldId, eerste), blok: "center" });
+      return false;
+    }
+    return true;
   };
 
   function valideer(): Fouten {
@@ -291,8 +301,9 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
   const naarPlan = () => {
     const f = valideer();
     setFouten(f);
+    if (!controleer(TAB_VOLGORDE)) return;
     const eerste = (["stroom", "gas", "warmte"] as const).find(k => f[k]);
-    if (eerste) { document.getElementById(`${fieldId}-${eerste}`)?.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+    if (eerste) { setSprong({ id: `${fieldId}-${eerste}`, blok: "center" }); return; }
     // De afgeleide verwarming vastleggen, zodat opslag, aanvraagmail en kostenberekening dezelfde gebruiken.
     patch({ verwarming });
     if (!scan.terugNaarPlan) {
@@ -329,8 +340,12 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
     // Na een geslaagde aanvraag staan deze gegevens al veilig in Supabase; de
     // succesmelding hieronder toont ze niet meer, dus hoeven ze niet langer
     // in sessionStorage te blijven staan.
-    // Na versturen staan de cijfers op de plek van het formulier: daar naartoe scrollen.
-    if (verstuurd) requestAnimationFrame(() => document.getElementById(`${fieldId}-aanvraag`)?.scrollIntoView({ block: "start", behavior: "smooth" }));
+    // Na versturen staat de volgende stap (energiescan plannen) op de plek van het formulier, met de cijfers eronder.
+    if (verstuurd) requestAnimationFrame(() => {
+      const bedankt = document.getElementById(`${fieldId}-bedankt`);
+      bedankt?.focus({ preventScroll: true });
+      bedankt?.scrollIntoView({ block: "start", behavior: "smooth" });
+    });
     if (verstuurd && lokaal) {
       // Lokale test (localhost of next dev): niets opgeslagen, niets naar Teamleader, geen mail en dus
       // ook geen lead-events. Alleen een lokale melding; de ingevulde testgegevens blijven staan.
@@ -397,7 +412,7 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
 
       {scan.step === STAP.gegevens && (
         <div className={styles.stap2}>
-          <p className={styles.uitleg}>Vink aan wat je woning <strong>nu al heeft</strong>. Wat er nog niet is, kun je onderaan aanvinken als iets wat je wilt laten doen.</p>
+          <p className={styles.uitleg}>Vertel wat je woning <strong>nu al heeft</strong>. Wat er nog niet is, zetten we onderaan alvast voor je klaar.</p>
 
           {/* Eerst de woninggegevens (die bepalen alles daarna), in gelijke kolommen. */}
           <section className={styles.stap2Blok}>
@@ -412,23 +427,27 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
           </section>
 
           {/* Zelfde vorm als het maatregelenblok op de regiopagina's: woning groot links, tabs met rijen rechts.
-              Een rij aanvinken zoomt de woning in op dat onderdeel. */}
+              Een antwoord (Ja of Deels) zoomt de woning in op dat onderdeel. */}
           <div className={styles.stap2Blok}>
             <h3 className={styles.sectieKop}>2. Wat heeft je woning nu al?</h3>
-            <p className={styles.uitleg}>Vink alles aan wat er nu al is. Niet zeker? Kies dan &quot;Ik weet het niet precies&quot;; de adviseur controleert het later.</p>
+            <p className={styles.uitleg}>Loop de drie onderdelen langs: isolatie, installaties en warmteafgifte. Weet je iets niet? Dat geeft niet, Gijs controleert het bij de energiescan.</p>
           </div>
           <AanwezigVerkenner
+            basisId={fieldId}
             woning={viewer}
-            groepen={{ isolatie: AANWEZIG_GROEPEN[0].items, installaties: AANWEZIG_GROEPEN[1].items }}
-            bestaande={scan.bestaandeMaatregelen}
-            onToggle={toggleAanwezig}
-            actief={actieveRij}
-            aanwezigOnbekend={scan.aanwezigOnbekend}
-            onOnbekend={aan => {
-              // Wie het niet precies weet, wist de losse vinkjes: anders rekent het rapport met een half beeld.
-              if (aan) { setFocus(null); patch({ aanwezigOnbekend: true, bestaandeMaatregelen: [], verwarming: ["Cv-ketel"] }); }
-              else patch({ aanwezigOnbekend: false });
+            tab={tab}
+            onTab={setTab}
+            onVolgende={volgende => {
+              if (!controleer([tab])) return;
+              setTab(volgende);
+              setSprong({ id: tabId(fieldId, volgende), blok: "nearest" });
             }}
+            aanwezig={scan.aanwezig}
+            onStatus={(id, status) => zetAanwezig({ ...scan.aanwezig, [id]: status }, id)}
+            onInstallatie={id => zetAanwezig(wisselInstallatie(scan.aanwezig, id), id)}
+            onAlleInstallaties={status => zetAanwezig(wisselAlleInstallaties(scan.aanwezig, status), null)}
+            gecontroleerd={gecontroleerd}
+            actief={actieveRij}
             warmtepompKeuze={scan.bestaandeMaatregelen.includes("warmtepomp") ? (
               <div className={styles.warmtepompSoort}>
                 <OptieToggle vraag="Welke warmtepomp is het?" opties={WARMTEPOMP_SOORTEN} waarde={warmtepompSoort}
@@ -438,9 +457,9 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
             afgifte={scan.warmteafgifte}
             onToggleAfgifte={optie => {
               // "Weet ik niet" sluit de andere keuzes uit, en andersom.
-              const nieuw = optie === "Weet ik niet"
+              const nieuw = optie === AFGIFTE_ONBEKEND
                 ? (scan.warmteafgifte.includes(optie) ? [] : [optie])
-                : toggleIn(scan.warmteafgifte.filter(v => v !== "Weet ik niet"), optie);
+                : toggleIn(scan.warmteafgifte.filter(v => v !== AFGIFTE_ONBEKEND), optie);
               patch({ warmteafgifte: nieuw });
               const staat = AFGIFTE_STAAT[optie] as HouseFocus | undefined;
               if (staat && nieuw.includes(optie)) setFocus(staat);
@@ -503,11 +522,12 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
           {rapport.kansen.length > 0 && (
             <section className={styles.stap2Blok}>
               <h3 className={styles.sectieKop}>4. Wat wil je nog laten doen?</h3>
-              <p className={styles.uitleg}>Vink aan waar je meer over wilt weten. Gijs controleert wat echt past en welke combinatie het meeste oplevert.</p>
+              <p className={styles.uitleg}>Wat ontbreekt of maar deels is gedaan, hebben we alvast aangevinkt. Vink uit wat je niet wilt. Gijs controleert wat echt past en welke combinatie het meeste oplevert.</p>
               <KansenKeuze
                 rapport={rapport} postcode={scan.postcode} huisnummer={scan.huisnummer}
                 naamVan={id => AANWEZIG_LABEL[id] ?? titelVan(id).naam} slugVan={id => titelVan(id).slug}
-                gekozen={scan.measures} onKies={id => patch({ measures: toggleIn(scan.measures, id) })}
+                gekozen={scan.measures} deels={metStatus(scan.aanwezig, "deels")}
+                onKies={id => patch({ kansKeuzes: { ...scan.kansKeuzes, [id]: !scan.measures.includes(id) } })}
                 onBekijk={id => {
                   const staat = id ? MAATREGEL_STAAT[id] as HouseFocus | undefined : null;
                   if (staat !== undefined && (staat !== focus || kijk.rondom)) setFocus(staat);
@@ -518,7 +538,7 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
 
             <div className={styles.stapActies}>
               <Button variant="primary" size="lg" iconRight="arrow-right" onClick={naarPlan}>{scan.terugNaarPlan ? "Terug naar mijn woningrapport" : "Bekijk mijn woningrapport"}</Button>
-              {Object.values(fouten).some(Boolean) && <p className="gijs-error" role="alert">Vul de gemarkeerde velden in om je woningrapport te zien.</p>}
+              {(Object.values(fouten).some(Boolean) || (gecontroleerd.length === TAB_VOLGORDE.length && eersteOpenTab(scan.aanwezig, scan.warmteafgifte) !== null)) && <p className="gijs-error" role="alert">Beantwoord de gemarkeerde vragen om je woningrapport te zien.</p>}
               {!scan.terugNaarPlan && <button type="button" className={styles.vorigeKnop} onClick={() => go(STAP.woning)}>← Vorige stap</button>}
             </div>
         </div>
@@ -576,7 +596,8 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
                   {scan.woonoppervlakte && <div><dt>Oppervlakte</dt><dd>{scan.woonoppervlakte} m²</dd></div>}
                   <div><dt>Energielabel</dt><dd>{scan.energielabel ? scan.energielabel.toUpperCase() : "Niet gevonden"}</dd></div>
                   {scan.warmteafgifte.length > 0 && <div><dt>Afgifte</dt><dd>{scan.warmteafgifte.join(", ")}</dd></div>}
-                  <div><dt>Aanwezig</dt><dd>{scan.bestaandeMaatregelen.length ? scan.bestaandeMaatregelen.map(id => AANWEZIG_LABEL[id] ?? titelVan(id).naam).join(", ") : scan.aanwezigOnbekend ? "Weet ik niet precies" : "Nog niets aangevinkt"}</dd></div>
+                  <div><dt>Aanwezig</dt><dd>{scan.bestaandeMaatregelen.length ? scan.bestaandeMaatregelen.map(id => AANWEZIG_LABEL[id] ?? titelVan(id).naam).join(", ") : scan.aanwezigOnbekend ? "Weet ik niet precies" : "Niets volledig aanwezig"}</dd></div>
+                  {deelsIds.length > 0 && <div><dt>Deels</dt><dd>{deelsIds.map(id => AANWEZIG_LABEL[id]).join(", ")}</dd></div>}
                 </dl>
               </details>
             </section>
@@ -624,12 +645,22 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
                 </>}
                   {scan.scanAfgerond ? (
                     <>
-                      <div className={styles.succesPaneel} role="status">
+                      <div id={`${fieldId}-bedankt`} tabIndex={-1} className={styles.succesPaneel}>
                         {lokaleTest
                           ? <p>Lokale test geslaagd. Er is niets verstuurd: geen aanvraag in de database, geen mail en geen lead in Teamleader.</p>
-                          : <p>Bedankt. Thom of Naud belt je om je vragen te beantwoorden.</p>}
+                          : <p>Bedankt, je gegevens zijn binnen.</p>}
+                        <h4 className={styles.planKop}>Plan nu je gratis energiescan</h4>
+                        <p className={styles.planTekst}>Gijs komt bij je langs om de mogelijkheden en de prijs te bespreken. In WhatsApp spreken we af wanneer dat uitkomt.</p>
+                        {/* Zelfde starttekst als de andere energiescanknoppen: die start de Huisscan-flow in CommuniQate. Bewust
+                            zonder naam, adres of andere gegevens uit de scan. */}
+                        <a href={ENERGIESCAN_HREF} target="_blank" rel="noopener noreferrer" className={`gijs-btn gijs-btn--primary gijs-btn--lg ${styles.planKnop}`}
+                          onClick={trackIfWhatsApp(ENERGIESCAN_HREF, "woningscan_na_aanvraag")}>
+                          <WhatsAppIcon /><span>Plan mijn energiescan via WhatsApp</span>
+                        </a>
+                        <p className={styles.planBellen}>Liever bellen? <a href={CONTACT.phoneHref}>{CONTACT.phone}</a></p>
                         <FeestdagenAanvraagRegel id="feestdagen-woningscan-bedankt" className="mt-3" />
                       </div>
+                      {deelsInPlan.length > 0 && <p className={styles.note}>{naamLijst(deelsInPlan)} {deelsInPlan.length === 1 ? "is" : "zijn"} er al deels. De bedragen hieronder gelden voor het hele onderdeel; bij de energiescan kijkt Gijs wat er nog nodig is.</p>}
                       {TOON_PRIJSPLAN_NA_AANVRAAG && planMaatregelen.length > 0 && (
                         <FinancieelWoningplan
                           invoer={{
@@ -640,7 +671,7 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
                             verwarming: verwarming,
                             gasverbruik: leesGetal(scan.gasverbruik),
                             gasprijs: leesGetal(scan.gasprijs),
-                            aanwezigOnbekend: scan.aanwezigOnbekend,
+                            aanwezigOnbekend: isolatieOnbekend(scan.aanwezig),
                           }}
                           aanbevolen={!gekozenNieuw.length}
                           naamVan={id => AANWEZIG_LABEL[id] ?? titelVan(id).naam}
@@ -681,7 +712,7 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
                           aangevinkt vakje onder de AVG geen toestemming. */}
                       <div className={styles.whatsappKeuze}>
                         <Checkbox card label="Je mag me ook via WhatsApp benaderen"
-                          description="Neem ik niet op, dan stuurt Gijs een berichtje. Alleen over deze aanvraag."
+                          description="Handig om je energiescan te plannen. Alleen over deze aanvraag."
                           checked={scan.whatsappToestemming}
                           onChange={(e: React.ChangeEvent<HTMLInputElement>) => patch({ whatsappToestemming: e.target.checked })} />
                       </div>
@@ -737,17 +768,17 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
                       )}
                       <Button type="submit" variant="primary" size="lg" loading={versturen} disabled={versturen} className={styles.aanvraagKnop}>{versturen ? "Bezig…" : "Bekijk wat het kost en oplevert"}</Button>
                       {status && <p role="alert" className="gijs-error">{status}</p>}
-                      <p className={styles.kleineNoot}>Je cijfers verschijnen direct hieronder. Vrijblijvend: Thom of Naud belt je kort om je vragen te beantwoorden. Een energiescan aan huis plan je alleen als je dat wilt. We gebruiken je gegevens alleen voor deze aanvraag; lees onze <a href="/avg-verklaring" target="_blank" rel="noopener noreferrer" className="underline">privacyverklaring</a>.</p>
+                      <p className={styles.kleineNoot}>Je cijfers verschijnen direct hieronder. Daarna plan je via WhatsApp je gratis energiescan: Gijs komt langs om de mogelijkheden en de prijs te bespreken. Vrijblijvend, en bellen kan ook. We gebruiken je gegevens alleen voor deze aanvraag; lees onze <a href="/avg-verklaring" target="_blank" rel="noopener noreferrer" className="underline">privacyverklaring</a>.</p>
                       <details className={styles.optioneel}><summary>Bekijk alle gegevens van je aanvraag</summary><div className={styles.preview}>{message}</div></details>
                     </form>
                   )}
               </div>
-              <div className={styles.directContact}>
+              {!scan.scanAfgerond && <div className={styles.directContact}>
                 <p className={styles.directContactLabel}>Liever direct contact?</p>
                 <a className={styles.directContactBel} href={CONTACT.phoneHref}>Bel {CONTACT.phone}</a>
-                {/* Deze tekst start de Huisscan-flow in CommuniQate (route "website van Gijs"); gelijk houden met ENERGIESCAN_HREF in lib/seo.ts. */}
-                {WHATSAPP_NUMMER && <a className={styles.whatsappLink} href={`https://wa.me/${WHATSAPP_NUMMER}?text=${encodeURIComponent("Ik wil graag een gratis energiescan plannen via de website van Gijs")}`} onClick={() => track({ name: "whatsapp_clicked", plaats: "woningscan_direct_contact" })} target="_blank" rel="noopener noreferrer">Of stuur een bericht via WhatsApp</a>}
-              </div>
+                {/* De tekst in ENERGIESCAN_HREF start de Huisscan-flow in CommuniQate (route "website van Gijs"). */}
+                <a className={styles.whatsappLink} href={ENERGIESCAN_HREF} onClick={() => track({ name: "whatsapp_clicked", plaats: "woningscan_direct_contact" })} target="_blank" rel="noopener noreferrer">Of stuur een bericht via WhatsApp</a>
+              </div>}
             </section>
               }
               postcode={scan.postcode} huisnummer={scan.huisnummer}
@@ -765,7 +796,7 @@ export function WoningFlow({ initialHouseType, initialPostcode, initialHuisnumme
           <>
             <p>Opnieuw beginnen wist de gegevens en keuzes van deze scan.</p>
             <div className={styles.actions}>
-              <Button variant="secondary" onClick={() => { setScan(freshScan("", "", scan.houseType)); setConfirmNew(false); setFouten({}); scroll.current = true; }}>Begin opnieuw</Button>
+              <Button variant="secondary" onClick={() => { setScan(freshScan("", "", scan.houseType)); setConfirmNew(false); setFouten({}); setTab("isolatie"); setGecontroleerd([]); scroll.current = true; }}>Begin opnieuw</Button>
               <Button variant="ghost" onClick={() => setConfirmNew(false)}>Bewaar mijn scan</Button>
             </div>
           </>

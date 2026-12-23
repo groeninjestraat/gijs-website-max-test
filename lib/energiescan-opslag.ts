@@ -87,7 +87,7 @@ export async function verstuurEnergiescanAanvraag(ruweSessie: string, honeypot?:
     // hier bewust op (in plaats van "fire and forget"), zodat de server-
     // functie niet eindigt terwijl het versturen nog bezig is. Lukt de mail
     // niet, dan wordt dat alleen gelogd — de aanvraag blijft "verstuurd".
-    await verstuurEnergiescanMail(s.dossierId, { whatsappToestemming: s.whatsappToestemming }).catch((e) => {
+    await verstuurEnergiescanMail(s.dossierId, { whatsappToestemming: s.whatsappToestemming, aanwezig: s.aanwezig, warmteafgifte: s.warmteafgifte }).catch((e) => {
       console.error("[energiescanaanvraag] interne mail kon niet worden verstuurd:", e);
     });
     // Zelfde afweging voor Teamleader: doet alleen iets als LEAD_WEBHOOK_URL/-TOKEN gezet zijn.
